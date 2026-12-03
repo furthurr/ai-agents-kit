@@ -57,7 +57,10 @@ def expected_skill() -> str:
     for old, new in (("__SKILL__", "developer"), ("__DATA_API__", "data-api"),
                      ("__UI_DESIGN__", "ui-design"), ("# Developer v2 — candidato 2", "# Developer")):
         text = text.replace(old, new)
-    return text
+    return text.replace(
+        "Consulta o PLAN son solo lectura; no implementes ni crees archivos no solicitados.",
+        "Consulta: solo lectura. Si solo piden plan, sigue [PLAN](references/plan-conversacional.md).",
+    )
 
 
 def contract_errors(agent: str, skill: str) -> list[str]:
@@ -160,7 +163,15 @@ class DeveloperContract(unittest.TestCase):
                     self.assertEqual(adapter["frontmatter"]["name"], "Developer")
                 output = ROOT / "generated" / platform
                 skill = output / "skills/developer"
-                self.assertEqual(sorted(p.name for p in skill.rglob("*") if p.is_file()), ["SKILL.md"])
+                plan = "references/plan-conversacional.md"
+                self.assertEqual(
+                    sorted(p.relative_to(skill).as_posix() for p in skill.rglob("*") if p.is_file()),
+                    ["SKILL.md", plan],
+                )
+                self.assertEqual(
+                    (skill / plan).read_bytes(),
+                    (ROOT / "canonical/skills/developer" / plan).read_bytes(),
+                )
                 self.assertEqual((skill / "SKILL.md").read_text(encoding="utf-8"), expected_skill())
                 body = render.substitute(AGENT, render.shared_substitutions(), platform)
                 self.assertEqual((output / "agents" / adapter["filename"]).read_text(encoding="utf-8"),

@@ -104,7 +104,7 @@ class DocumentationCoreContract(unittest.TestCase):
         skill = read(SKILLS / "developer/SKILL.md")
         self.require(agent, "Carga y sigue `developer`", "autoridad única de tu procedimiento",
                      "No cambies de agente automáticamente")
-        self.require(skill, "Consulta o PLAN son solo lectura", "no implementes ni crees archivos no solicitados",
+        self.require(skill, "Consulta: solo lectura.", "[PLAN](references/plan-conversacional.md)",
                      "sin aprobación rutinaria de un plan", "carga `data-api`", "carga `ui-design`",
                      "checks proporcionales", "no autoriza bootstrap, sincronización ni inventarios documentales",
                      "Si quedó documentación canónica desfasada, indica rutas y motivo",
@@ -112,6 +112,9 @@ class DocumentationCoreContract(unittest.TestCase):
                      "Su mantenimiento y `AGENTS.md` corresponden a ese agente",
                      "prepara contexto portable y espera selección manual, sin actualizarla",
                      "No cargues SDD ni crees/modifiques `.sdd/`", "No delegues")
+        plan = read(SKILLS / "developer/references/plan-conversacional.md")
+        self.require(plan, "No implementes en PLAN", "único archivo que puedes escribir",
+                     "bloque de código cercado con `text`", "espera que el usuario lo elija antes de escribir")
         self.assertFalse((SKILLS / "developer/references/plan.md").exists())
         self.assertNotIn("{{sdd_agent}}", agent + skill)
         for domain_skill in ("data-api", "ui-design"):
