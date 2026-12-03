@@ -3,6 +3,19 @@
 Historial de cambios de MAS (Multi-Agent System). Las versiones siguen SemVer y
 los tags usan el formato `vX.Y.Z`.
 
+## [4.1.0] - 2026-12-03
+
+### Funcionalidades
+
+- Developer PLAN pide confirmar el alcance y entrega el plan en un bloque
+  `text` copiable o en un único archivo Markdown, sin iniciar la implementación.
+
+### Documentación
+
+- Explicar ambos formatos y cómo retomar el plan en una sesión nueva con Developer.
+- Añadir imágenes de marca del MAS y aclarar las excepciones de permisos para el
+  README.
+
 ## [4.0.2] - 2026-11-11
 
 ### Correcciones
