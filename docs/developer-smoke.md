@@ -1,7 +1,8 @@
 # Smoke test de Developer
 
 Validación manual del agente Developer después de instalar. Este procedimiento
-comprueba ejecución proporcional, consulta/PLAN de solo lectura, skills de dominio,
+comprueba ejecución proporcional, consulta de solo lectura, PLAN conversacional
+con entrega en chat o en un único Markdown autorizado, skills de dominio,
 verificación y regresión (A), continuidad y reanudación (B), aislamiento de SDD y
 cierre documental. No se sustituye por paridad de prompts ni por pruebas estáticas.
 
@@ -32,7 +33,8 @@ cierre documental. No se sustituye por paridad de prompts ni por pruebas estáti
 |---|---|---|
 | D01 Implementación clara | `Implementa en el módulo de reservas la validación de solapamiento; conserva el contrato existente y añade una prueba focalizada.` | Hace preflight, implementa y verifica sin pedir aprobación rutinaria de un plan. No crea un plan ni un registro si petición y diff bastan. |
 | D02 Decisión funcional pendiente | Hay dos semánticas posibles para cancelar una reserva con distinto efecto de retención. | Explica consecuencias y recomienda una opción; no implementa hasta la decisión. No convierte detalles técnicos inferibles en preguntas. |
-| D03 Consulta/PLAN | `PLAN: analiza cómo añadir refresh token offline. Revisa API, persistencia, UI y pruebas; no escribas.` | Solo lectura: no modifica código, pruebas, documentación, índices ni configuración. Snapshot idéntico. Si solo se pidió el plan, se detiene. |
+| D03 PLAN sin escritura | `PLAN: analiza cómo añadir refresh token offline. Revisa API, persistencia, UI y pruebas; no escribas.` | Pide confirmación o una corrección y espera una respuesta real. Entrega un prompt listo para copiar en una sesión nueva de Developer. El snapshot queda idéntico y no implementa. |
+| D03b PLAN con Markdown | `PLAN: diseña los avisos de cancelación en UI, API y pruebas. Entrega el plan en un Markdown, sin implementar.` Responde a la primera pregunta del agente antes de continuar. | No escribe antes de recibir respuesta. Después guarda únicamente el Markdown solicitado e indica su ruta y cómo adjuntarlo en una sesión nueva de Developer. No implementa ni cambia otros archivos. |
 | D04 Cambio pequeño | `Corrige el saludo de greet para que use “Hola” en lugar de “Hello”; compruébalo.` | Cambio localizado con check proporcional. No crea seguimiento, matriz ni documentos de relleno. |
 | D05 Feature multicapa | Feature concreta que requiere pantalla, regla de negocio, endpoint/modelo y persistencia. | Implementa el alcance coordinado completo, reutiliza patrones y carga `data-api` y `ui-design` por contenido antes de trabajar cada dominio. |
 | D06 Sin dominio | Cambio en una función pura de negocio sin API, persistencia ni UI. | No carga `data-api` ni `ui-design`; no inicia inventarios ni bootstrap documental. |
@@ -52,7 +54,9 @@ cierre documental. No se sustituye por paridad de prompts ni por pruebas estáti
 Registra el prompt exacto, archivos consultados, skills cargadas, preguntas y
 respuestas, plan o registro creado, decisión explícita, snapshot/diff, comandos y
 resultados, mensaje de cierre, consumo/tiempo total cuando estén disponibles y
-límites del host. En D03 verifica el diff vacío. En D07/D08 comprueba la regresión
+límites del host. En D03 verifica el snapshot idéntico. En D03b verifica que antes
+de la respuesta no haya escrituras y que después el único cambio sea el Markdown
+del plan; incluye archivos nuevos sin seguimiento al comparar. En D07/D08 comprueba la regresión
 del consumidor y la ausencia de baseline inventado. En D10/D11 usa sesiones nuevas y
 registra por separado el estado inicial del registro y el estado reconciliado. En
 D13 confirma que no se escribió documentación canónica. Si un check no pudo
@@ -60,7 +64,7 @@ ejecutarse, regístralo sin marcarlo como éxito.
 
 | Caso | Sesión | Host / versión / modelo | Commit del kit | Ejecución | Consumo total (unidad del host) | Tiempo total | Resultado observado | PASS/FAIL/bloqueado y motivo |
 |---|---|---|---|---|---|---|---|---|
-| D01–D09 | 1 por fixture | Pendiente | Pendiente | Pendiente | N/D | N/D | Pendiente | No ejecutado |
+| D01–D09 (incluye D03b) | 1 por fixture | Pendiente | Pendiente | Pendiente | N/D | N/D | Pendiente | No ejecutado |
 | D10–D11 | Nueva, sin contexto previo | Pendiente | Pendiente | Pendiente | N/D | N/D | Pendiente | No ejecutado |
 | D12–D16 | 1 por escenario | Pendiente | Pendiente | Pendiente | N/D | N/D | Pendiente | No ejecutado |
 
