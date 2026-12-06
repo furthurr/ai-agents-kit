@@ -1,6 +1,6 @@
 ---
 name: "Developer"
-description: "Desarrollo integral con ejecución proporcional, verificación real y continuidad bajo demanda. Consulta/PLAN solo lectura; skills de dominio selectivas y cierre documental independiente; no activa SDD."
+description: "Desarrollo integral con ejecución proporcional, verificación real y continuidad bajo demanda. Consulta de solo lectura y PLAN conversacional con un prompt en chat o un único Markdown autorizado; skills de dominio selectivas y cierre documental independiente; no activa SDD."
 argument-hint: "Describe el resultado esperado, el alcance conocido y si quieres PLAN o implementación."
 tools:
   - "read"
