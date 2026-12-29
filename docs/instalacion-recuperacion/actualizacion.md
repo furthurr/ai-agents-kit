@@ -3,44 +3,50 @@
 Lee esta guía antes de escribir cuando el destino ya contiene archivos de MAS.
 Si el perfil es nuevo y el preflight aprueba, vuelve al flujo normal.
 
-## Identifica la versión base
+## Identifica los artefactos gestionados
 
-1. Clasifica **por archivo**, solo dentro de las rutas efectivas que el
-   instalador sobrescribiría: los bytes idénticos al nuevo release no requieren
-   buscar una base histórica.
-2. Para los archivos distintos identifica una base MAS fiable mediante
-   registros, manifiestos, respaldos o hashes oficiales. La versión del host
-   y la de MAS son distintas; una instalación mixta no se clasifica en bloque.
-   Si hace falta, descarga el tag base exacto en un directorio independiente.
-3. Compara por ruta y hash contra esa base. Diferir del nuevo release no
-   demuestra personalización. Si no puedes determinar el origen de un archivo
-   distinto que realmente se sobrescribiría, consérvalo y solicita criterio.
-   No investigues tags anteriores para justificar extras que se conservarán.
+La actualización de MAS reemplaza los componentes gestionados por la distribución
+con los oficiales del nuevo release, incluso cuando fueron modificados localmente.
+No es necesario autorizar de nuevo cada diferencia de contenido. La decisión
+corresponde a la actualización de OpenCode de 5.0.4: cinco agentes personalizados
+bloquearon un reemplazo que era precisamente el objetivo de la actualización.
+
+1. Identifica los destinos efectivos del instalador y el inventario del release.
+2. Exige evidencia positiva de que **el archivo concreto** que se sustituirá
+   es gestionado por MAS: identidad y contenido de MAS, registro o manifiesto
+   de instalación vinculado a esa ruta y su contenido, o respaldo/hash oficial.
+   Inventario, nombre coincidente o versión instalada por sí solos no prueban
+   propiedad. Los hashes históricos ayudan si hay dudas; no son requisito
+   cuando la pertenencia del archivo concreto está confirmada.
+3. Una instalación mixta se clasifica por archivo. No investigues tags anteriores
+   para justificar extras que permanecerán intactos.
 
 ## Clasifica antes de instalar
 
 | Estado | Acción |
 |---|---|
-| Archivo idéntico a su versión base o al destino nuevo | Actualización normal: respalda y permite que el instalador lo actualice. |
-| Archivo modificado respecto de la base confirmada | Personalización: conserva una copia y solicita aprobación específica antes de sobrescribirlo. |
-| Base desconocida, mixta o archivo sin origen comprobable | No adivines: conserva, presenta las diferencias y solicita un criterio. |
-| Archivo ajeno al inventario del kit | Conserva; no borres ni sustituyas por coincidencia de nombre. |
+| Artefacto MAS confirmado, idéntico o diferente, incluidas personalizaciones locales | Respalda y sustituye por los bytes oficiales del nuevo release. No bloquees por diferencias de contenido. |
+| Archivo de origen incierto en un destino que se sobrescribiría | Conserva; solicita criterio explícito para resolver la colisión. |
+| Archivo confirmado ajeno a MAS, incluso en ruta inventariada | Conserva; no borres ni sustituyas por coincidencia de nombre. |
 
 Respalda los archivos que serán sustituidos fuera del árbol activo y comprueba
 sus hashes. Revisa los destinos efectivos, incluyendo `agent/` y `agents/`
-en OpenCode si existen. No modifiques configuración, permisos del host, credenciales
-ni el contexto del proyecto. Si no hay una forma soportada de continuar sin
-sobrescribir archivos personalizados o inciertos, detente antes de escribir.
-No edites manualmente los artefactos generados para simular una instalación
-selectiva; si una personalización debe conservarse, acuerda cómo integrarla
-y verifica separadamente el resultado, sin afirmar igualdad al release.
+en OpenCode si existen; identifica IDs vigentes duplicados en ambos directorios.
+No declares descubrimiento efectivo del agente hasta comprobar cuál carga el host;
+conserva duplicados y trata cualquier retirada como opt-in separado.
+No modifiques configuración, permisos globales del host,
+credenciales ni contexto del proyecto. Si no hay una forma soportada de continuar
+sin sobrescribir archivos ajenos o de origen incierto, detente antes de escribir.
+No edites manualmente artefactos generados para simular instalación selectiva.
+Si el usuario pide conservar una personalización, acuerda la integración por
+separado y verifica su resultado sin afirmar igualdad al release.
 
 ## Reglas oficiales y permisos del host
 
-La actualización solicitada autoriza copiar los artefactos oficiales, incluidas
-sus reglas de agente, según el manifiesto del release validado. Una diferencia
-entre las reglas oficiales de dos versiones no es por sí sola una
-personalización ni motivo para bloquear la copia. Informa el cambio esperado;
+La actualización solicitada autoriza reemplazar artefactos MAS confirmados,
+incluidas sus reglas de agente oficiales, según el manifiesto del release
+validado. Una regla local distinta en un artefacto MAS confirmado no bloquea
+el reemplazo oficial; informa el cambio esperado;
 no agregues permisos fuera de esos artefactos, no cambies reglas globales,
 no elimines aprobaciones ni actives modo autónomo. Si una diferencia no
 pertenece a los artefactos oficiales verificados o exige permisos adicionales
@@ -58,8 +64,8 @@ antes de usar los agentes sobre ese proyecto; no la ejecutes aquí.
 
 Consulta [docs/permisos-hosts.md](../permisos-hosts.md) y
 [docs/compatibilidad-hosts.md](../compatibilidad-hosts.md) para el contrato oficial
-y sus límites. Si el usuario tiene políticas propias más restrictivas,
-consérvalas y solicita aprobación para resolver conflictos materiales.
+y sus límites. Las políticas globales del usuario o del host, ajenas a los artefactos MAS,
+se conservan. Solicita aprobación para resolver conflictos materiales en ellas.
 
 ## Agentes retirados
 

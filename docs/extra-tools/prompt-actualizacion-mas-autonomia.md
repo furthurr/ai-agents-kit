@@ -49,7 +49,10 @@ No edites canonical/, adapters/ ni generated/. Sin commit/push/tag/release salvo
 1) Trabaja desde el directorio de ese release; verifica el tag elegido.
 2) python3 tools/render.py && python3 tools/validate.py → si falla, para y reporta; no instales incompleto.
 3) Suite: test_install, test_integrity, test_host_compat, test_antigravity_install + bash -n scripts/install/*.sh scripts/backup/*.sh.
-4) Instala MAS en las 6 (bash o ps1) aunque el host no esté instalado (solo copian perfiles):
+4) Antes de instalar en cada plataforma: ejecuta dry-run, clasifica por archivo según
+   docs/instalacion-recuperacion/actualizacion.md, resuelve colisiones y verifica el
+   respaldo separado contra los bytes previos. Reemplaza solo MAS gestionado confirmado.
+   Instala MAS en las 6 (bash o ps1) aunque el host no esté instalado (solo copian perfiles):
    scripts/install/{copilot,opencode,kiro,claude,pi,antigravity}.sh → confirma "Instalación completada" ×6.
 5) AUTONOMÍA con tools/configure_autonomy.py: dry-run y luego --apply.
    Aplica si la superficie existe o hay perfil previo; si no, omite y reporta.

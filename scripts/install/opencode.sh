@@ -87,11 +87,10 @@ preflight() {
 # --- Copia con exclusión de basura ---
 copy_tree() {  # $1=origen $2=destino
   if command -v rsync >/dev/null 2>&1; then
-    rsync -a --exclude='.DS_Store' "$1/" "$2/"
+    rsync -ac --exclude='.DS_Store' "$1/" "$2/"
   else
     mkdir -p "$2"
     cp -R "$1/." "$2/"
-    rm -f "$2/.DS_Store" 2>/dev/null || true
   fi
 }
 

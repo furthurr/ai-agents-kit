@@ -388,6 +388,70 @@ def test_actualiza_orquestador_y_referencias_anteriores() -> None:
 # ---------------------------------------------------------------------------
 # 6. The backup restores the previous state
 # ---------------------------------------------------------------------------
+def test_reemplaza_artefactos_gestionados() -> None:
+    """Update a previously installed MAS profile; preserve unrelated files."""
+    print("\n[5c] Actualización de artefactos MAS, con personalizados y extras")
+    for platform in PLATFORMS:
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary)
+            repo = build_repo(base)
+            home = base / "home"
+            home.mkdir()
+            first = run_installer(repo, home, platform)
+            if first.returncode:
+                fail(f"{platform}: preparación de perfil MAS", first.stderr)
+                continue
+            skills_dest, agents_dest = installed_paths(home, platform)
+            objects = []
+            for section, dest in (("agents", agents_dest), ("skills", skills_dest)):
+                source = repo / "generated" / platform / section
+                for item in sorted(source.rglob("*")):
+                    if item.is_file():
+                        rel = item.relative_to(source)
+                        target = dest / rel
+                        current = target.read_bytes()
+                        same_metadata = section == "skills" and rel == Path("developer/SKILL.md")
+                        previous = (bytes([current[0] ^ 1]) + current[1:]) if same_metadata \
+                            else current + b"\nLOCAL MAS PERSONALIZADO\n"
+                        target.write_bytes(previous)
+                        if same_metadata:
+                            source_stat = item.stat()
+                            os.utime(target, ns=(source_stat.st_atime_ns, source_stat.st_mtime_ns))
+                            assert target.stat().st_size == source_stat.st_size
+                            assert target.stat().st_mtime_ns == source_stat.st_mtime_ns
+                        objects.append(("prompts" if platform == "pi" and section == "agents" else section, rel, target, item, previous))
+            extra = agents_dest / "usuario-propio.md"
+            extra.write_text("AGENTE AJENO A MAS\n", encoding="utf-8")
+            nested = skills_dest / "developer" / "notas-locales.txt"
+            nested.write_text("RECURSO AJENO\n", encoding="utf-8")
+            metadata = skills_dest / "developer" / ".DS_Store"
+            metadata.write_bytes(b"METADATA AJENA\n")
+            state = {target: previous for _, _, target, _, previous in objects}
+            dry = run_installer(repo, home, platform, "--dry-run")
+            check(dry.returncode == 0 and all(p.read_bytes() == data for p, data in state.items()),
+                  f"{platform}: dry-run no toca personalizaciones", dry.stderr)
+            result = run_installer(repo, home, platform)
+            check(result.returncode == 0 and claims_success(result),
+                  f"{platform}: actualización MAS sin forzar", result.stdout + result.stderr)
+            check(all(target.is_file() and target.read_bytes() == source.read_bytes()
+                      for _, _, target, source, _ in objects),
+                  f"{platform}: {len(objects)} artefactos gestionados oficiales sustituidos")
+            check(extra.is_file() and extra.read_text(encoding="utf-8") == "AGENTE AJENO A MAS\n"
+                  and nested.is_file() and nested.read_text(encoding="utf-8") == "RECURSO AJENO\n"
+                  and metadata.is_file() and metadata.read_bytes() == b"METADATA AJENA\n",
+                  f"{platform}: agente y recurso ajenos intactos")
+            backup_root = home / PLATFORMS[platform][2]
+            backups = [path for path in backup_root.iterdir() if path.is_dir()] if backup_root.is_dir() else []
+            check(any(all((backup / section / rel).is_file()
+                          and (backup / section / rel).read_bytes() == previous
+                          for section, rel, _, _, previous in objects)
+                      for backup in backups),
+                  f"{platform}: respaldo íntegro de personalizaciones")
+            verified = run_check_installed(repo, platform, skills_dest, agents_dest)
+            check(verified.returncode == 0,
+                  f"{platform}: validador confirma hashes oficiales", verified.stderr)
+
+
 def test_rollback_desde_backup() -> None:
     print("\n\033[1m[6] Rollback desde el backup\033[0m")
     for platform in PLATFORMS:
@@ -578,6 +642,7 @@ def main() -> int:
         test_dry_run_sin_efectos()
         test_actualizacion_idempotente()
         test_actualiza_orquestador_y_referencias_anteriores()
+        test_reemplaza_artefactos_gestionados()
         test_rollback_desde_backup()
         test_claude_config_dir()
         test_avisos_compatibilidad_host()

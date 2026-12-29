@@ -25,9 +25,10 @@ sin tocar el perfil.
    escrituras, sigue primero la guía de restauración y verifica que el respaldo
    original esté separado de cualquier respaldo de reintento. Si persiste o no
    puedes garantizar el estado anterior, detente e informa.
-4. Si se necesitan permisos adicionales, retirar agentes, sobrescribir
-   personalizaciones o resolver un conflicto inseguro, pide aprobación
-   específica antes de actuar. No repitas la petición sin un cambio real.
+4. Reemplaza los artefactos gestionados por MAS por los oficiales, aunque
+   difieran localmente. Pide aprobación específica solo si hay origen incierto,
+   permisos adicionales del host, retirada de agentes o un conflicto inseguro.
+   No repitas la petición sin un cambio real.
 
 La instalación solo se declara completa cuando se verifican los artefactos.
 La recarga del host y el retiro opt-in de agentes pueden quedar pendientes;

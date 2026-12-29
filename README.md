@@ -21,9 +21,9 @@ Sigue docs/instalacion.md: identifica host, versiones, destino; renderiza, valid
 revisa dry-run y colisiones antes de copiar.
 Ante bloqueos o diferencias locales, consulta docs/instalacion-recuperacion/README.md;
 aplica solo el caso pertinente. Reintenta ese paso una vez; si persiste, detente e informa.
-Instala artefactos oficiales con respaldo verificado, sin forzar. Pide aprobación para sobrescribir
-personalizaciones, retirar agentes o realizar acciones riesgosas. No amplíes permisos del host
-ni migres documentación.
+Reemplaza artefactos gestionados por MAS por los oficiales, incluso personalizados;
+conserva ajenos, verifica respaldo y no fuerces. Pide aprobación ante origen incierto,
+retirada de agentes o acciones riesgosas. No amplíes permisos del host ni migres documentación.
 Verifica artefactos, informa versión, destino, respaldo, pendientes; reinicia el host
 o indica cómo recargarlo.
 ```

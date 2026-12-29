@@ -90,7 +90,7 @@ backup_item() {
 copy_tree() {
   mkdir -p "$2"
   if command -v rsync >/dev/null 2>&1; then
-    rsync -a "$1/" "$2/"
+    rsync -ac "$1/" "$2/"
   else
     cp -R "$1/." "$2/"
   fi

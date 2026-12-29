@@ -3,6 +3,18 @@
 Historial de cambios de MAS (Multi-Agent System). Las versiones siguen SemVer y
 los tags usan el formato `vX.Y.Z`.
 
+## [5.0.5] - 2026-12-29
+
+- Aclarar que actualizar MAS sustituye los agentes y skills gestionados por
+  sus artefactos oficiales, incluso si contienen personalizaciones locales.
+- Conservar archivos ajenos, requerir criterio ante colisiones de origen
+  incierto, mantener respaldo y no ampliar permisos globales del host.
+- Añadir una regresión aislada de reemplazo de artefactos gestionados y
+  preservación de archivos ajenos en los seis hosts.
+- Corregir la copia Bash de skills para comparar contenido aunque tamaño y
+  fecha coincidan, y conservar metadatos locales ajenos al kit.
+- Mantener agentes, skills, permisos y adaptadores sin cambios funcionales.
+
 ## [5.0.4] - 2026-12-29
 
 - Reducir y precisar el prompt de instalación del README; cargar la guía de

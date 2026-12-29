@@ -9,9 +9,11 @@ Si aparece un bloqueo, consulta el índice
 de esta misma versión; lee únicamente la guía correspondiente al fallo antes
 de continuar. La recuperación no cambia el alcance de la instalación ni los
 permisos del host. Instalar el release solicitado incluye sus artefactos y
-reglas oficiales; no significa activar permisos adicionales, modo autónomo
-ni modificar la configuración de seguridad del host. Consulta la guía de
-actualización si difieren las reglas de una versión anterior.
+reglas oficiales: reemplaza los artefactos gestionados por MAS incluso si fueron
+personalizados localmente. La actualización no autoriza sustituir archivos
+ajenos o de origen incierto, retirar agentes ni activar permisos adicionales,
+modo autónomo o modificar la configuración de seguridad del host. Consulta la
+guía de actualización para distinguir propiedad del artefacto de sus diferencias.
 Antes de copiar, inspecciona las rutas efectivas que el script va a escribir:
 el dry-run lista destinos previstos, pero no garantiza detectar colisiones,
 symlinks o personalizaciones. Si existen archivos con bytes distintos del release,
@@ -506,6 +508,14 @@ Desde el directorio del nuevo release, repite el flujo de instalación:
 ```bash
 python3 tools/render.py
 python3 tools/validate.py
+./scripts/install/<plataforma>.sh --dry-run
+```
+
+Antes de copiar, aplica [la guía de actualización](instalacion-recuperacion/actualizacion.md):
+clasifica por archivo, resuelve colisiones y verifica el respaldo separado contra
+los bytes previos. Solo después de aprobar ese preflight, ejecuta:
+
+```bash
 ./scripts/install/<plataforma>.sh
 # reiniciar la herramienta
 ```
