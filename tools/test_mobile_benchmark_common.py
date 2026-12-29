@@ -148,7 +148,7 @@ class HarnessTests(unittest.TestCase):
         return ws, profile, inputs, evidence
 
     def test_candidate_content_is_unchanged_except_existing_deltas_and_names(self):
-        source = common.REPO / 'docs/experimentos/continuidad-developer-v2-refuerzos-2026-11-06/fuentes'
+        source = common.FIXTURES / 'developer_candidate2'
         raw = (source / 'SKILL-candidato2.md').read_text()
         for arm in ('v2', 'v2_reforzado'):
             expected = common.reinforce(raw) if arm == 'v2_reforzado' else raw
@@ -504,9 +504,17 @@ let key = "company.chat.pending.actions.v1"
         self.assertIsNone(record['functional_acceptance'])
 
     def test_original_historical_results_not_overwritten(self):
-        before = {p: common.sha(p / 'resultados.json') for p in (android.PACKAGE, ios.EXP_DIR)}
-        common.write_json(self.root / 'resultados.json', common.summary(self.root, ['1'], ['v2_reforzado']))
-        self.assertEqual(before, {p: common.sha(p / 'resultados.json') for p in before})
+        for platform, adapter in (('android', android), ('ios', ios)):
+            with self.subTest(platform=platform):
+                historical = self.root / platform
+                record = historical / 'resultados.json'
+                common.write_json(record, {'historical': platform})
+                before = record.read_bytes()
+                with self.assertRaises(FileExistsError):
+                    adapter.main(['--root', str(historical), '--baseline-only',
+                                  '--base-zip', str(self.root / 'absent.zip'),
+                                  '--cli', str(self.root / 'absent-cli')])
+                self.assertEqual(record.read_bytes(), before)
 
     def test_android_search_oracle_matches_published_business_rules(self):
         text = android.TASKS['1']['oracle_source'].read_text()

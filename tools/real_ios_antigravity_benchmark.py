@@ -24,7 +24,7 @@ from mobile_benchmark_common import ARMS, DELTA_A, DELTA_B, SECRETS
 REPO = common.REPO
 BASE_ZIP = Path(os.environ.get("MOBILE_BENCHMARK_IOS_ARCHIVE",
     str(Path.home() / ".local/share/ai-agents-kit/fixtures/mobile-ios.zip")))
-EXP_DIR = REPO / 'docs/experimentos/real-ios-gemini-antigravity-2026-11-09'
+EXP_DIR = common.FIXTURES / 'mobile/ios'
 AGENTAPI = Path.home() / '.gemini/antigravity/bin/agentapi'
 CLI = Path.home() / '.opencode/bin/opencode'
 TIMEOUT = 1800

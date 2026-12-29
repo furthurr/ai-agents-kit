@@ -315,27 +315,22 @@ def test_validate_passes() -> None:
 
 
 # ---------------------------------------------------------------------------
-# 12. README references match actual file locations
+# 12. README links to the installation guide; the guide names real scripts
 # ---------------------------------------------------------------------------
 def test_readme_references() -> None:
-    print("\n\033[1m[12] README.md: referencias a rutas existentes\033[0m")
+    print("\n\033[1m[12] README y guía de instalación: referencias a rutas existentes\033[0m")
 
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-
-    # Check that README references the new script paths, not the old ones
-    check("scripts/install/copilot.sh" in readme, "README referencia scripts/install/copilot.sh")
-    check("scripts/install/opencode.sh" in readme, "README referencia scripts/install/opencode.sh")
-    check("scripts/install/kiro.sh" in readme, "README referencia scripts/install/kiro.sh")
-    check("scripts/install/claude.sh" in readme, "README referencia scripts/install/claude.sh")
-    check("scripts/install/antigravity.sh" in readme, "README referencia scripts/install/antigravity.sh")
-    check("scripts/install/antigravity.ps1" in readme.replace("\\", "/"),
-          "README referencia scripts/install/antigravity.ps1")
-    check("scripts/backup/" in readme, "README referencia scripts/backup/")
-
-    # Should NOT reference old root scripts
-    check("./install.sh" not in readme, "README no referencia ./install.sh (viejo)")
-    check("./install-kiro.sh" not in readme, "README no referencia ./install-kiro.sh (viejo)")
-    check("./backup.sh" not in readme, "README no referencia ./backup.sh (viejo)")
+    guide = (ROOT / "docs/instalacion.md").read_text(encoding="utf-8").replace("\\", "/")
+    check("](docs/instalacion.md)" in readme, "README enlaza la guía de instalación")
+    for platform in ("copilot", "opencode", "kiro", "claude", "pi", "antigravity"):
+        for suffix in ("sh", "ps1"):
+            path = f"scripts/install/{platform}.{suffix}"
+            check(path in guide and (ROOT / path).is_file(), f"La guía referencia {path}")
+    check("scripts/backup/" in guide and (ROOT / "scripts/backup").is_dir(),
+          "La guía referencia scripts/backup/")
+    for old in ("./install.sh", "./install-kiro.sh", "./backup.sh"):
+        check(old not in readme and old not in guide, f"No se referencia {old} (viejo)")
 
 
 # ---------------------------------------------------------------------------

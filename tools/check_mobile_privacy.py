@@ -2,7 +2,7 @@
 """Local checks for anonymized mobile artifacts; never prints matched values.
 
 This bounded check does not inspect archives, Git history, credentials or images.
-It is not a universal secret detector. See docs/experimentos/PRIVACIDAD-MOVIL.md.
+It is not a universal secret detector. See docs/evaluaciones.md.
 """
 from pathlib import Path
 import json
@@ -11,6 +11,7 @@ import sys
 
 
 REPO = Path(__file__).resolve().parent.parent
+MOBILE_FIXTURES = Path('tools/fixtures/mobile')
 PERSONAL_HOME = re.compile(r'(?:/Users/|/home/)[^/\s"\x27`<>]+')
 FINGERPRINT = re.compile(r'^(?:[a-fA-F0-9]{40}|[a-fA-F0-9]{64})$')
 DETAIL_KEYS = {'stdout', 'stderr', 'prompt', 'response', 'output', 'error',
@@ -40,14 +41,7 @@ def json_findings(value, key=''):
 
 
 def paths(root):
-    patterns = (
-        'docs/experimentos/real-android-*/**/*',
-        'docs/experimentos/real-ios-*/**/*',
-        'docs/experimentos/archive/real-android-*/**/*',
-        'docs/experimentos/archive/real-ios-*/**/*',
-        'docs/experimentos/proyectos-arneses-comparativa/genera/*',
-    )
-    for path in sorted({p for pattern in patterns for p in root.glob(pattern)}):
+    for path in sorted((root / MOBILE_FIXTURES).rglob('*')):
         if (not path.is_file() or path.is_symlink()
                 or path.suffix not in {'.json', '.md', '.kt', '.swift'}
                 or any(p.startswith('.env') for p in path.relative_to(root).parts)
@@ -81,6 +75,9 @@ def check(root=REPO):
 
 def main():
     checked, findings = check()
+    if not checked:
+        print(f'Mobile privacy: no fixtures checked under {MOBILE_FIXTURES}.', file=sys.stderr)
+        return 1
     for path, line, category in findings:
         print(f'{path}:{line}: {category}')
     print(f'Mobile privacy: {checked} files checked; {len(findings)} findings. '

@@ -13,7 +13,8 @@ Un único prompt que hace dos cosas a la vez:
 1. Instalar la **última versión de MAS** (skills, agentes y referencias) en las seis plataformas soportadas.
 2. **Activar el modo autónomo** documentado en [modo-autonomo.md](modo-autonomo.md), sin borrar configuración propia ni saltarse denegaciones del host.
 
-Está pensado para reusarse: después de cada `git pull` del kit o de cada actualización del repositorio, porque **reinstalar MAS repone los `ask` de los agentes** y el perfil autónomo hay que volver a aplicarlo.
+Está pensado para reusarse después de cada actualización del kit, porque
+**reinstalar MAS repone los `ask` de los agentes** y el perfil autónomo hay que volver a aplicarlo.
 
 ## Cuándo usarlo
 
@@ -32,7 +33,8 @@ Está pensado para reusarse: después de cada `git pull` del kit o de cada actua
 Actualiza el MAS y activa el modo autónomo en las plataformas soportadas.
 
 FUENTE
-Repo: https://github.com/furthurr/ai-agents-kit (main; clona si no existe).
+Selecciona el último tag estable publicado en https://github.com/furthurr/ai-agents-kit/releases.
+Obtén el ZIP de código fuente de ese release o un clon superficial del tag.
 Norma: docs/extra-tools/modo-autonomo.md · Mínimos por host: docs/compatibilidad-hosts.md.
 
 ALCANCE
@@ -44,7 +46,7 @@ No edites canonical/, adapters/ ni generated/. Sin commit/push/tag/release salvo
 - Por plataforma registra CLI/app/extensión + versión, y si existe su perfil previo (~/.copilot, ~/.config/opencode, ~/.kiro, ~/.claude, ~/.pi/agent, ~/.gemini/config).
 - Versión por debajo del mínimo: instala igual, anota y cita el requisito.
 
-1) git -C <repo> pull --ff-only
+1) Trabaja desde el directorio de ese release; verifica el tag elegido.
 2) python3 tools/render.py && python3 tools/validate.py → si falla, para y reporta; no instales incompleto.
 3) Suite: test_install, test_integrity, test_host_compat, test_antigravity_install + bash -n scripts/install/*.sh scripts/backup/*.sh.
 4) Instala MAS en las 6 (bash o ps1) aunque el host no esté instalado (solo copian perfiles):

@@ -22,7 +22,7 @@ import retired_agents
 import developer_migration as migration
 
 ROOT = Path(__file__).resolve().parent.parent
-FROZEN = ROOT / "docs/experimentos/continuidad-developer-v2-refuerzos-2026-11-06/fuentes"
+FROZEN = ROOT / "tools/fixtures/developer_candidate2"
 ARCHIVE = ROOT / "tools/fixtures/developer_previous.json"
 DELTA_A = (
     "Vincula los criterios afectados con pruebas o checks observables, sin casos de relleno. "
@@ -75,16 +75,16 @@ def contract_errors(agent: str, skill: str) -> list[str]:
 
 
 class DeveloperContract(unittest.TestCase):
-    def test_frozen_sources_and_originals_are_unchanged(self):
-        originals = ROOT / "docs/experimentos/archive/developer-v2-dominios-build-gemini-2026-11-05/candidato"
-        for filename, original, sha in (
-            ("agent-candidato2.md", "agent.md", "67d8173d21000004496be59c5990b6d843ae5a956a4cfa06ff317562dc0de1d9"),
-            ("SKILL-candidato2.md", "SKILL.md", "2b06d8950e791cf911d5aea455b4e9bf9d404452da48239cc290872efc744d78"),
+    def test_frozen_sources_match_original_hashes(self):
+        # One copy per source. The original and the frozen copy must match
+        # these same digests when checking the relocation from v5.0.1.
+        for filename, sha in (
+            ("agent-candidato2.md", "67d8173d21000004496be59c5990b6d843ae5a956a4cfa06ff317562dc0de1d9"),
+            ("SKILL-candidato2.md", "2b06d8950e791cf911d5aea455b4e9bf9d404452da48239cc290872efc744d78"),
         ):
             with self.subTest(source=filename):
                 data = (FROZEN / filename).read_bytes()
                 self.assertEqual(hashlib.sha256(data).hexdigest(), sha)
-                self.assertEqual(data, (originals / original).read_bytes())
 
     def test_deltas_match_historical_code_without_importing_runners(self):
         for filename in ("mobile_benchmark_common.py", "real_android_harness_benchmark.py"):

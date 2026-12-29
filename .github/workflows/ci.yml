@@ -21,7 +21,7 @@ jobs:
         run: python tools/validate.py
       - name: Check supported secret signatures (read-only)
         run: python tools/check_secrets.py --tracked
-      - name: Check anonymized mobile evidence
+      - name: Check anonymized mobile fixtures
         run: python tools/check_mobile_privacy.py
       - name: Install ripgrep for offline harness tests
         run: |

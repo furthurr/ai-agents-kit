@@ -3,6 +3,16 @@
 Historial de cambios de MAS (Multi-Agent System). Las versiones siguen SemVer y
 los tags usan el formato `vX.Y.Z`.
 
+## [5.0.2] - 2026-12-28
+
+- Retirar experimentos históricos del árbol distribuido; conservar evidencias y
+  fixtures anonimizados imprescindibles para las pruebas vigentes.
+- Simplificar el README: instalación primero, migración opcional y enlaces a las
+  guías. Recomendar ZIP del release o clon superficial del tag.
+- Adaptar el banco opt-in de permisos a la API de OpenCode 2.5.1; mantener el
+  banco V1 histórico y distinguir decisiones del motor de ejecución de tools.
+- Conservar agentes, skills, permisos, adaptadores e instaladores sin cambios.
+
 ## [5.0.1] - 2026-12-28
 
 - Añadir una guía y un script opt-in para trasladar documentación MAS 4.x a

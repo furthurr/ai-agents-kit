@@ -255,6 +255,42 @@ Cubre integridad del pipeline y convenciones del repo. Ejecútalo junto a
 negativas de A/B, la preservación, la instalación/rollback en fixtures y la limpieza
 opt-in de OpenCode; no acredita conducta runtime ni sustituye un smoke con modelo.
 
+### Fixtures móviles y probe local de OpenCode
+
+Para verificar los fixtures y el arnés offline, usa el mismo conjunto que CI
+(Python 3.10, Git y `ripgrep` en Linux):
+
+```bash
+python3 -B tools/check_mobile_privacy.py
+python3 -B tools/test_mobile_privacy.py
+python3 -B tools/test_mobile_benchmark_common.py
+python3 -B tools/test_real_android_gemini_benchmark.py
+```
+
+El banco de permisos es independiente de los benchmarks móviles. Con OpenCode
+2.5.1, consulta primero la superficie HTTP en un perfil desechable, sin crear
+sesiones:
+
+```bash
+opencode --version
+opencode serve --help
+python3 -B tools/test_permissions_host.py --probe-api
+```
+
+El diagnóstico comprueba el esquema autenticado de la API V2 y la carga de
+los agentes reales en un perfil temporal. Ejecuta después
+`python3 -B tools/test_permissions_host.py`: comprueba las decisiones `allow`,
+`deny` y `ask` del motor de permisos, las solicitudes pendientes y las respuestas
+`once`/`reject`, sin generar prompts, llamar modelos o ejecutar herramientas.
+No acredita efectos sobre archivos, aislamiento absoluto ni consentimiento
+humano. El banco histórico V1 de ejecución de herramientas con proveedor
+simulado local se mantiene en `--legacy-v1-runtime` para la versión V1 compatible.
+
+Los laboratorios históricos de `docs/experimentos/` ya no se distribuyen. Sus
+runners y pruebas de investigación se reproducen desde un checkout aislado de
+`v5.0.1`, no desde el release actual. Los fixtures mínimos para la CI actual
+siguen en `tools/fixtures/`; la instalación no depende de experimentos.
+
 ## Importar mejoras hechas “en caliente”
 
 Si ajustaste un agente ya instalado en tu home y quieres traer el diff al repo:

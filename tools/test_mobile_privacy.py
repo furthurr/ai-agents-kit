@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Privacy regressions use synthetic data only."""
+import json
 from pathlib import Path
 import tempfile
 import unittest
@@ -23,8 +24,12 @@ class MobilePrivacyTests(unittest.TestCase):
         self.assertEqual(ignored.returncode, 0)
 
     def test_repository_mobile_artifacts_pass_bounded_check(self):
+        expected = {task[key] for adapter in (android, ios) for task in adapter.TASKS.values()
+                    for key in ('file', 'oracle_source')}
+        self.assertEqual(len(expected), 12)
+        self.assertTrue(expected.issubset(set(privacy.paths(privacy.REPO))))
         checked, findings = privacy.check()
-        self.assertGreater(checked, 0)
+        self.assertGreaterEqual(checked, len(expected))
         self.assertEqual(findings, [])
 
     def test_ci_runs_mobile_privacy_gate(self):
@@ -36,7 +41,18 @@ class MobilePrivacyTests(unittest.TestCase):
     def test_aggregates_and_redacted_details_are_accepted(self):
         record = {'passed': 8, 'rate': 0.5, 'done': True, 'unknown': None,
                   'stdout': '[REDACTED_MOBILE_EVIDENCE]'}
-        self.assertEqual(privacy.json_findings(record), set())
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / privacy.MOBILE_FIXTURES / 'android/resultados.json'
+            source.parent.mkdir(parents=True)
+            source.write_text(json.dumps(record), encoding='utf-8')
+            self.assertEqual(privacy.check(root), (1, []))
+            record['stdout'] = 'synthetic execution detail'
+            source.write_text(json.dumps(record), encoding='utf-8')
+            relative = str(source.relative_to(root))
+            self.assertEqual(privacy.check(root), (1, [(relative, 1, 'raw_execution_detail')]))
+            source.write_text('{', encoding='utf-8')
+            self.assertEqual(privacy.check(root), (1, [(relative, 1, 'invalid_json')]))
 
     def test_raw_details_and_fingerprints_are_reported_without_values(self):
         findings = privacy.json_findings({'command': 'synthetic command',
@@ -51,7 +67,7 @@ class MobilePrivacyTests(unittest.TestCase):
     def test_only_fixture_packages_are_accepted(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            source = root / 'docs/experimentos/real-android-synthetic/oraculos/Test.kt'
+            source = root / privacy.MOBILE_FIXTURES / 'android/oraculos/Test.kt'
             source.parent.mkdir(parents=True)
             source.write_text('package com.example.mobilefixture.tests\n')
             self.assertEqual(privacy.check(root), (1, []))
@@ -61,11 +77,16 @@ class MobilePrivacyTests(unittest.TestCase):
     def test_archives_and_images_are_not_read(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            parent = root / 'docs/experimentos/real-ios-synthetic'
+            parent = root / privacy.MOBILE_FIXTURES / 'ios'
             parent.mkdir(parents=True)
             (parent / 'image.png').write_bytes(b'not an image')
             (parent / 'fixture.zip').write_bytes(b'not an archive')
             self.assertEqual(privacy.check(root), (0, []))
+
+    def test_cli_fails_when_no_fixtures_are_checked(self):
+        with tempfile.TemporaryDirectory() as directory:
+            with patch.object(privacy, 'check', return_value=privacy.check(Path(directory))):
+                self.assertEqual(privacy.main(), 1)
 
     def test_adapters_accept_explicit_fixture_archives(self):
         try:

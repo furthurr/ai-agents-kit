@@ -30,6 +30,7 @@ import xml.etree.ElementTree as ET
 import zipfile
 
 REPO = Path(__file__).resolve().parent.parent
+FIXTURES = REPO / 'tools/fixtures'
 PROTOCOL = 'mobile-benchmark-v2'
 DEFAULT_MODEL = 'openai/gpt-6-luna'
 ARMS = ('v2_reforzado', 'developer_actual', 'v2', 'build_mas', 'build_sin_mas')
@@ -126,7 +127,7 @@ def source_profile(arm):
         if arm == 'developer_actual':
             agent = render(load(REPO / 'canonical/agents/developer.md'))
         else:
-            candidate = REPO / 'docs/experimentos/continuidad-developer-v2-refuerzos-2026-11-06/fuentes'
+            candidate = FIXTURES / 'developer_candidate2'
             agent = load(candidate / 'agent-candidato2.md').replace('__SKILL__', primary_skill(arm))
             skill = load(candidate / 'SKILL-candidato2.md')
             if arm == 'v2_reforzado':

@@ -4,6 +4,10 @@ Usa este procedimiento si tu proyecto conserva documentación MAS en las rutas d
 4.x. Si el proyecto es nuevo o ya usa solo `.mas/`, no necesitas migrar. La utilidad
 es independiente de agentes, instaladores y hosts LLM.
 
+MAS 5 agrupa los ocho dominios de documentación bajo `.mas/`. El README y
+`AGENTS.md` de la raíz conservan su ubicación. Para otras guías Markdown, indica
+su ruta al orquestador y revisa los [permisos del host](../../permisos-hosts.md).
+
 ## Obtener y verificar el script
 
 Runtime mínimo: **Python 3.10**, sin paquetes adicionales. Usa `python` o el nombre
@@ -13,7 +17,7 @@ actual y no necesita red ni privilegios elevados.
 1. Abre la [release v5.0.1](https://github.com/furthurr/ai-agents-kit/releases/tag/v5.0.1)
    e identifica el commit al que apunta su tag. Descarga el
    [script fijado a v5.0.1](https://raw.githubusercontent.com/furthurr/ai-agents-kit/v5.0.1/docs/extra-tools/migracion-mas/migrar.py)
-   y revisa su contenido. Las URLs de versión solo están disponibles al publicar.
+   y revisa su contenido. El tag fija la guía y el script de este procedimiento.
 2. Calcula el SHA-256 sin ejecutar el script y compáralo con el publicado en la release:
 
    ```text

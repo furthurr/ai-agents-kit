@@ -88,10 +88,14 @@ python3 -B tools/check_links.py
 
 La suite estática comprueba fronteras positivas/negativas, precedencia declarada,
 preservación de remediación/release y ausencia de autoaprobación por prefijos Git.
-No es un evaluador oficial del host. El probe opt-in usa OpenCode real, perfil
-temporal y proveedor **simulado local** para solicitar tools de forma determinista:
-comprueba ejecución, bloqueo y consentimiento por API. No mide conducta de un LLM
-real ni acredita voluntad humana por una aprobación automatizada de fixture.
+No es un evaluador oficial del host. Con OpenCode 2.5.1, el probe opt-in
+comprueba decisiones del motor real de permisos mediante la API V2, incluyendo
+solicitudes `ask` y respuestas temporales/rechazos. Usa un perfil desechable,
+sin prompts, modelos ni efectos sobre archivos. No sustituye una prueba de
+herramientas de extremo a extremo. El banco histórico de ejecución con proveedor
+simulado local se conserva mediante `--legacy-v1-runtime` para OpenCode V1.
+Ningún probe mide conducta de un LLM real ni acredita voluntad humana por una
+aprobación automatizada de fixture.
 Fallo, timeout, falta de tool o versión incompatible se registran como tales;
 nunca convertir una ejecución incompleta en PASS.
 

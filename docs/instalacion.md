@@ -15,6 +15,21 @@ completo en cada render.
 Versiones mínimas, formatos y comportamiento con hosts antiguos:
 [compatibilidad-hosts.md](compatibilidad-hosts.md).
 
+## Obtener la versión publicada
+
+Para instalar o actualizar, elige un tag estable en
+[Releases](https://github.com/furthurr/ai-agents-kit/releases) y extrae su
+**Source code (zip)** en un directorio nuevo. También puedes clonar solo ese tag:
+
+```bash
+git clone --depth 1 --branch TAG https://github.com/furthurr/ai-agents-kit.git
+```
+
+Sustituye `TAG` por el tag publicado que elegiste. Un clon completo conserva el
+historial; retirar archivos del árbol de una versión no reduce ese historial.
+El ZIP es suficiente para instalar. Algunas pruebas de mantenimiento necesitan
+el historial Git indicado en la [guía de desarrollo](desarrollo.md).
+
 ## Flujo recomendado
 
 Siempre en este orden:
@@ -460,8 +475,9 @@ inventario se ignoran sin seguirlos. No modifica la instalación ni promociona a
 
 ## Actualizar el kit
 
+Desde el directorio del nuevo release, repite el flujo de instalación:
+
 ```bash
-git pull
 python3 tools/render.py
 python3 tools/validate.py
 ./scripts/install/<plataforma>.sh

@@ -19,7 +19,7 @@ from mobile_benchmark_common import (ARMS, DELTA_A, DELTA_B, SECRETS, agent_name
 REPO = common.REPO
 BASE_ZIP = Path(os.environ.get("MOBILE_BENCHMARK_ANDROID_ARCHIVE",
     str(Path.home() / ".local/share/ai-agents-kit/fixtures/mobile-android.zip")))
-PACKAGE = REPO / 'docs/experimentos/real-android-gemini-2026-11-08'
+PACKAGE = common.FIXTURES / 'mobile/android'
 CLI = Path.home() / '.opencode/bin/opencode'
 MODEL = common.DEFAULT_MODEL
 JAVA_HOME = '/opt/homebrew/opt/openjdk@21'
