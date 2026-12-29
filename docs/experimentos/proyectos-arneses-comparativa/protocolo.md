@@ -54,7 +54,7 @@ Experimento de un factor: **el arnés**. Constantes:
 8. **SDD**: se usa el agente `sdd` y la skill `sdd-spec` generados por el MAS. El
    prompt añade una preaprobación explícita del Gate 3 y prohíbe preguntas
    interactivas, porque la corrida no tiene usuario. El agente puede crear el
-   artefacto `.sdd/specs/<ruta>/spec.md` que exige SDD-Tiny; se contabiliza como
+   artefacto `.mas/sdd/specs/<ruta>/spec.md` que exige SDD-Tiny; se contabiliza como
    metodología, no como código de producto.
 9. **SDD, lectura de referencias**: el perfil aislado no permite que el agente lea
    directamente archivos de la skill fuera del workspace (p. ej.
@@ -117,7 +117,7 @@ del arnés.
 
 Los brazos SDD producen artefactos de proceso antes o durante el código:
 
-- SDD-Tiny: `.sdd/specs/<ruta>/spec.md`.
+- SDD-Tiny: `.mas/sdd/specs/<ruta>/spec.md`.
 - superpowers-sdd: `docs/superpowers/plans/<plan>.md`.
 - ecc-plan: el plan se devuelve en el resultado del subagente `planner`, sin
   archivo.
@@ -131,7 +131,7 @@ Los brazos SDD producen artefactos de proceso antes o durante el código:
 
 `evaluate_arm` separa:
 
-- `methodology_files` / `methodology_lines`: rutas bajo `.sdd/`,
+- `methodology_files` / `methodology_lines`: rutas bajo `.mas/sdd/`,
   `docs/superpowers/`, `plans/`, `.kiro/specs/`, `openspec/` o `specs/`.
 - `product_lines` y `out_of_scope_files`: código de producto; esos artefactos no
   cuentan como fuera de alcance.
@@ -146,7 +146,7 @@ superpowers 45, el spec de cc-sdd 61 y el producto 102–186.
 2. Se elimina el oráculo y se ejecuta la suite original.
 3. Se calcula `git status --porcelain -uall` y `git diff --numstat HEAD`.
 4. Se comparan los archivos tocados contra los tres archivos esperados por la tarea.
-5. Se separan artefactos de metodología (`.sdd/`, `docs/superpowers/`, `plans/`)
+5. Se separan artefactos de metodología (`.mas/sdd/`, `docs/superpowers/`, `plans/`)
    de archivos de producto y se calculan `product_lines` y `methodology_lines`.
 6. Se guarda `{install,preflight,run,eval}.json` y `events.jsonl` por brazo en
    `…/task_1/evidence/`.

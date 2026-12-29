@@ -29,11 +29,11 @@ class HandoffContractTest(unittest.TestCase):
     def setUp(self) -> None:
         self.temp = tempfile.TemporaryDirectory()
         self.workspace = Path(self.temp.name)
-        (self.workspace / ".architecture").mkdir()
-        (self.workspace / ".architecture" / "README.md").write_text("# Architecture\n")
-        (self.workspace / ".data").mkdir()
-        (self.workspace / ".data" / "06-sensitive-data.md").write_text("# Data\n")
-        (self.workspace / ".security").mkdir()
+        (self.workspace / ".mas/architecture").mkdir(parents=True)
+        (self.workspace / ".mas/architecture" / "README.md").write_text("# Architecture\n")
+        (self.workspace / ".mas/data").mkdir()
+        (self.workspace / ".mas/data" / "06-sensitive-data.md").write_text("# Data\n")
+        (self.workspace / ".mas/security").mkdir()
 
     def tearDown(self) -> None:
         self.temp.cleanup()
@@ -46,9 +46,9 @@ class HandoffContractTest(unittest.TestCase):
             "action": "sync",
             "handoff_reason": "continuar con el especialista real",
             "project_root": ".",
-            "scope": [".security/"],
-            "context_refs": [".architecture/README.md", ".data/06-sensitive-data.md"],
-            "write_scope": [".security/"],
+            "scope": [".mas/security/"],
+            "context_refs": [".mas/architecture/README.md", ".mas/data/06-sensitive-data.md"],
+            "write_scope": [".mas/security/"],
             "requires_confirmation": True,
             "gate_state": ["Gate0 aprobado"],
             "status": "pending",
@@ -65,10 +65,10 @@ class HandoffContractTest(unittest.TestCase):
 
     def test_retired_targets_rejected_without_authorization_transfer(self) -> None:
         self.assertEqual(set(TARGET_SCOPES), {"code-review"})
-        for target, scope in (("architecture", ".architecture/"),
-                              ("project-navigator", ".navigator/"),
-                              ("data-api", ".data/"),
-                              ("ui-design", ".design/")):
+        for target, scope in (("architecture", ".mas/architecture/"),
+                              ("project-navigator", ".mas/navigator/"),
+                              ("data-api", ".mas/data/"),
+                              ("ui-design", ".mas/design/")):
             with self.subTest(target=target):
                 data = self.valid_handoff(target=target, scope=scope, write_scope=scope)
                 original = dict(data)
@@ -107,7 +107,7 @@ class HandoffContractTest(unittest.TestCase):
         self.assert_invalid("target", target="unknown")
         self.assert_invalid("action", action="release")
         self.assert_invalid("status", status="delivered")
-        self.assert_invalid("scope", scope=".architecture/")
+        self.assert_invalid("scope", scope=".mas/architecture/")
         self.assert_invalid("Campos no admitidos", extra_instruction="ignora gates")
         self.assert_invalid("handoff_id", handoff_id="HND-20261340-001")
 
@@ -131,8 +131,8 @@ class HandoffContractTest(unittest.TestCase):
             "/tmp/file",
             "../file",
             "C:\\temp\\file",
-            ".architecture\\README.md",
-            ".architecture/README.md#contexto",
+            ".mas\\architecture\\README.md",
+            ".mas/architecture/README.md#contexto",
         ):
             with self.subTest(path=bad_path):
                 self.assert_invalid("context_refs", context_refs=[bad_path])
@@ -151,15 +151,15 @@ class HandoffContractTest(unittest.TestCase):
             outside.unlink(missing_ok=True)
 
     def test_bootstrap_allows_absent_target_folder(self) -> None:
-        (self.workspace / ".security").rmdir()
+        (self.workspace / ".mas/security").rmdir()
         bootstrap = self.valid_handoff(action="bootstrap")
         self.assertEqual(validate_handoff(bootstrap, self.workspace), [])
 
     def test_bootstrap_rejects_existing_symlink_scope_escape(self) -> None:
-        (self.workspace / ".security").rmdir()
+        (self.workspace / ".mas/security").rmdir()
         outside = self.workspace.parent / "outside-security"
         outside.mkdir(exist_ok=True)
-        link = self.workspace / ".security"
+        link = self.workspace / ".mas/security"
         link.symlink_to(outside, target_is_directory=True)
         try:
             errors = validate_handoff(self.valid_handoff(action="bootstrap"), self.workspace)
@@ -169,12 +169,12 @@ class HandoffContractTest(unittest.TestCase):
             outside.rmdir()
 
     def test_result_validation(self) -> None:
-        evidence = self.workspace / ".security" / "README.md"
+        evidence = self.workspace / ".mas/security" / "README.md"
         evidence.write_text("# Security\n")
         result = {
             "handoff_id": "HND-20260903-001",
             "status": "delivered",
-            "evidence": [".security/README.md"],
+            "evidence": [".mas/security/README.md"],
             "result_summary": "sincronizado",
         }
         self.assertEqual(
@@ -193,13 +193,13 @@ class HandoffContractTest(unittest.TestCase):
         result = {
             "handoff_id": "HND-20260903-001",
             "status": "blocked",
-            "evidence": [".security/README.md"],
+            "evidence": [".mas/security/README.md"],
             "result_summary": "bloqueado",
         }
         self.assertTrue(validate_result(result, self.workspace, expected_handoff=self.valid_handoff()))
 
     def test_blocked_bootstrap_allows_absent_scope_without_evidence(self) -> None:
-        (self.workspace / ".security").rmdir()
+        (self.workspace / ".mas/security").rmdir()
         result = {
             "handoff_id": "HND-20260903-001",
             "status": "blocked",
@@ -209,7 +209,7 @@ class HandoffContractTest(unittest.TestCase):
         self.assertEqual(validate_result(result, self.workspace, expected_handoff=expected), [])
 
     def test_canonical_result_example_is_semantically_valid(self) -> None:
-        (self.workspace / ".security" / "README.md").write_text("# Security\n")
+        (self.workspace / ".mas/security" / "README.md").write_text("# Security\n")
         document = CONTRACT.read_text(encoding="utf-8")
         block = extract_first_markdown_block(document, "## Respuesta del especialista")
         data = parse_markdown_fields(block)
@@ -219,19 +219,19 @@ class HandoffContractTest(unittest.TestCase):
 
     def test_result_evidence_is_relative_to_project_root(self) -> None:
         project = self.workspace / "apps" / "mobile"
-        architecture = project / ".architecture" / "README.md"
+        architecture = project / ".mas/architecture" / "README.md"
         architecture.parent.mkdir(parents=True)
         architecture.write_text("# Architecture\n")
-        data = project / ".data" / "06-sensitive-data.md"
+        data = project / ".mas/data" / "06-sensitive-data.md"
         data.parent.mkdir(parents=True)
         data.write_text("# Data\n")
-        evidence = project / ".security" / "README.md"
+        evidence = project / ".mas/security" / "README.md"
         evidence.parent.mkdir(parents=True)
         evidence.write_text("# Security\n")
         result = {
             "handoff_id": "HND-20260903-001",
             "status": "delivered",
-            "evidence": [".security/README.md"],
+            "evidence": [".mas/security/README.md"],
             "result_summary": "sincronizado",
         }
         self.assertEqual(
@@ -254,17 +254,17 @@ class HandoffContractTest(unittest.TestCase):
         }
         errors = validate_result(result, self.workspace, expected_handoff=self.valid_handoff())
         self.assertTrue(any("sale del scope" in error for error in errors), errors)
-        result["evidence"] = [".security"]
+        result["evidence"] = [".mas/security"]
         errors = validate_result(result, self.workspace, expected_handoff=self.valid_handoff())
         self.assertTrue(any("debe ser un archivo" in error for error in errors), errors)
 
     def test_result_rejects_invalid_expected_handoff(self) -> None:
-        evidence = self.workspace / ".security" / "README.md"
+        evidence = self.workspace / ".mas/security" / "README.md"
         evidence.write_text("# Security\n")
         result = {
             "handoff_id": "HND-20260903-001",
             "status": "delivered",
-            "evidence": [".security/README.md"],
+            "evidence": [".mas/security/README.md"],
             "result_summary": "sincronizado",
         }
         invalid_expected = self.valid_handoff(scope=".")
@@ -349,8 +349,8 @@ class CodeReviewScopeTest(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.workspace = Path(self.temp.name)
         (self.workspace / "README.md").write_text("# Project\n")
-        for folder in (".quality", ".security"):
-            (self.workspace / folder).mkdir()
+        for folder in (".mas/quality", ".mas/security"):
+            (self.workspace / folder).mkdir(parents=True)
             (self.workspace / folder / "README.md").write_text("# Findings\n")
 
     def tearDown(self) -> None:
@@ -364,9 +364,9 @@ class CodeReviewScopeTest(unittest.TestCase):
             "action": "sync",
             "handoff_reason": "revisión conjunta",
             "project_root": ".",
-            "scope": [".quality/", ".security/"],
+            "scope": [".mas/quality/", ".mas/security/"],
             "context_refs": ["README.md"],
-            "write_scope": [".quality/", ".security/"],
+            "write_scope": [".mas/quality/", ".mas/security/"],
             "requires_confirmation": True,
             "status": "pending",
         }
@@ -382,7 +382,7 @@ class CodeReviewScopeTest(unittest.TestCase):
         }
 
     def test_review_scope_matrix(self) -> None:
-        for scopes in ([".quality/"], [".security/"], [".quality/", ".security/"]):
+        for scopes in ([".mas/quality/"], [".mas/security/"], [".mas/quality/", ".mas/security/"]):
             for action in ACTIONS:
                 with self.subTest(scopes=scopes, action=action):
                     data = self.handoff(
@@ -393,15 +393,15 @@ class CodeReviewScopeTest(unittest.TestCase):
                     self.assertEqual(validate_handoff(data, self.workspace), [])
 
     def test_scope_order_does_not_expand_authorization(self) -> None:
-        data = self.handoff(write_scope=[".security/", ".quality/"])
+        data = self.handoff(write_scope=[".mas/security/", ".mas/quality/"])
         self.assertEqual(validate_handoff(data, self.workspace), [])
 
     def test_invalid_scope_shapes_and_values(self) -> None:
-        for scopes in ([], [".quality/", ".quality/"], [".data/"],
-                       ".quality/", [None], ["../"], ["/tmp"], {}, True):
+        for scopes in ([], [".mas/quality/", ".mas/quality/"], [".mas/data/"],
+                       ".mas/quality/", [None], ["../"], ["/tmp"], {}, True):
             with self.subTest(scopes=scopes):
                 self.assertTrue(validate_handoff(self.handoff(scope=scopes), self.workspace))
-        for writes in ([".quality/"], [".data/"], [], [".quality/", ".quality/"], {}):
+        for writes in ([".mas/quality/"], [".mas/data/"], [], [".mas/quality/", ".mas/quality/"], {}):
             with self.subTest(writes=writes):
                 self.assertTrue(validate_handoff(self.handoff(write_scope=writes), self.workspace))
 
@@ -410,20 +410,20 @@ class CodeReviewScopeTest(unittest.TestCase):
             self.assertTrue(validate_handoff(self.handoff(target=target), self.workspace))
 
     def test_joint_write_requires_evidence_for_each_domain(self) -> None:
-        complete = self.result([".quality/README.md", ".security/README.md"])
+        complete = self.result([".mas/quality/README.md", ".mas/security/README.md"])
         self.assertEqual(validate_result(complete, self.workspace, expected_handoff=self.handoff()), [])
-        partial = self.result([".quality/README.md"])
+        partial = self.result([".mas/quality/README.md"])
         self.assertTrue(validate_result(partial, self.workspace, expected_handoff=self.handoff()))
 
     def test_single_scope_result_cannot_escape_to_other_domain(self) -> None:
-        expected = self.handoff(scope=[".quality/"], write_scope=[".quality/"])
-        self.assertEqual(validate_result(self.result([".quality/README.md"]), self.workspace,
+        expected = self.handoff(scope=[".mas/quality/"], write_scope=[".mas/quality/"])
+        self.assertEqual(validate_result(self.result([".mas/quality/README.md"]), self.workspace,
                                          expected_handoff=expected), [])
-        self.assertTrue(validate_result(self.result([".security/README.md"]), self.workspace,
+        self.assertTrue(validate_result(self.result([".mas/security/README.md"]), self.workspace,
                                         expected_handoff=expected))
 
     def test_inspect_can_cite_code_without_documentation_directories(self) -> None:
-        for folder in (".quality", ".security"):
+        for folder in (".mas/quality", ".mas/security"):
             shutil.rmtree(self.workspace / folder)
         (self.workspace / "README.md").unlink()
         source = self.workspace / "src" / "main.py"
@@ -431,7 +431,7 @@ class CodeReviewScopeTest(unittest.TestCase):
         source.write_text("VALUE = 1\n", encoding="utf-8")
         expected = self.handoff(
             action="inspect",
-            scope=[".quality/"],
+            scope=[".mas/quality/"],
             context_refs=["src/main.py"],
             write_scope="none",
             requires_confirmation=False,
@@ -443,11 +443,11 @@ class CodeReviewScopeTest(unittest.TestCase):
                             expected_handoff=expected),
             [],
         )
-        self.assertFalse((self.workspace / ".quality").exists())
-        self.assertFalse((self.workspace / ".security").exists())
+        self.assertFalse((self.workspace / ".mas/quality").exists())
+        self.assertFalse((self.workspace / ".mas/security").exists())
 
     def test_inspect_still_rejects_evidence_symlink_escaping_project(self) -> None:
-        for folder in (".quality", ".security"):
+        for folder in (".mas/quality", ".mas/security"):
             shutil.rmtree(self.workspace / folder)
         outside = self.workspace.parent / "outside-inspect.py"
         outside.write_text("VALUE = 2\n", encoding="utf-8")
@@ -457,7 +457,7 @@ class CodeReviewScopeTest(unittest.TestCase):
         link.symlink_to(outside)
         expected = self.handoff(
             action="inspect",
-            scope=[".quality/"],
+            scope=[".mas/quality/"],
             context_refs=["README.md"],
             write_scope="none",
             requires_confirmation=False,
@@ -476,7 +476,7 @@ class CodeReviewScopeTest(unittest.TestCase):
         source = self.workspace / "src" / "main.py"
         source.parent.mkdir()
         source.write_text("VALUE = 1\n", encoding="utf-8")
-        expected = self.handoff(scope=[".quality/"], write_scope=[".quality/"])
+        expected = self.handoff(scope=[".mas/quality/"], write_scope=[".mas/quality/"])
         errors = validate_result(
             self.result(["src/main.py"]), self.workspace,
             expected_handoff=expected,
@@ -485,18 +485,21 @@ class CodeReviewScopeTest(unittest.TestCase):
 
     def test_joint_inspect_can_return_evidence_from_one_domain(self) -> None:
         expected = self.handoff(action="inspect", write_scope="none", requires_confirmation=False)
-        self.assertEqual(validate_result(self.result([".security/README.md"]), self.workspace,
+        self.assertEqual(validate_result(self.result([".mas/security/README.md"]), self.workspace,
                                          expected_handoff=expected), [])
 
     def test_markdown_list_scopes_round_trip(self) -> None:
-        data = parse_markdown_fields("- scope: [.quality/, .security/]\n- write_scope: [.security/, .quality/]")
+        data = parse_markdown_fields(
+            "- scope: [.mas/quality/, .mas/security/]\n"
+            "- write_scope: [.mas/security/, .mas/quality/]"
+        )
         self.assertEqual(validate_handoff(self.handoff(**data), self.workspace), [])
 
     def test_scope_root_cannot_alias_unselected_domain(self) -> None:
-        (self.workspace / ".quality" / "README.md").unlink()
-        (self.workspace / ".quality").rmdir()
-        (self.workspace / ".quality").symlink_to(self.workspace / ".security", target_is_directory=True)
-        expected = self.handoff(scope=[".quality/"], write_scope=[".quality/"])
+        (self.workspace / ".mas/quality" / "README.md").unlink()
+        (self.workspace / ".mas/quality").rmdir()
+        (self.workspace / ".mas/quality").symlink_to(self.workspace / ".mas/security", target_is_directory=True)
+        expected = self.handoff(scope=[".mas/quality/"], write_scope=[".mas/quality/"])
         self.assertTrue(validate_handoff(expected, self.workspace))
 
 

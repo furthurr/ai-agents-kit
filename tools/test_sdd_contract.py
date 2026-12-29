@@ -159,7 +159,7 @@ def test_sdd_tiny_contract() -> None:
         "## Checklist", "## Verificación y cierre",
     ], "Tiny: el spec requiere exactamente cuatro secciones breves")
     for term in (
-        "un único archivo `.sdd/specs/<ruta-spec>/spec.md`", "antes de modificar código",
+        "un único archivo `.mas/sdd/specs/<ruta-spec>/spec.md`", "antes de modificar código",
         "actualiza en el mismo path", "estado inicial `planificado`", "gate 3",
         "gate 4", "comandos", "resultados realmente observados", "fallos locales previos",
         "reparaciones", "solo planificación", "no autoriza cambios",
@@ -728,7 +728,7 @@ def test_spec_paths_support_grouping() -> None:
     skill = read(SDD / "SKILL.md")
     normalized_skill = normalized(skill)
 
-    check("Destino: `.sdd/specs/<ruta-spec>/`" in skill, "la spec usa una ruta relativa extensible")
+    check("Destino: `.mas/sdd/specs/<ruta-spec>/`" in skill, "la spec usa una ruta relativa extensible")
     check("`<nombre-feature>/`" in skill, "las rutas planas siguen siendo válidas")
     check("`modo-invitado/android-contactos/`" in skill, "el contrato ejemplifica agrupación por módulo")
     check("ruta relativa completa identifica la spec" in normalized_skill,
@@ -742,13 +742,13 @@ def test_spec_paths_support_grouping() -> None:
     check("busca recursivamente" in normalized_skill, "la reanudación descubre specs anidadas")
     check("varias candidatas plausibles" in normalized_skill and "pregunta" in normalized_skill,
           "la reanudación ambigua requiere elección del usuario")
-    check("no contiene `..`" in normalized_skill and "permanece bajo `.sdd/specs/`" in normalized_skill,
-          "las rutas no pueden escapar de .sdd/specs")
+    check("no contiene `..`" in normalized_skill and "permanece bajo `.mas/sdd/specs/`" in normalized_skill,
+          "las rutas no pueden escapar de .mas/sdd/specs")
 
     manifest = json.loads((ROOT / "canonical" / "manifest.json").read_text(encoding="utf-8"))
     for platform in manifest["platforms"]:
         generated = read(ROOT / "generated" / platform / "skills" / "sdd-spec" / "SKILL.md")
-        check("Destino: `.sdd/specs/<ruta-spec>/`" in generated,
+        check("Destino: `.mas/sdd/specs/<ruta-spec>/`" in generated,
               f"{platform}: propaga soporte de rutas agrupadas")
         check("`modo-invitado/android-contactos/`" in generated,
               f"{platform}: propaga el ejemplo agrupado")
@@ -890,7 +890,7 @@ def test_navigator_context_contract() -> None:
         "la ausencia o el desfase degradan hacia fuentes directas",
     )
     check(
-        "no crea ni actualiza `.navigator/`" in normalized_reference and "aprobación explícita" in normalized_reference,
+        "no crea ni actualiza `.mas/navigator/`" in normalized_reference and "aprobación explícita" in normalized_reference,
         "SDD no escribe Navigator sin aprobación explícita",
     )
     check(

@@ -21,7 +21,7 @@
 ## Docs y contexto externo
 - `README.md` — <nota breve o "presente">
 - `AGENTS.md` / `CLAUDE.md` / otras — <presente|ausente; no pegar contenido>
-- Carpetas canonicas (`.architecture/`, `.data/`, ...) — <paths si existen>
+- Carpetas canonicas (`.mas/architecture/`, `.mas/data/`, ...) — <paths si existen>
 
 ## Riesgos y restricciones
 - <areas delicadas, PII, no tocar sin cuidado>

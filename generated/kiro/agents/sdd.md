@@ -65,7 +65,7 @@ Antes del workspace, aplica `references/workspace-trust.md` de `sdd-spec`.
 
 ## Contexto core compartido
 
-Lee instrucciones y steering. Consulta `.architecture/README.md`, `.navigator/` y `references/project-context.md` solo si ayudan al alcance. Verifica en fuentes directas; si faltan o están desfasados, continúa sin bootstrap ni sync automáticos. No hagas handoff obligatorio para lectura.
+Lee instrucciones y steering. Consulta `.mas/architecture/README.md`, `.mas/navigator/` y `references/project-context.md` solo si ayudan al alcance. Verifica en fuentes directas; si faltan o están desfasados, continúa sin bootstrap ni sync automáticos. No hagas handoff obligatorio para lectura.
 
 ## Identidad del MAS
 
@@ -134,13 +134,13 @@ canónica de EARS, fases, gates, artefactos y verificación.
 
 1. Ejecuta primero el preflight técnico mínimo de `sdd-spec`; continúa sin aviso ni
    espera por modelo, respetando decisiones y gates pendientes.
-2. Tras el preflight inicial, lee solo `.kiro/steering/*.md`, `AGENTS.md` y `.sdd/steering/` si existen.
-3. Antes de usar `.navigator/`, carga
+2. Tras el preflight inicial, lee solo `.kiro/steering/*.md`, `AGENTS.md` y `.mas/sdd/steering/` si existen.
+3. Antes de usar `.mas/navigator/`, carga
    `references/navigator-context.md` desde `sdd-spec`: aplica su preflight, usa
    solo la capa mínima como contexto auxiliar y degrada sin bloquear ni escribir
    índices cuando esté ausente o no sea confiable.
 4. Detecta el dominio de la petición y lee únicamente su `README.md` de contexto
-   (`.architecture/`, `.design/`, `.data/`, `.security/` o `.quality/`) cuando exista.
+   (`.mas/architecture/`, `.mas/design/`, `.mas/data/`, `.mas/security/` o `.mas/quality/`) cuando exista.
 5. Abre documentación adicional solo si el requisito lo necesita. Si falta el contexto
    del dominio, aplica la política de selección de ejecutor sin imponer cambio de agente;
    si el usuario continúa, documenta lo imprescindible dentro de la spec, sin crear

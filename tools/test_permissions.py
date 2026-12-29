@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parent.parent
-DOMAINS = (".navigator", ".architecture", ".data", ".design", ".quality", ".security")
+DOMAINS = (".mas/navigator", ".mas/architecture", ".mas/data", ".mas/design", ".mas/quality", ".mas/security")
 SPECIALISTS = ("code-review", "developer", "sdd", "git-release-manager")
 
 
@@ -44,7 +44,8 @@ class PermissionContracts(unittest.TestCase):
                     self.assertEqual(opencode_rule(rules, path), "ask")
         for path in ("src/app.py", "tests/test_app.py", ".github/workflows/ci.yml",
                      "docs/script.py", "docs/config.json", "docs/report.md.bak",
-                     "/fixture/repo/docs/script.py", ".sdd/specs/x/tasks.md", ".release/state.json",
+                      "/fixture/repo/docs/script.py", ".mas/sdd/specs/x/tasks.md", ".mas/release/state.json",
+                      ".mas", ".mas/report.md", ".mas/other/report.md", ".architecture/report.md",
                      "graphify-out/graph.json", "/fixture/repo/src/report.md", "/fixture/outside.txt",
                      "CLAUDE.md", "GEMINI.md", "AGENTS.md.bak", "my-AGENTS.md",
                      "/fixture/repo/CLAUDE.md", "/fixture/repo/AGENTS.md.bak"):
@@ -55,7 +56,7 @@ class PermissionContracts(unittest.TestCase):
         permission = adapter("opencode", "documentation-orchestrator")["permission"]
         # Absolute patterns are needed by actual write/edit tools. They cannot
         # identify cwd dynamically; exterior access and semantic scope still gate.
-        self.assertEqual(opencode_rule(permission["edit"], "/fixture/other/.data/report.md"), "ask")
+        self.assertEqual(opencode_rule(permission["edit"], "/fixture/other/.mas/data/report.md"), "ask")
         self.assertEqual(permission["external_directory"], "ask")
 
     def test_documentation_cannot_bypass_role_through_general_delegation(self):
@@ -83,7 +84,7 @@ class PermissionContracts(unittest.TestCase):
             for path in ("src/fixture.py", "tests/test_fixture.py", "VERSION", "CHANGELOG.md"):
                 self.assertEqual(opencode_rule(permission["edit"], path), "ask", agent)
             if agent == "developer":
-                self.assertEqual(opencode_rule(permission["edit"], ".sdd/specs/feature/tasks.md"), "deny")
+                self.assertEqual(opencode_rule(permission["edit"], ".mas/sdd/specs/feature/tasks.md"), "deny")
             for command in ("python3 -m unittest", "git status --short", "git commit -m fixture",
                             "git push origin fixture", "git tag fixture", "rm nonexistent-fixture"):
                 self.assertEqual(opencode_rule(permission["bash"], command), "ask", agent)
@@ -132,7 +133,8 @@ class PermissionContracts(unittest.TestCase):
         for path in ("src/app.py", "tests/test_app.py", ".github/workflows/ci.yml",
                      "docs/script.py", "docs/config.json", "docs/report.md.bak",
                      "CLAUDE.md", "GEMINI.md", "AGENTS.md.bak", "my-AGENTS.md",
-                     ".sdd/spec.md", ".release/config.md", "graphify-out/graph.json"):
+                     ".mas/sdd/spec.md", ".mas/release/config.md", "graphify-out/graph.json",
+                     ".mas", ".mas/report.md", ".mas/other/report.md", ".architecture/report.md"):
             self.assertFalse(any(PurePosixPath(path).match(pattern) for pattern in boundary["exclude"]), path)
         # A broad deny plus an allow would block legitimate maintenance in Kiro.
         self.assertIn({"capability": "fs_write", "effect": "ask"}, rules)

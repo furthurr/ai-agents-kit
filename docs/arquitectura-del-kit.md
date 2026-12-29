@@ -235,7 +235,7 @@ no ramificar copias del texto canónico por herramienta.
 
 Project Navigator está implementado como skill del manifest, ejecutada localmente
 por `documentation-orchestrator`. Usa capas
-de contexto en `.navigator/` para responder con la fuente más barata suficiente:
+de contexto en `.mas/navigator/` para responder con la fuente más barata suficiente:
 contexto raíz, mapa de módulos, símbolos opt-in, grafo opt-in y código puntual.
 
 ### Autoridad documental

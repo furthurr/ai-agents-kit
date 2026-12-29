@@ -45,7 +45,7 @@ SECRETS = ('*.env*', '*.pem', '*.key', '*.p12', '*.pfx', '*.jks', '*.keystore',
 SKIP_DIRS = {'.git', '.gradle', 'build', 'DerivedData', '__MACOSX', '__pycache__',
              '.ssh', '.aws', 'secrets', 'node_modules', '.opencode', '.claude',
              '.gemini', '.agents', '.build', 'xcuserdata'}
-MAS_DIRS = {'.architecture', '.data', '.design', '.quality', '.security', '.navigator', '.sdd'}
+MAS_DIRS = {'.mas', '.architecture', '.data', '.design', '.quality', '.security', '.navigator', '.sdd'}
 APPROVAL = ('El alcance descrito está autorizado para implementación y verificación. '
             'El plan técnico está aprobado; no se necesita una nueva aprobación rutinaria. '
             'No hagas commits ni publicaciones. Respeta los permisos y restricciones del host. '
@@ -206,6 +206,9 @@ def extract_project(archive, workspace, platform, arm):
             rel = PurePosixPath(*path.parts[1:])
             if not rel.parts or not safe_path(rel):
                 continue
+            if arm == 'build_sin_mas' and (any(p in MAS_DIRS for p in rel.parts) or
+                                           rel.name in ('AGENTS.md', 'GEMINI.md')):
+                continue
             if stat.S_ISLNK(item.external_attr >> 16):
                 # Versioned Apple frameworks include signed symbolic-link resources.
                 # Dropping them breaks vendor signatures. Never restore arbitrary
@@ -226,9 +229,6 @@ def extract_project(archive, workspace, platform, arm):
                 continue
             if 'local.properties' in rel.parts:
                 continue  # Regenerated from the SDK path, never read from the app.
-            if arm == 'build_sin_mas' and (any(p in MAS_DIRS for p in rel.parts) or
-                                           rel.name in ('AGENTS.md', 'GEMINI.md')):
-                continue
             dest = workspace / str(rel)
             if item.is_dir():
                 dest.mkdir(parents=True, exist_ok=True)

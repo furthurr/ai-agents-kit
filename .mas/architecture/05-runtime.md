@@ -5,7 +5,7 @@
 El render normal escribe en `generated/`. Para cada plataforma, el renderer
 retira el subárbol de salida existente antes de copiar skills y emitir agentes;
 este comportamiento es una fuente del riesgo registrado como `ARQ-001`
-(`../tools/render.py:74-116`).
+(`../../tools/render.py:74-116`).
 
 ```mermaid
 sequenceDiagram
@@ -38,7 +38,7 @@ sequenceDiagram
 
 El validador ejecuta primero controles del manifest/adapters/tokens/orfandad y
 solo si no hay errores compara la salida generada contra un render temporal
-(`../tools/validate.py:219-245`). La comparación temporal protege `generated/`
+(`../../tools/validate.py:219-245`). La comparación temporal protege `generated/`
 durante la validación, pero no cambia el comportamiento destructivo del render
 normal.
 
@@ -79,16 +79,16 @@ sequenceDiagram
 ```
 
 Las opciones dry-run, force, backup y preflight se describen en
-`../docs/instalacion.md:53-60, 99-127`; el wrapper Copilot muestra el
-orden concreto en `../scripts/install/copilot.sh:56-70, 90-101, 113-135`.
+`../../docs/instalacion.md:53-60, 99-127`; el wrapper Copilot muestra el
+orden concreto en `../../scripts/install/copilot.sh:56-70, 90-101, 113-135`.
 
 ## 5.3 Importación de una instalación modificada
 
 El flujo de backup/import lee directorios instalados, filtra por el manifest y
 los adapters, y copia los elementos declarados a `imports/<plataforma>/<fecha>/`.
 El resultado se revisa y promociona manualmente; no se escribe de vuelta en las
-fuentes canónicas automáticamente (`../tools/import_installed.py:16-55`,
-`../docs/instalacion.md:170-189`).
+fuentes canónicas automáticamente (`../../tools/import_installed.py:16-55`,
+`../../docs/instalacion.md:170-189`).
 
 ```mermaid
 sequenceDiagram

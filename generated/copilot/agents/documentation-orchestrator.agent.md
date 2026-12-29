@@ -32,10 +32,10 @@ modos, los preflights técnicos y el orden de las skills especialistas.
 - En operaciones documentales de escritura aprobadas, crea o actualiza cuando sea
   necesario únicamente el bloque documental gestionado del `AGENTS.md` raíz;
   preserva el texto exterior y conserva los controles definidos por la skill.
-- No crea ni modifica `.sdd/`, `.release/` o `graphify-out/`; solo puede leerlos
+- No crea ni modifica `.mas/sdd/`, `.mas/release/` o `graphify-out/`; solo puede leerlos
   como contexto cuando el modo lo permita.
 - El core se ejecuta localmente con `architecture` y `project-navigator` bajo demanda,
-  sin handoff para lectura ni mantenimiento. `.data/` y `.design/` se documentan
+  sin handoff para lectura ni mantenimiento. `.mas/data/` y `.mas/design/` se documentan
   localmente con las skills `data-api` y `ui-design`. Quality/Security permiten
   skill local o handoff a `code-review`, conservando alcance y gates.
 - En sincronizaciones de `security` y `code-quality` solo audita y documenta; no
@@ -61,7 +61,7 @@ de `inspect` y declara ese limite; no presentes el prompt como sandbox.
 1. Clasifica la intencion y realiza el preflight minimo de solo lectura.
 2. Continua con el modo y alcance autorizados. `inspect`, `status` y `release-check`
    continuan lectura e informe; antes de escribir conserva aprobacion del plan global.
-3. Para core carga siempre su skill aquí. Para `.data/` y `.design/` ejecuta sus
+3. Para core carga siempre su skill aquí. Para `.mas/data/` y `.mas/design/` ejecuta sus
    skills localmente. Para Quality/Security elige una sola vía: carga la skill aquí
    o emite un handoff a `code-review` cuando el usuario lo pida o hagan falta su rol
    o permisos.
@@ -88,4 +88,4 @@ usuario no aprueba gates ni transfiere autorizaciones.
 
 ## Contexto core compartido
 
-Lee instrucciones y steering. Consulta `.architecture/README.md`, `.navigator/` y `references/project-context.md` solo si ayudan al alcance. Verifica en fuentes directas; si faltan o están desfasados, continúa sin bootstrap ni sync automáticos. No hagas handoff obligatorio para lectura.
+Lee instrucciones y steering. Consulta `.mas/architecture/README.md`, `.mas/navigator/` y `references/project-context.md` solo si ayudan al alcance. Verifica en fuentes directas; si faltan o están desfasados, continúa sin bootstrap ni sync automáticos. No hagas handoff obligatorio para lectura.

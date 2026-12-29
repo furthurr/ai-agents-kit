@@ -214,7 +214,7 @@ valor. Meta acumulada tras P0: **7.5–8.0/10** como producto instalable.
   consultas/mantenimiento core, SDD, especialistas y Git & Release.
 - [ ] Añadir en [catalogo.md](catalogo.md) una tabla de solapes: “si preguntas X,
   usa Y y no Z”.
-- [x] Explicar el coste de mantener `.navigator/`, `.architecture/`, `.quality/`
+- [x] Explicar el coste de mantener `.mas/navigator/`, `.mas/architecture/`, `.mas/quality/`
   y las demás carpetas canónicas.
 
 Definición de hecho: un usuario nuevo puede elegir agente y flujo sin conocer la
@@ -235,7 +235,7 @@ versión, con pasos reproducibles y fallos conocidos.
 
 ### P1.3 — Demo y medición
 
-- [ ] Crear `examples/mini-app/` con un repositorio pequeño y una `.navigator/`
+- [ ] Crear `examples/mini-app/` con un repositorio pequeño y una `.mas/navigator/`
   representativa, sin convertirla en un caso artificialmente perfecto.
 - [ ] Documentar cinco preguntas de onboarding, localización e impacto.
 - [ ] Comparar cada pregunta con y sin índices: archivos leídos, tokens estimados,
@@ -254,7 +254,7 @@ tendencia similar. No se publica un porcentaje de ahorro sin esos datos.
 - [ ] Documentar actualización parcial y resolución de ediciones manuales.
 - [x] Alinear la documentación para que los agentes no recomienden niveles ni
   modelos LLM; SDD clasifica una vez el nivel de feature tras definir el alcance.
-- [x] Añadir el snippet recomendado de `.gitignore` para `.navigator/cache/`.
+- [x] Añadir el snippet recomendado de `.gitignore` para `.mas/navigator/cache/`.
 
 Definición de hecho: las pruebas cubren índice ausente, desactualizado, parcial y
 editado manualmente; el agente no presenta datos obsoletos como actuales.
@@ -282,9 +282,9 @@ implementados; quedan pendientes de estado, reanudación y evidencia manual.
   (`SEC-0001`, `QLT-0001`, ADRs numerados).
 - [ ] **Declarar el alcance de escritura del agente**: es el único sin frontera
   documentada y el de mayor blast radius (`read/write/shell/web`). Debe decir
-  explícitamente que escribe en `.sdd/` más el código que exigen las tareas
+  explícitamente que escribe en `.mas/sdd/` más el código que exigen las tareas
   aprobadas, y nada más.
-- [ ] **Definir dueño y formato de `.sdd/steering/`**: lo leen el agente, la skill
+- [ ] **Definir dueño y formato de `.mas/sdd/steering/`**: lo leen el agente, la skill
   y `project-navigator`, pero ninguna skill lo crea ni especifica su contenido.
 - [ ] **Consolidar las reglas de PBT**: `agents/sdd.md` ya delega la estrategia en
   `references/testing.md`, pero aún conviene separar o justificar las reglas
@@ -298,9 +298,9 @@ implementados; quedan pendientes de estado, reanudación y evidencia manual.
   implementación deja la evidencia principal en `verification.md` compacto sin
   abrir Fase 4 ni Gate 4.
 - [ ] **Definir la reconciliación de contexto de dominio**: cuando falta
-  `.architecture/`, la skill documenta el dominio dentro de `design.md` y nadie lo
+  `.mas/architecture/`, la skill documenta el dominio dentro de `design.md` y nadie lo
   promueve después, porque `documentation-orchestrator` tiene prohibido tocar
-  `.sdd/`. El conocimiento queda enterrado en specs cerradas.
+  `.mas/sdd/`. El conocimiento queda enterrado en specs cerradas.
 - [x] **Crear el documento base `docs/sdd-smoke.md`** con escenarios de gates,
   proporcionalidad y testing adaptativo, siguiendo el formato de
   [navigator-smoke.md](navigator-smoke.md).
@@ -346,7 +346,7 @@ sean más que una convención documental.
 - [ ] **Bootstrap semideterminista** (`tools/navigator_bootstrap.py`): detectar
   stack y módulos evidentes, validar exclusiones y generar stubs de `config.yaml`,
   `ai-context.md` y `module-map.json` para revisión de la IA.
-- [ ] **Métrica real de `.navigator/`**: estimar tokens de todos los artefactos,
+- [ ] **Métrica real de `.mas/navigator/`**: estimar tokens de todos los artefactos,
   incluidas plantillas y datos anidados, y avisar al superar los topes.
 - [ ] **Symbols best-effort** con heurísticas probadas en uno o dos lenguajes;
   declarar cobertura y falsos positivos.
@@ -354,7 +354,7 @@ sean más que una convención documental.
   con validación automática y notas de migración. Los contratos Markdown v1 ya
   están documentados en canonical.
 - [ ] **Integrar Navigator ↔ Architecture**: Navigator sugiere Architecture si
-  falta contexto arquitectónico; Architecture consume `.navigator/ai-context.md`
+  falta contexto arquitectónico; Architecture consume `.mas/navigator/ai-context.md`
   de forma selectiva cuando existe.
 - [ ] **Integrity gate ejecutable de SDD** (`tools/sdd_integrity.py`): parsear
   `tasks.md`, resolver los paths citados por cada `[x]` y salir con código distinto

@@ -52,7 +52,7 @@ estado como una purga completa de los datos de Genera.
   a Genera eran falsos positivos de JSON serializado, palabras de generación y
   verbos españoles. Doce coincidencias en perfiles son ejemplos de la referencia
   canónica. No se justificó reconstruir los archivos con esa evidencia. Véase la
-  [reclasificación](../../.security/reviews/genera-archive-reclassification-2026-11-10.json).
+  [reclasificación](../../.mas/security/reviews/genera-archive-reclassification-2026-11-10.json).
 - Se reescribieron tres commits en `main` y sus referencias locales asociadas,
   manteniendo los otros 29 refs y todos los archivos del árbol de trabajo.
   Los objetos/reflogs antiguos, el servidor remoto, clones, forks y cachés pueden
@@ -68,9 +68,9 @@ estado como una purga completa de los datos de Genera.
 - No se confirmó una credencial operativa de Genera. Si el responsable identifica
   una, debe revocarla o rotarla; anonimizar sus copias no sustituye esa acción.
 
-Seguimiento: [SEC-0006](../../.security/findings/SEC-0006-exposicion-evidencias-moviles.md).
+Seguimiento: [SEC-0006](../../.mas/security/findings/SEC-0006-exposicion-evidencias-moviles.md).
 Aplicación local autorizada y límites:
-[plan del historial](../../.security/reviews/genera-history-plan-2026-11-10.md).
+[plan del historial](../../.mas/security/reviews/genera-history-plan-2026-11-10.md).
 
 ## Antes de commit y push
 
@@ -96,4 +96,4 @@ Aplicación local autorizada y límites:
   cuando proceda; su elegibilidad para purgar contenido la determina GitHub.
 
 [Guía oficial de GitHub](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository).
-[Verificación del candidato de publicación](../../.security/reviews/genera-publication-readiness-2026-11-10.json).
+[Verificación del candidato de publicación](../../.mas/security/reviews/genera-publication-readiness-2026-11-10.json).

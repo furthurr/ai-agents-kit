@@ -19,7 +19,7 @@ exclude:
   - dist/**
   - build/**
   - "**/__pycache__/**"
-  - "**/.navigator/cache/**"
+  - "**/.mas/navigator/cache/**"
   - "**/.env"
   - "**/.env.*"
   - "**/local.properties"

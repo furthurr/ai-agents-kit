@@ -36,19 +36,19 @@ no solicitados. Conserva los gates de escritura y del bloque gestionado de `AGEN
 
 | Carpeta | Skill autoritativa | Clase |
 | --- | --- | --- |
-| `.navigator/` | `project-navigator` | Core |
-| `.architecture/` | `architecture` | Core |
-| `.data/` | `data-api` | Condicional: APIs, datos o persistencia |
-| `.design/` | `ui-design` | Condicional: UI o sistema visual |
-| `.quality/` | `code-quality` | Assurance recomendado |
-| `.security/` | `security` | Assurance recomendado |
+| `.mas/navigator/` | `project-navigator` | Core |
+| `.mas/architecture/` | `architecture` | Core |
+| `.mas/data/` | `data-api` | Condicional: APIs, datos o persistencia |
+| `.mas/design/` | `ui-design` | Condicional: UI o sistema visual |
+| `.mas/quality/` | `code-quality` | Assurance recomendado |
+| `.mas/security/` | `security` | Assurance recomendado |
 
-`.sdd/`, `.release/` y `graphify-out/` pertenecen a otros workflows. Se pueden
+`.mas/sdd/`, `.mas/release/` y `graphify-out/` pertenecen a otros workflows. Se pueden
 leer como contexto, pero esta skill nunca los crea, sincroniza ni modifica.
 
 El core se ejecuta localmente: carga `architecture` o `project-navigator` bajo
 demanda, sin handoff para consultas ni mantenimiento core. Conserva ambas skills
-y destinos separados. `.data/` y `.design/` también se actualizan localmente con
+y destinos separados. `.mas/data/` y `.mas/design/` también se actualizan localmente con
 `data-api` y `ui-design`: sus antiguos agentes fueron retirados y sus skills siguen
 siendo la autoridad de cada carpeta. Para quality/security, elige una sola vía:
 carga la skill localmente o prepara un handoff al agente real `code-review`. Si una
@@ -67,7 +67,7 @@ No amplias permisos ni cambias una accion para poder agruparla.
 | --- | --- |
 | `status` | Solo lectura; inventario, aplicabilidad y frescura. Alias natural: `sync-check`. |
 | `inspect` | Consulta de arquitectura o navegación, solo lectura y cero persistencia; skills core locales bajo demanda. |
-| `bootstrap-core` | Propone inicializar solo `.navigator/` y `.architecture/`; nunca sobrescribe. Incluye la guía gestionada en `AGENTS.md` en el plan de escritura. |
+| `bootstrap-core` | Propone inicializar solo `.mas/navigator/` y `.mas/architecture/`; nunca sobrescribe. Incluye la guía gestionada en `AGENTS.md` en el plan de escritura. |
 | `sync-core` | Actualiza core existente; recomienda el core ausente sin crearlo. Incluye `AGENTS.md` solo en un plan aprobado de escritura. |
 | `sync-existing` | Actualiza solo carpetas primarias existentes; no crea ausentes. Incluye `AGENTS.md` solo en un plan aprobado de escritura. |
 | `sync-domain` | Actualiza los dominios explicitamente solicitados; incluye `AGENTS.md` solo en un plan aprobado de escritura. |
@@ -105,7 +105,7 @@ Si el repo cambia durante una espera por decision real, repite el preflight mini
 3. Antes de escribir, espera aprobacion global del plan; reutiliza autorizacion
    efectiva de la misma operacion y alcance en la sesion, sin confundir un aviso
    o metadatos de handoff con autorizacion.
-4. Ejecuta siempre core aquí con su skill bajo demanda. Ejecuta `.data/` y `.design/`
+4. Ejecuta siempre core aquí con su skill bajo demanda. Ejecuta `.mas/data/` y `.mas/design/`
    aquí con sus skills. Para quality/security elige una sola vía: ejecuta aquí su
    skill o emite handoff a `code-review` si el usuario lo pide o hacen falta su rol
    o permisos; nunca ambas para la misma acción (`references/handoff.md`).

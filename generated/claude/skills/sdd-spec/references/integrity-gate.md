@@ -53,7 +53,7 @@ Cargar en **Implementación** y **Fase 4**. Objetivo: integridad > teatro.
 
 ## Cierre SDD-Tiny
 
-`tiny` mantiene un único `.sdd/specs/<ruta-spec>/spec.md`: creado con estado inicial
+`tiny` mantiene un único `.mas/sdd/specs/<ruta-spec>/spec.md`: creado con estado inicial
 `Planificado` antes de cambiar código y actualizado en el mismo path para el cierre.
 No crear `requirements.md`, `design.md`, `tasks.md` o `verification.md` paralelos para
 esa misma ejecución.

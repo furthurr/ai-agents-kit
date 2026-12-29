@@ -4,7 +4,7 @@
 [`data-api`](../../canonical/skills/data-api/SKILL.md) permanece activa y la usa
 **Developer** bajo demanda para implementar contratos, APIs, modelos, serialización,
 persistencia e integraciones. Documentation Orchestrator la ejecuta localmente para
-consultar o actualizar `.data/` mediante sus propios modos y gates.
+consultar o actualizar `.mas/data/` mediante sus propios modos y gates.
 
 Para implementar una característica que combine API, UI o negocio, selecciona
 [`Developer`](developer.md). Para aplicar metodología Spec-Driven Development,

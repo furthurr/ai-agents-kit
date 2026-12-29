@@ -152,7 +152,7 @@ Catálogo completo: [catalogo.md](catalogo.md).
    calidad/seguridad. Las skills `data-api` y `ui-design` se conservan bajo demanda.
 2. **Primera vez en un repo** — usa Documentation Orchestrator con `inspect` para
    investigar sin persistencia, o solicita `bootstrap-core` para proponer
-   `.navigator/` y `.architecture/`; cada skill conserva sus gates y su carpeta.
+   `.mas/navigator/` y `.mas/architecture/`; cada skill conserva sus gates y su carpeta.
    Ningún agente recomienda niveles o selección de modelos LLM. Las escrituras
    conservan los gates efectivos de estudio, propuesta y autorización; el Orchestrator
    no añade una pausa por modelo.
@@ -166,7 +166,7 @@ Catálogo completo: [catalogo.md](catalogo.md).
     Presenta el alcance funcional completo y espera validación explícita y selección
     antes de artefactos/código; elegir modo no valida alcance ni autoriza implementar.
     Ajustes requieren presentar el conjunto actualizado. Tiny crea un único
-    `.sdd/specs/<ruta>/spec.md`, con estado inicial anterior a cambios de producto;
+    `.mas/sdd/specs/<ruta>/spec.md`, con estado inicial anterior a cambios de producto;
     aprueba Gate 3 antes de implementar y actualiza el mismo documento con pruebas,
     resultados reales y cierre en Gate 4. Tiny requiere pruebas proporcionales, pero
     no Quick Plan, cuatro documentos, EARS completa ni matriz completa.
@@ -188,7 +188,7 @@ Catálogo completo: [catalogo.md](catalogo.md).
     Una modificación comprueba specs relacionadas localmente. Si cambia un requisito,
     conserva modo/gates y revalida evidencia afectada; una nota baja no evade acuerdos.
     La política de continuidad se carga bajo demanda, sin auditoría global rutinaria.
-    Si hay `.navigator/`, SDD comprueba su disponibilidad y frescura. Un índice
+    Si hay `.mas/navigator/`, SDD comprueba su disponibilidad y frescura. Un índice
     desfasado solo aporta rutas candidatas; documentación y código reales confirman
     decisiones. Su ausencia no bloquea ni inicia bootstrap/update automático.
 4. **Cambio de agente manual** — Developer no deriva a SDD ni convierte una consulta
@@ -201,7 +201,7 @@ Catálogo completo: [catalogo.md](catalogo.md).
    no esperes un “arregla todo el repo” de un golpe.
    Una auditoría documental autorizada registra todos los hallazgos verificados
    sin volver a elegir severidades. Las consultas son sin escrituras y no autorizan
-   remediación. `.quality/` y `.security/` conservan sus IDs y estándares.
+   remediación. `.mas/quality/` y `.mas/security/` conservan sus IDs y estándares.
 7. **Contexto del proyecto** — si existe `CLAUDE.md`, `AGENTS.md` o steering de
    Kiro, los agentes de SDD lo leen de forma selectiva según la plataforma.
 8. **Verificación adaptativa en SDD** — una feature normal usa pruebas o checks
@@ -228,12 +228,12 @@ de escribir. Solo te preguntará cuando una decisión o una ambigüedad cambie e
 
 | Agente | Artefactos típicos |
 |--------|-------------------|
-| Code Review | `.quality/` y/o `.security/` (hallazgos, estándares, evidencia por dominio) |
-| Documentation Orchestrator / Developer | `.data/` se mantiene mediante `data-api`; Developer implementa contratos de producto y, si la documentación queda desfasada, prepara continuidad para `documentation-orchestrator` |
-| Documentation Orchestrator | `.navigator/` mediante `project-navigator`; `.architecture/` mediante `architecture`; coordina otros dominios, sin carpeta propia |
-| Documentation Orchestrator / Developer | `.design/` se mantiene mediante `ui-design`; Developer implementa UI y prepara continuidad para `documentation-orchestrator` si queda desactualizada; no edita la carpeta directamente |
-| SDD | `.sdd/specs/<ruta-spec>/` plana o agrupada: `spec.md` único para Tiny; requirements/design/tasks/verification para SDD-Lite o Standard |
-| Git & Release | Commits/tags/CHANGELOG; perfil en `.release/` si aplica |
+| Code Review | `.mas/quality/` y/o `.mas/security/` (hallazgos, estándares, evidencia por dominio) |
+| Documentation Orchestrator / Developer | `.mas/data/` se mantiene mediante `data-api`; Developer implementa contratos de producto y, si la documentación queda desfasada, prepara continuidad para `documentation-orchestrator` |
+| Documentation Orchestrator | `.mas/navigator/` mediante `project-navigator`; `.mas/architecture/` mediante `architecture`; coordina otros dominios, sin carpeta propia |
+| Documentation Orchestrator / Developer | `.mas/design/` se mantiene mediante `ui-design`; Developer implementa UI y prepara continuidad para `documentation-orchestrator` si queda desactualizada; no edita la carpeta directamente |
+| SDD | `.mas/sdd/specs/<ruta-spec>/` plana o agrupada: `spec.md` único para Tiny; requirements/design/tasks/verification para SDD-Lite o Standard |
+| Git & Release | Commits/tags/CHANGELOG; perfil en `.mas/release/` si aplica |
 
 Estas carpetas son **del proyecto en el que trabajas**, no del repo del kit.
 Conviene versionarlas con el código para que el equipo y la IA compartan el
@@ -249,18 +249,18 @@ del proyecto que indexas:
 
 ```gitignore
 # project-navigator
-.navigator/cache/
+.mas/navigator/cache/
 ```
 
-Si el grafo es grande o solo local, también puedes ignorar `.navigator/graph/`.
+Si el grafo es grande o solo local, también puedes ignorar `.mas/navigator/graph/`.
 
 ## Límites que debes esperar
 
-- La skill Project Navigator **no** implementa features ni escribe fuera de `.navigator/`;
+- La skill Project Navigator **no** implementa features ni escribe fuera de `.mas/navigator/`;
   no crea ni exporta `AGENTS.md`. La guía portable la mantiene el Documentation
   Orchestrator dentro de un plan de escritura documental aprobado. No recomienda ni selecciona modelos.
 - Documentation Orchestrator no modifica producto, no recomienda ni selecciona
-  modelos y no administra `.sdd/`, `.release/` ni `graphify-out/`.
+  modelos y no administra `.mas/sdd/`, `.mas/release/` ni `graphify-out/`.
 - La skill Architecture **no** refactoriza código de negocio.
 - Code Review usa `security` para riesgos, no los corrige con criterios de calidad;
   una revisión de solo calidad no autoriza ampliar a seguridad.
@@ -274,7 +274,7 @@ Si el grafo es grande o solo local, también puedes ignorar `.navigator/graph/`.
 ## Ejemplo de flujo completo
 
 Los agentes pueden consumir contexto core directamente sin handoff: entrar por
-`.architecture/README.md` y resolver config/instancia de `.navigator/` para leer
+`.mas/architecture/README.md` y resolver config/instancia de `.mas/navigator/` para leer
 `ai-context.md` o `module-map.json`. Verificar baseline y cambios relevantes;
 escalar a símbolos/grafo solo si hace falta. Si falta contexto, es ambiguo,
 ilegible o desfasado, continuar con fuentes directas y declarar límites.
@@ -295,7 +295,7 @@ selección comprobada en el smoke, sin interpretar estas líneas como comandos.
 1. @documentation-orchestrator → “Inicializa la documentación core”
 2. @developer → “Implementa refresh token offline; analiza API, persistencia, UI y pruebas”
 3. Usuario resuelve solo decisiones funcionales; Developer implementa y verifica
-4. Si `.data/` o `.design/` quedó desactualizada, Developer consulta si se desea actualizar
+4. Si `.mas/data/` o `.mas/design/` quedó desactualizada, Developer consulta si se desea actualizar
 5. @documentation-orchestrator → “Actualiza la documentación afectada” (si se aprueba)
 6. @git-release-manager → “Prepara el commit autorizado”
 7. @documentation-orchestrator → “Ejecuta release-check”

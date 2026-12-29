@@ -81,7 +81,7 @@ class ContextEfficiencyTests(unittest.TestCase):
 
     def test_ui_and_data_skills_gate_documentation_on_explicit_intent(self):
         manifest = json.loads(read("canonical/manifest.json"))
-        for skill, folder in (("ui-design", ".design/"), ("data-api", ".data/")):
+        for skill, folder in (("ui-design", ".mas/design/"), ("data-api", ".mas/data/")):
             source = " ".join(read(f"canonical/skills/{skill}/SKILL.md").casefold().split())
             required = (
                 "consulta sin persistencia",

@@ -1,6 +1,6 @@
 # Fuentes externas de contexto (híbrido Capa 0)
 
-El artefacto canónico de Capa 0 es **siempre** `.navigator/ai-context.md`.
+El artefacto canónico de Capa 0 es **siempre** `.mas/navigator/ai-context.md`.
 Las fuentes externas se detectan y referencian; **no se sobrescriben**.
 
 ## Fuentes a detectar
@@ -11,12 +11,12 @@ Las fuentes externas se detectan y referencian; **no se sobrescriben**.
 | `CLAUDE.md` | Contexto/reglas de Claude Code |
 | `.cursorrules`, `.cursor/rules/` | Reglas de Cursor |
 | `README.md` (raíz) | Propósito y onboarding humano |
-| `.architecture/` — sección "Contexto para IA" | Arquitectura del proyecto analizado |
-| `.data/` — "Contexto para IA" | Datos y APIs |
-| `.quality/` — "Contexto para IA" | Calidad de código |
-| `.security/` — "Contexto para IA" | Seguridad |
-| `.design/` — "Contexto para IA" | UI / design system |
-| `.sdd/steering/` | Steering SDD si existe |
+| `.mas/architecture/` — sección "Contexto para IA" | Arquitectura del proyecto analizado |
+| `.mas/data/` — "Contexto para IA" | Datos y APIs |
+| `.mas/quality/` — "Contexto para IA" | Calidad de código |
+| `.mas/security/` — "Contexto para IA" | Seguridad |
+| `.mas/design/` — "Contexto para IA" | UI / design system |
+| `.mas/sdd/steering/` | Steering SDD si existe |
 | Manifests de build | `package.json`, `settings.gradle`, `pubspec.yaml`, `Cargo.toml`, `go.mod`, `pyproject.toml`, etc. |
 
 ## Reglas de uso
@@ -25,7 +25,7 @@ Las fuentes externas se detectan y referencian; **no se sobrescriben**.
 2. Incorporar o referenciar cuando aporte valor; **no pegar** contenidos largos en `ai-context.md`
 3. En `ai-context.md` § Docs: listar path + nota breve (`presente` / `ausente` / una frase)
 4. Preferir secciones "Contexto para IA" de carpetas canónicas sobre copiar READMEs enteros
-5. Si solo existen fuentes externas y no hay `.navigator/`: modo degradado Capa 0 provisional e invitar a bootstrap
+5. Si solo existen fuentes externas y no hay `.mas/navigator/`: modo degradado Capa 0 provisional e invitar a bootstrap
 6. No se exporta `AGENTS.md` desde Navigator. Si se solicita una guía portable,
    `documentation-orchestrator` es el único responsable de su bloque
    gestionado durante una operación de escritura documental aprobada.

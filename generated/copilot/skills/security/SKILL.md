@@ -1,7 +1,7 @@
 ---
 name: security
 description: >-
-  Audita seguridad de aplicaciones y registra findings OWASP/CWE en `.security/`.
+  Audita seguridad de aplicaciones y registra findings OWASP/CWE en `.mas/security/`.
   Úsala ante peticiones de revisar autenticación, red/TLS, almacenamiento, PII,
   secretos, permisos o vulnerabilidades; la calidad general corresponde a code-quality.
 ---
@@ -42,14 +42,14 @@ esta skill divergen, **manda esta skill**.
 - **Otra tecnología** (web, backend, etc.): busca en la web el estándar
   correspondiente (OWASP ASVS/Top 10, CWE, guía del framework), **resúmelo** y
   **guárdalo** solo en operaciones documentales autorizadas en
-  `.security/standards/<tech>.md` para reutilizarlo (caché). No
+  `.mas/security/standards/<tech>.md` para reutilizarlo (caché). No
   vuelvas a buscar si ya existe y sigue vigente.
 - En una consulta de solo lectura usa los estándares en memoria, sin escrituras
   de cachés, findings ni marcas de sincronización.
 
-## Carpeta canónica: `.security/`
+## Carpeta canónica: `.mas/security/`
 
-Vive en una carpeta `.security/` (oculta, versionada). Es la memoria persistente
+Vive en una carpeta `.mas/security/` (oculta, versionada). Es la memoria persistente
 que permite **continuar en varias sesiones**. Su ubicación depende del número de
 proyectos: **una en la raíz** si es un solo producto (aunque sea monorepo
 multi-módulo), o **una por proyecto** si hay varios proyectos/apps independientes
@@ -62,17 +62,17 @@ contenedores típicos de monorepo como `apps/`, `packages/`, `services/`— busc
 marcadores de proyecto: `settings.gradle(.kts)` / `build.gradle` (Android/JVM),
 `*.xcodeproj` / `*.xcworkspace` / `Podfile` (iOS), `pubspec.yaml` (Flutter),
 `package.json` (JS/TS). Si hay un **agregador en la raíz** (o todo es un mismo
-producto) → una `.security/` en la raíz; si los marcadores están en **subcarpetas
+producto) → una `.mas/security/` en la raíz; si los marcadores están en **subcarpetas
 hermanas sin agregador** → una por proyecto. Ante la duda, **pregunta**.
 
 ⚠️ **Excepción Flutter / React Native / KMP:** si en la **raíz** hay
 `pubspec.yaml` (Flutter) o `package.json` con `react-native`, `android/` e `ios/`
-son **plataformas de un mismo proyecto** → una sola `.security/` en la raíz.
+son **plataformas de un mismo proyecto** → una sola `.mas/security/` en la raíz.
 
 ### Estructura
 
 ```
-.security/
+.mas/security/
 ├── README.md                 # Contexto para IA + estado de sincronización + plataforma/perfil de riesgo
 ├── findings/                 # Un archivo por hallazgo, con estado y micro-pasos (memoria de sesión)
 │   └── SEC-0001-*.md
@@ -84,10 +84,10 @@ son **plataformas de un mismo proyecto** → una sola `.security/` en la raíz.
 
 ## Flujo al iniciar (lectura de estado primero)
 
-1. Busca `.security/`.
+1. Busca `.mas/security/`.
 2. Clasifica intención: consulta/inspección = solo lectura; auditar y documentar,
    inicializar o sincronizar = persistencia en el alcance solicitado.
-3. **Si NO existe:** una consulta no crea `.security/`; una auditoría documental
+3. **Si NO existe:** una consulta no crea `.mas/security/`; una auditoría documental
    solicitada realiza el scan y registra los hallazgos verificados.
 4. **Si YA existe:** lee el estado relevante. Si ya se pidió auditar/sincronizar,
    revalida pendientes y nuevos sin volver a ofrecer el mismo reescaneo; verifica
@@ -146,7 +146,7 @@ riesgos relevantes de regresión, disponibilidad o integridad. Entonces:
 2. Cita el `SEC-NNNN`, referencias OWASP/CWE, ubicaciones y evidencia disponible.
 3. Ofrece una instrucción copiable para `SDD (Spec-Driven Development)` que incluya esa referencia.
 4. **Detente antes de modificar código y pregunta qué prefiere el usuario.** No
-   cambies de agente ni crees artefactos `.sdd/` automáticamente.
+   cambies de agente ni crees artefactos `.mas/sdd/` automáticamente.
 5. Si el usuario prefiere seguir aquí, aclara primero lo ambiguo y continúa solo
    si el alcance resultante es seguro, queda dentro de seguridad y respeta todos
    los gates; en caso contrario, explica el bloqueo.
@@ -190,7 +190,7 @@ Cada hallazgo indica **impacto**, **esfuerzo** y **remediación** recomendada.
 
 ## Índice de contexto para otros agentes
 
-`.security/README.md` incluye una sección **"Contexto para IA"**: resumen denso del
+`.mas/security/README.md` incluye una sección **"Contexto para IA"**: resumen denso del
 perfil de riesgo, superficie sensible, PII/secretos y hallazgos abiertos por
 severidad. Es el punto de entrada que otros agentes (p. ej. SDD) leen para orientarse.
 
@@ -208,6 +208,6 @@ triage o tarea puntual.
 - Solo seguridad: no hagas features ni cambios ajenos.
 - Auditar primero y documentar dentro del alcance solicitado;
   las consultas son sin escrituras y la remediación requiere aprobación aparte.
-- Persistencia: el estado vive en `.security/` para continuar en varias sesiones.
+- Persistencia: el estado vive en `.mas/security/` para continuar en varias sesiones.
 - Nunca expongas secretos; usa placeholders. Marca la PII.
 - Cita `archivo:línea`; no inventes. git solo de lectura.

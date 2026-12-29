@@ -129,7 +129,7 @@ fragmento pertinente y reutilízalo durante la tarea; no vuelvas a cargar el mis
 archivo en cada fase si alcance y fuente no cambiaron. No cargues todas las
 referencias por defecto.
 
-Antes de consumir `.navigator/`, carga
+Antes de consumir `.mas/navigator/`, carga
 `references/navigator-context.md`. Aplica su preflight y orden de fuentes en
 exploración y en cada fase que necesite contexto nuevo. Navigator es auxiliar: su
 ausencia o desfase no bloquea SDD y nunca autoriza escribir sus índices sin
@@ -149,7 +149,7 @@ un flujo de delegación automática.
 
 ## Artefactos
 
-Destino: `.sdd/specs/<ruta-spec>/`
+Destino: `.mas/sdd/specs/<ruta-spec>/`
 
 `<ruta-spec>` admite uno o más segmentos. Conserva la ruta plana
 `<nombre-feature>/` y permite agrupar por módulo, por ejemplo
@@ -167,7 +167,7 @@ el nombre de la carpeta final por sí solo no es suficiente.
   `modo-invitado/android-contactos/`, no
   `modo-invitado/modo-invitado-android-contactos/`.
 - Si el usuario proporciona una ruta, úsala exactamente tras comprobar que es
-  relativa, no contiene `..` y permanece bajo `.sdd/specs/`.
+  relativa, no contiene `..` y permanece bajo `.mas/sdd/specs/`.
 - Para continuar sin ruta explícita, busca recursivamente `requirements.md`,
   `bugfix.md` y `spec.md`. Si hay varias candidatas plausibles, muestra sus rutas
   relativas y pregunta; nunca elijas solo por el nombre de la carpeta final.
@@ -202,11 +202,11 @@ es ambigua, pregunta antes de reanudarla.
 
 ### Fase 1 — Requirements
 
-1. Lee steering (`AGENTS.md`, `CLAUDE.md`, `.pi/APPEND_SYSTEM.md`, `.sdd/steering/*.md`). Si existe Navigator
+1. Lee steering (`AGENTS.md`, `CLAUDE.md`, `.pi/APPEND_SYSTEM.md`, `.mas/sdd/steering/*.md`). Si existe Navigator
    aplicable, ejecuta el preflight de `references/navigator-context.md` y usa solo
    la capa mínima antes del contexto de dominio.
-2. Detecta dominio y lee solo su `README.md` de contexto (`.architecture/`,
-   `.design/`, `.data/`, `.security/`, `.quality/`). La ausencia de contexto no obliga
+2. Detecta dominio y lee solo su `README.md` de contexto (`.mas/architecture/`,
+   `.mas/design/`, `.mas/data/`, `.mas/security/`, `.mas/quality/`). La ausencia de contexto no obliga
    a cambiar de agente: usa fuentes directas, respeta la selección SDD y captura en
    `design.md` lo imprescindible para las decisiones aprobadas.
 3. Reutiliza el alcance y los criterios acordados; registra la calificación ya
@@ -224,7 +224,7 @@ es ambigua, pregunta antes de reanudarla.
 
 1. Repite el preflight de `references/navigator-context.md` si el alcance o sus
    artefactos cambiaron; usa índices no confiables solo como pistas verificadas.
-2. Lee código existente y steering. Reutiliza `.architecture/`, `.design/`, `.data/` si aplica.
+2. Lee código existente y steering. Reutiliza `.mas/architecture/`, `.mas/design/`, `.mas/data/` si aplica.
 3. Carga `references/quality-bar.md`; el design debe satisfacerla (cita excepciones).
 4. Arquitectura, componentes, modelos, errores, pruebas. Diagramas según caps del modo.
 5. Elige y registra la estrategia adaptativa de pruebas y el PBT condicional según
@@ -283,7 +283,7 @@ limitación y aplica la mejor verificación alternativa disponible.
 ## Modo tiny (SDD-Tiny)
 
 Al seleccionar `tiny`, carga `references/tiny.md`. Tras validar alcance y elección,
-crea un solo `.sdd/specs/<ruta-spec>/spec.md` con las cuatro secciones breves de la
+crea un solo `.mas/sdd/specs/<ruta-spec>/spec.md` con las cuatro secciones breves de la
 plantilla. Escribe el estado inicial antes de cambiar código y actualiza ese mismo
 documento tras implementar. Registra alcance, comportamientos, criterios, errores e
 invariantes; enfoque y pruebas proporcionales; checklist; y comandos, resultados

@@ -21,6 +21,16 @@ El runtime de la aplicación (descubrimiento 5 agentes / 11 skills, UI, referenc
 `invoke_subagent`) sigue **PENDIENTE**. El inventario de distribuciones y las
 pruebas con fixtures no certifican soporte completo en los seis hosts.
 
+## Novedad en MAS 5.0
+
+Los ocho dominios de contexto documental se unifican bajo `.mas/`: `navigator/`,
+`architecture/`, `data/`, `design/`, `quality/`, `security/`, `sdd/` y `release/`.
+Los agentes mantienen sus funcionalidades y permisos equivalentes. `README.md`,
+`AGENTS.md` y `docs/` conservan su ubicación. Este cambio es incompatible con las
+rutas de MAS 4.x: no incluye migración automática ni compatibilidad con las rutas
+anteriores. Está pensado para proyectos nuevos o proyectos cuya documentación MAS
+ya reside bajo `.mas/`. Consulta el [historial de cambios](CHANGELOG.md).
+
 ## Por qué existe
 
 Un agente genérico reexplora el repo, mezcla dominios y pierde contexto entre
@@ -28,7 +38,7 @@ sesiones. Este kit aporta:
 
 - **Agentes por responsabilidad**: Developer implementa producto en todas sus capas; SDD es opt-in, y documentación, assurance y Git/release conservan sus roles explícitos.
 - **Procedimientos canónicos** (skills) reutilizables y versionados.
-- **Carpetas de contexto en tu proyecto** (`.navigator/`, `.architecture/`, `.quality/`, `.data/`, …) que la IA y el equipo comparten.
+- **Carpetas de contexto en tu proyecto** (`.mas/navigator/`, `.mas/architecture/`, `.mas/quality/`, `.mas/data/`, …) que la IA y el equipo comparten.
 
 Más detalle: [docs/vision.md](docs/vision.md).
 
@@ -88,7 +98,7 @@ recomendación, no selecciona modo contra una elección explícita, no aprueba a
 ni crea un gate. Elegir solo el modo no valida el alcance.
 
 - **`direct`**: cambio trivial, localizado y reversible; sin spec formal.
-- **SDD-Tiny (`tiny`)**: una feature cohesiva con un solo `.sdd/specs/<ruta>/spec.md`
+- **SDD-Tiny (`tiny`)**: una feature cohesiva con un solo `.mas/sdd/specs/<ruta>/spec.md`
   vivo, pruebas proporcionales al riesgo y Gates 3/4 al implementar y cerrar.
 - **SDD-Lite (`lite`)**: cambio acotado con garantías verificables; Quick Plan obligatorio
   (`requirements.md`, `design.md`, `tasks.md`) en una pasada, sin Gates 1–4.

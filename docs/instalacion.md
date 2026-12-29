@@ -232,7 +232,7 @@ tras revisión. `--force` no concede retirada ni aprobación de bytes nuevos.
 
 `documentation-orchestrator` sustituye las entradas de agente `architecture` y
 `project-navigator`; **ambas skills siguen separadas y disponibles**, igual que
-`.architecture/` y `.navigator/`. Developer reúne las entradas `data-api` y
+`.mas/architecture/` y `.mas/navigator/`. Developer reúne las entradas `data-api` y
 `ui-design`, cuyas skills y carpetas documentales permanecen disponibles. El catálogo
 tiene cinco agentes y once skills.
 Usa `inspect` para consultas sin escritura, `bootstrap-core` para proponer la
@@ -268,7 +268,7 @@ CI histórica de instalación/exportación no valida este flujo nuevo.
 
 El kit sustituye los agentes `code-quality` y `security` por `code-review` en las
 distribuciones del catálogo de seis plataformas. **Las skills `code-quality` y `security` siguen existiendo**,
-igual que `.quality/`, `.security/` y sus IDs `QLT`/`SEC`: no hay migración de datos.
+igual que `.mas/quality/`, `.mas/security/` y sus IDs `QLT`/`SEC`: no hay migración de datos.
 
 1. Regenera y valida el kit e instala tu plataforma con su script habitual.
 2. Revisa el backup de la instalación anterior. Los instaladores informan de

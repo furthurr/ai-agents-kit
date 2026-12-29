@@ -52,14 +52,14 @@ Varios especialistas dejan documentación estructurada en el repo donde trabajan
 
 | Carpeta | Dominio |
 |---------|---------|
-| `.navigator/` | Contexto, módulos e índices de navegación |
-| `.architecture/` | Arquitectura (arc42, C4, ADRs) |
-| `.design/` | Sistema visual y tokens |
-| `.data/` | APIs, DTOs, contratos, ER |
-| `.security/` | Hallazgos y estándares de seguridad |
-| `.quality/` | Deuda de calidad y reglas |
-| `.sdd/` | Specs (requirements, design, tasks, verification) |
-| `.release/` | Perfil de versionado del proyecto |
+| `.mas/navigator/` | Contexto, módulos e índices de navegación |
+| `.mas/architecture/` | Arquitectura (arc42, C4, ADRs) |
+| `.mas/design/` | Sistema visual y tokens |
+| `.mas/data/` | APIs, DTOs, contratos, ER |
+| `.mas/security/` | Hallazgos y estándares de seguridad |
+| `.mas/quality/` | Deuda de calidad y reglas |
+| `.mas/sdd/` | Specs (requirements, design, tasks, verification) |
+| `.mas/release/` | Perfil de versionado del proyecto |
 
 Eso da contexto reutilizable entre sesiones y entre agentes (por ejemplo, SDD
 lee el README de contexto del dominio cuando existe).
@@ -86,7 +86,7 @@ Usuario pide algo
        │
        ▼
    Artefactos en el repo del usuario (si aplica)
-   p. ej. .architecture/, .sdd/specs/...
+   p. ej. .mas/architecture/, .mas/sdd/specs/...
 ```
 
 El catálogo conserva cinco agentes y once skills.
@@ -117,7 +117,7 @@ Detalle técnico: [arquitectura-del-kit.md](arquitectura-del-kit.md).
 
 Project Navigator forma parte del kit como **skill instalable**, atendida por
 `documentation-orchestrator`; no tiene agente independiente. Materializa
-contexto selectivo en `.navigator/` mediante capas: contexto raíz y mapa de
+contexto selectivo en `.mas/navigator/` mediante capas: contexto raíz y mapa de
 módulos obligatorios; símbolos y grafo opt-in; código puntual como último nivel.
 
 La fuente operativa es
@@ -130,8 +130,8 @@ manual en [navigator-smoke.md](navigator-smoke.md) y la evolución pendiente en
 
 El orquestador ofrece `inspect` para consultas core sin persistencia y una entrada
 única para comprobar, inicializar y sincronizar
-las carpetas documentales. Su core de bootstrap es `.navigator/` más
-`.architecture/`; Data y Design son condicionales, mientras Quality y Security
+las carpetas documentales. Su core de bootstrap es `.mas/navigator/` más
+`.mas/architecture/`; Data y Design son condicionales, mientras Quality y Security
 son assurance recomendado y se sincronizan cuando existen o se solicitan.
 
 Antes de operar ejecuta un preflight barato sin recomendar niveles ni modelos LLM.

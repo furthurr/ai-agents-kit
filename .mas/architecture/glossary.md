@@ -16,6 +16,6 @@
 | Import | Copia filtrada de contenido instalado a `imports/<plataforma>/<fecha>/` para revisión y promoción manual. |
 | Working tree | Estado local del repositorio, que durante esta revisión tenía cambios no atribuidos a un baseline `HEAD`. |
 
-Fuentes del vocabulario: `../README.md:5-15`,
-`../docs/arquitectura-del-kit.md:7-43` y
-`../docs/instalacion.md:112-189`.
+Fuentes del vocabulario: `../../README.md:5-15`,
+`../../docs/arquitectura-del-kit.md:7-43` y
+`../../docs/instalacion.md:112-189`.

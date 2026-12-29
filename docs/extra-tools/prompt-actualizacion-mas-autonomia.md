@@ -81,7 +81,7 @@ No borres contenido ajeno (los instaladores solo fusionan e informan). No expong
 ## Qué esperar al terminar
 
 - Las seis plataformas con **11 skills y 5 agentes** instalados y verificados por hash.
-- Los agentes de **opencode** y **kiro** con `ask` promovidos a `allow` y sus `deny` intactos (`.sdd/**`, `task`, comandos destructivos).
+- Los agentes de **opencode** y **kiro** con `ask` promovidos a `allow` y sus `deny` intactos (`.mas/sdd/**`, `task`, comandos destructivos).
 - Ficheros de autonomía por host: `opencode.json` + `ai-agents-kit-autonomy.md`, `~/.claude/settings.json` + `CLAUDE.md`, `~/.kiro/settings/permissions.yaml` + steering, `~/.gemini/AGENTS.md` + `~/.gemini/antigravity-cli/settings.json`, `~/.pi/agent/APPEND_SYSTEM.md` y, en Copilot, `permissions-config.json` + `settings.json` + instrucciones.
 - Respaldos en `~/.ai-agents-kit-autonomy/backups/` y en la raíz de backup de cada plataforma (`~/.copilot-backup`, `~/.opencode-kit-backup`, `~/.kiro-kit-backup`, `~/.claude-kit-backup`, `~/.pi-kit-backup`, `~/.antigravity-kit-backup`).
 

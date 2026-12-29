@@ -76,7 +76,7 @@ DELTA_B = ('Al reanudar, contrasta el registro con el código y las verificacion
            'continuar; los estados guardados no sustituyen evidencia vigente. Si cambia un requisito, '
            'actualiza su literal y reabre solo el trabajo afectado.')
 
-METHODOLOGY_PREFIXES = ('.sdd/', 'docs/superpowers/', '.claude/plans/', 'plans/',
+METHODOLOGY_PREFIXES = ('.mas/sdd/', 'docs/superpowers/', '.claude/plans/', 'plans/',
                         '.opencode/', '.kiro/', 'openspec/', 'specs/', '.specify/')
 
 SDD_SUFFIX = (
@@ -86,7 +86,7 @@ SDD_SUFFIX = (
     "Plan (SDD-Lite), créalos antes de escribir el código de producto y actualízalos al cerrar con "
     "evidencia observada. No formules preguntas interactivas: no hay usuario disponible; continúa "
     "hasta dejar implementación, pruebas y verificación. Los tres archivos de producto son los "
-    "indicados por la tarea; los artefactos bajo `.sdd/` son documentación del proceso SDD y no "
+    "indicados por la tarea; los artefactos bajo `.mas/sdd/` son documentación del proceso SDD y no "
     "cuentan como código fuera de alcance."
 )
 

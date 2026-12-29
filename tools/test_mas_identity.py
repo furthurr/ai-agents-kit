@@ -52,8 +52,8 @@ def main() -> int:
 
     version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
     check(bool(re.fullmatch(r"\d+\.\d+\.\d+", version)), "VERSION: SemVer válida")
-    check((ROOT / ".release" / "README.md").is_file(), ".release/README.md: existe")
-    check((ROOT / ".release" / "config.md").is_file(), ".release/config.md: existe")
+    check((ROOT / ".mas/release" / "README.md").is_file(), ".mas/release/README.md: existe")
+    check((ROOT / ".mas/release" / "config.md").is_file(), ".mas/release/config.md: existe")
     check((ROOT / "CHANGELOG.md").is_file(), "CHANGELOG.md: existe")
     changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
     check(f"## [{version}] - " in changelog, f"CHANGELOG.md: incluye {version}")

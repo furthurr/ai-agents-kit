@@ -1,7 +1,7 @@
 ---
 name: project-navigator
 description: >-
-  Localiza archivos, módulos y símbolos mediante contexto y mapas de `.navigator/`.
+  Localiza archivos, módulos y símbolos mediante contexto y mapas de `.mas/navigator/`.
   Úsala para búsquedas puntuales y dependencias; bootstrap/update solo bajo petición.
   No modifica código de negocio.
 ---
@@ -19,7 +19,7 @@ Si agente y skill divergen,
 Objetivo: responder con la capa más barata suficiente y citar fuentes.
 
 > **Alcance inviolable:** por defecto **solo lectura** del repo y de
-> `.navigator/`. Escritura **solo** en `.navigator/` (bootstrap/update). No crea
+> `.mas/navigator/`. Escritura **solo** en `.mas/navigator/` (bootstrap/update). No crea
 > ni exporta `AGENTS.md` y no lo sobrescribe; esa guía pertenece a
 > `documentation-orchestrator`. NO modifica código de negocio, UI,
 > tests de producto, CI ni Git remoto.
@@ -31,7 +31,7 @@ Objetivo: responder con la capa más barata suficiente y citar fuentes.
 - Onboarding: qué es el proyecto, cómo está organizado
 - Localizar módulos, símbolos, dependencias e impacto
 - Antes de una feature/refactor cuando haga falta mapa sin reexplorar el repo
-- Primera vez sin `.navigator/` → lectura degradada; proponer bootstrap si conviene
+- Primera vez sin `.mas/navigator/` → lectura degradada; proponer bootstrap si conviene
 - Actualizar índices solo cuando el usuario lo pida o autorice el mantenimiento
 
 ## Flujo obligatorio al recibir una petición
@@ -60,7 +60,7 @@ Objetivo: responder con la capa más barata suficiente y citar fuentes.
 | Dónde se define un símbolo / firma | 2 `symbols.json` (si existe) | 4 |
 | Relación X–Y / impacto de cambiar Z | 3 grafo (si existe y on) | 1 + 4 |
 | Detalle de implementación | 4 código puntual (rango) | — |
-| Bootstrap / indexar / actualizar | Escritura en `.navigator/` | — |
+| Bootstrap / indexar / actualizar | Escritura en `.mas/navigator/` | — |
 
 Detalle de capas y presupuestos: `references/layers.md`. Contratos normativos de
 `module-map.json` y `symbols.json`: `references/schemas.md`.
@@ -92,7 +92,7 @@ Contrato de pasos, monorepo y propiedad de `AGENTS.md`:
 Resumen bootstrap:
 
 1. Detectar stack y fuentes externas
-2. Ubicación `.navigator/` (preguntar si ambiguo)
+2. Ubicación `.mas/navigator/` (preguntar si ambiguo)
 3. `config.yaml` + contexto breve + `module-map.json`
 4. No bloquear si faltan symbols/grafo
 5. Respetar exclude/secretos y ejecutar el gate post-bootstrap de integridad y presupuesto
@@ -103,7 +103,7 @@ Schemas: `references/schemas.md`. Plantillas: `references/templates/`.
 Update: solo on_request; capas afectadas; no regenerar todo por defecto;
 preguntar si `ai-context.md` tiene edición manual evidente.
 
-## Artefactos en `.navigator/`
+## Artefactos en `.mas/navigator/`
 
 | Artefacto | Tras bootstrap | Notas |
 | --- | --- | --- |
@@ -117,13 +117,13 @@ preguntar si `ai-context.md` tiene edición manual evidente.
 ## Fuentes externas (híbrido Capa 0)
 
 Detectar best-effort: `AGENTS.md`, `CLAUDE.md`, README, "Contexto para IA" en
-`.architecture/`, `.data/`, `.quality/`, `.security/`, `.design/`, etc.
+`.mas/architecture/`, `.mas/data/`, `.mas/quality/`, `.mas/security/`, `.mas/design/`, etc.
 Referenciar; no sobrescribir. Detalle: `references/sources.md`.
 
 ## Formato de respuesta
 
 - Conciso, orientado a la pregunta
-- Indicar **fuentes** (p. ej. `.navigator/ai-context.md`, `src/foo.ts:42`)
+- Indicar **fuentes** (p. ej. `.mas/navigator/ai-context.md`, `src/foo.ts:42`)
 - En degradado: `fuentes`, `capas_ausentes`, `capas_deshabilitadas` y confianza.
   `ausente` significa habilitada pero sin artefacto; `deshabilitada`, config en false
 - No rellenar con especulación presentada como hecho indexado

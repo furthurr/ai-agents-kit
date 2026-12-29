@@ -1,4 +1,4 @@
-# Configuración y seguridad de `.navigator/`
+# Configuración y seguridad de `.mas/navigator/`
 
 ## `config.yaml` (contrato mínimo)
 
@@ -46,24 +46,24 @@ update:
 
 | Artefacto | Obligatorio tras bootstrap | Versionar |
 | --- | --- | --- |
-| `.navigator/config.yaml` | Sí | Sí |
-| `.navigator/ai-context.md` | Sí | Sí |
-| `.navigator/module-map.json` | Sí | Sí |
-| `.navigator/symbols.json` | No | Sí si existe y es estable |
-| `.navigator/graph/` | No | Configurable; solo si estable y sin secretos |
-| `.navigator/cache/` | No | **No** |
+| `.mas/navigator/config.yaml` | Sí | Sí |
+| `.mas/navigator/ai-context.md` | Sí | Sí |
+| `.mas/navigator/module-map.json` | Sí | Sí |
+| `.mas/navigator/symbols.json` | No | Sí si existe y es estable |
+| `.mas/navigator/graph/` | No | Configurable; solo si estable y sin secretos |
+| `.mas/navigator/cache/` | No | **No** |
 
 ## `.gitignore` recomendado
 
 ```gitignore
 # project-navigator
-.navigator/cache/
+.mas/navigator/cache/
 ```
 
 Opcional si el grafo es enorme o local-only:
 
 ```gitignore
-.navigator/graph/
+.mas/navigator/graph/
 ```
 
 ## Seguridad (política mínima MVP)
@@ -71,9 +71,9 @@ Opcional si el grafo es enorme o local-only:
 - Excluir por defecto: `.env`, `.env.*`, claves, credenciales, `secrets/`
 - No copiar secretos a `ai-context`, mapas, símbolos ni grafo
 - Preferir paths y nombres públicos; no pegar valores sensibles
-- `.navigator/cache/` fuera de git
+- `.mas/navigator/cache/` fuera de git
 - Si un hallazgo parece PII/secreto al bootstrap: **omitir y avisar**
-- Nada bajo `.navigator/` debe contener secretos, `.env` ni PII
+- Nada bajo `.mas/navigator/` debe contener secretos, `.env` ni PII
 
 Patrones sensibles orientativos (además de `exclude`):
 
@@ -90,7 +90,7 @@ Principio: **degradar, no fallar**.
 
 | Situación | Comportamiento |
 | --- | --- |
-| No existe `.navigator/` | Ofrecer bootstrap; si no quiere → modo minimal con fuentes externas + código puntual y aviso de coste |
+| No existe `.mas/navigator/` | Ofrecer bootstrap; si no quiere → modo minimal con fuentes externas + código puntual y aviso de coste |
 | Existe config pero faltan capas | Usar las capas presentes; no inventar índices |
 | Solo hay `AGENTS.md` / `CLAUDE.md` | Capa 0 provisional; invitar a materializar `ai-context.md` |
 | Grafo pedido pero `graph: false` o ausente | Responder con Capa 1/2/4; indicar que Capa 3 no está habilitada |
@@ -116,21 +116,22 @@ la fuente de verdad; el historial conversacional no lo es.
 Definiciones:
 
 - `repo_root`: raíz del worktree Git; si no hay Git, raíz del workspace abierto.
-- `config_path`: `.navigator/config.yaml` de la instancia seleccionada.
+- `config_path`: `.mas/navigator/config.yaml` de la instancia seleccionada.
 - `navigator_dir`: directorio que contiene `config_path`.
 - `project.root`: alcance de código indexado, relativo a `repo_root`.
 
 `project.root` **no es** la base donde buscar los índices. Todos los artefactos
 de capas son relativos a `navigator_dir`. Por ejemplo, si el config elegido es
-`<repo_root>/.navigator/config.yaml`, Capa 1 se comprueba exclusivamente en
-`<repo_root>/.navigator/module-map.json`, aunque el entrypoint consultado esté en
+`<repo_root>/.mas/navigator/config.yaml`, Capa 1 se comprueba exclusivamente en
+`<repo_root>/.mas/navigator/module-map.json`, aunque el entrypoint consultado esté en
 `Codigo/genera/lib/main.dart`.
 
 Selección:
 
-1. Localizar candidatos con nombre exacto `.navigator/config.yaml` desde
+1. Localizar candidatos en la ruta exacta `.mas/navigator/config.yaml` desde
    `repo_root` y subproyectos conocidos. Ignorar `.navigatorBack`, backups,
-   caches y cualquier carpeta cuyo nombre no sea exactamente `.navigator`.
+   caches y cualquier carpeta cuya ruta no sea exactamente `.mas/navigator`
+   desde la raíz correspondiente.
 2. Si hay un único candidato, seleccionarlo.
 3. Si hay varios, resolver el `project.root` de cada config contra `repo_root` y
    seleccionar el alcance más específico que contenga el path consultado.
@@ -172,5 +173,5 @@ No declarar una capa como ausente sin haber comprobado su path resuelto desde
 
 | Puede escribir | No puede escribir |
 | --- | --- |
-| Solo `.navigator/**` en bootstrap/update | Código de negocio, UI, tests de producto, CI |
+| Solo `.mas/navigator/**` en bootstrap/update | Código de negocio, UI, tests de producto, CI |
 | — | `AGENTS.md` (propiedad de `documentation-orchestrator`), Git remoto, configs del host |

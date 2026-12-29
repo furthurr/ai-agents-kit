@@ -7,7 +7,7 @@
 | ID | `code-review` |
 | Skills | [`code-quality`](../../canonical/skills/code-quality/SKILL.md) y [`security`](../../canonical/skills/security/SKILL.md), según alcance |
 | Propósito | Revisar calidad y seguridad mediante una sola entrada |
-| Memoria | `.quality/` con IDs `QLT`; `.security/` con IDs `SEC` |
+| Memoria | `.mas/quality/` con IDs `QLT`; `.mas/security/` con IDs `SEC` |
 | Estándares | Sonar/Clean Code para calidad; OWASP/CWE para seguridad |
 
 Sustituye los agentes anteriores, no sus skills. Una revisión completa aplica
@@ -77,8 +77,8 @@ En Pi, usa `/code-review <tarea>`. Las invocaciones de skill `/security` o
 
 ## Handoff y correcciones
 
-El orquestador puede derivar con `target: code-review` y `scope: [.quality/]`,
-`[.security/]` o `[.quality/, .security/]`. La escritura respeta la misma selección;
+El orquestador puede derivar con `target: code-review` y `scope: [.mas/quality/]`,
+`[.mas/security/]` o `[.mas/quality/, .mas/security/]`. La escritura respeta la misma selección;
 `inspect` exige `write_scope: none`. Un resultado conjunto de escritura acredita
 ambos dominios antes de declararse entregado. `gate_state` no autoriza por sí solo.
 

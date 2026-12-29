@@ -14,7 +14,7 @@
 - **Recursos externos:** no asignados. Probar con fixtures y perfiles temporales; no instalar configuración global.
 - **Entorno verificado:** macOS, Python 3.12.4, Git 2.50.1 (Apple Git-155), OpenCode CLI 1.18.34. No se ejecutó Python 3.10, Windows nativo ni CI remota.
 - **Coordinación:** REC-02, REC-15 y FUT-17/18 constan pendientes y sin responsable en sus tableros. Esta sesión no los remedia. La terminal previamente detectada en `.docs/` ya no aparece en la comprobación de procesos al reanudar; no se detectó otra sesión escritora. La comprobación es puntual, no un lock ni garantía sobre sesiones remotas; se repetirá antes de implementación. No se trabaja ni escribe en `.docs/`.
-- **Flujo SDD:** standard; Gates 1–3 aprobados mediante «procede»; Gate 4 aprobado mediante «Aprobar cierre REC-01». [Tareas](../../../.sdd/specs/rec-01-politica-secretos/tasks.md) completas; [Verification](../../../.sdd/specs/rec-01-politica-secretos/verification.md) y reporte live registran evidencia real, matriz, límites y fuentes.
+- **Flujo SDD:** standard; Gates 1–3 aprobados mediante «procede»; Gate 4 aprobado mediante «Aprobar cierre REC-01». [Tareas](../../../.mas/sdd/specs/rec-01-politica-secretos/tasks.md) completas; [Verification](../../../.mas/sdd/specs/rec-01-politica-secretos/verification.md) y reporte live registran evidencia real, matriz, límites y fuentes.
 - **Ficha de referencia:** [Consolidado, sección REC-01](../CONSOLIDADO-HALLAZGOS-RECURRENTES.md).
 - **Protocolo:** [Remediación entre sesiones](../PROTOCOLO-REMEDIACION.md).
 

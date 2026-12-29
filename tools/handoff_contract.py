@@ -24,7 +24,7 @@ REQUIRED_HANDOFF_FIELDS = {
 }
 OPTIONAL_HANDOFF_FIELDS = {"gate_state"}
 TARGET_SCOPES: dict[str, tuple[str, ...]] = {
-    "code-review": (".quality/", ".security/"),
+    "code-review": (".mas/quality/", ".mas/security/"),
 }
 ACTIONS = {"inspect", "bootstrap", "sync", "audit-documentation"}
 HANDOFF_ID = re.compile(r"^HND-\d{8}-\d{3,}$")

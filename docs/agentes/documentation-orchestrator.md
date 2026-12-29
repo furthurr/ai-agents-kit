@@ -8,11 +8,11 @@
 | Skill propia | [`documentation-orchestrator`](../../canonical/skills/documentation-orchestrator/SKILL.md) |
 | Propósito | Resolver consultas de arquitectura/navegación, coordinar documentación y mantener su guía portable aprobada en `AGENTS.md` |
 | Rol | Clasifica, ordena y conserva los gates de especialistas |
-| No gestiona | `.sdd/`, `.release/` ni `graphify-out/` |
+| No gestiona | `.mas/sdd/`, `.mas/release/` ni `graphify-out/` |
 
 Es la entrada responsable del core, incluso para consultas puntuales. Ejecuta
 localmente las skills separadas `architecture` y `project-navigator`, cargadas
-bajo demanda; conservan autoridad sobre `.architecture/` y `.navigator/`.
+bajo demanda; conservan autoridad sobre `.mas/architecture/` y `.mas/navigator/`.
 También ejecuta localmente las skills `data-api` y `ui-design` para mantener sus
 carpetas documentales; Quality/Security puede ejecutarlas localmente o continuar con
 el agente vigente `code-review`, sin duplicar acciones.
@@ -39,7 +39,7 @@ selecciona el modo adecuado.
 |---|---|
 | `status` | Solo lectura: inventario, aplicabilidad y frescura. |
 | `inspect` | Consulta e investigación core de solo lectura, sin bootstrap, sync, exportación ni handoff core. |
-| `bootstrap-core` | Propone crear únicamente `.navigator/` y `.architecture/`; incluye la guía gestionada de `AGENTS.md` en el plan de escritura. |
+| `bootstrap-core` | Propone crear únicamente `.mas/navigator/` y `.mas/architecture/`; incluye la guía gestionada de `AGENTS.md` en el plan de escritura. |
 | `sync-core` | Actualiza el core existente, recomienda el ausente e incluye `AGENTS.md` en el plan de escritura. |
 | `sync-existing` | Actualiza solo las carpetas documentales que ya existen e incluye `AGENTS.md` en el plan de escritura. |
 | `sync-domain` | Actualiza los dominios solicitados explícitamente e incluye `AGENTS.md` en el plan de escritura. |
@@ -111,7 +111,7 @@ conserva el preflight, el plan y la gestión del bloque documental de `AGENTS.md
 En OpenCode, estas rutas tienen permiso `ask`, igual que las guías bajo `docs/`.
 
 Los agentes pueden leer directamente contexto relevante: arquitectura entra
-por `.architecture/README.md`; Navigator resuelve instancia/config y empieza por
+por `.mas/architecture/README.md`; Navigator resuelve instancia/config y empieza por
 `ai-context.md` o `module-map.json`. Verifican baseline y cambios antes de afirmar
 vigencia. Ausencia, desfase, ambigüedad o ilegibilidad llevan a fuentes directas;
 código, steering y contratos son autoridad. La lectura no autoriza mantenimiento.
@@ -128,7 +128,7 @@ detiene si los marcadores o instrucciones existentes son ambiguos o incompatible
 ## Límites y confirmaciones
 
 - Nunca modifica código de producto, tests, CI, configuración funcional ni Git remoto.
-- No crea ni sincroniza `.sdd/`, `.release/` o `graphify-out/`.
+- No crea ni sincroniza `.mas/sdd/`, `.mas/release/` o `graphify-out/`.
 - No modifica `CLAUDE.md`, `GEMINI.md` ni otros archivos de instrucciones de host.
 - No recomienda ni selecciona niveles, modelos o proveedores LLM.
 - La autorización documental de Quality/Security se reutiliza para el mismo

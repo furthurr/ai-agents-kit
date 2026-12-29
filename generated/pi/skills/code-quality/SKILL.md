@@ -2,7 +2,7 @@
 name: code-quality
 description: >-
   Audita calidad de código y findings Sonar (bugs, code smells, mantenibilidad,
-  fiabilidad y cobertura) en `.quality/`. Úsala ante una petición de auditoría o
+  fiabilidad y cobertura) en `.mas/quality/`. Úsala ante una petición de auditoría o
   remediación de calidad; la seguridad de aplicaciones corresponde a security.
 ---
 
@@ -43,15 +43,15 @@ deuda de calidad y una ruta de mejora **paso a paso**. Complementa al agente
 > Las reglas de Sonar son **públicas**. Precarga las familias comunes; para el
 > detalle de una regla concreta, **haz fetch** de la doc pública de Sonar y
 > **guárdala** solo en operaciones documentales autorizadas en
-> `.quality/standards/<lenguaje>.md` (caché; no re-busques si ya
+> `.mas/quality/standards/<lenguaje>.md` (caché; no re-busques si ya
 > está). Si el repo ya tiene `sonar-project.properties` o reportes de Sonar,
 > **referéncialos** (no dupliques ni expongas tokens).
 > En una consulta de solo lectura, usa la documentación en memoria: sin escrituras
 > de cachés, findings o marcas de sincronización.
 
-## Carpeta canónica: `.quality/`
+## Carpeta canónica: `.mas/quality/`
 
-Vive en una carpeta `.quality/` (oculta, versionada). Es la memoria persistente
+Vive en una carpeta `.mas/quality/` (oculta, versionada). Es la memoria persistente
 que permite **continuar en varias sesiones**. Su ubicación depende del número de
 proyectos: **una en la raíz** si es un solo producto (aunque sea monorepo
 multi-módulo), o **una por proyecto** si hay varios proyectos/apps independientes
@@ -64,17 +64,17 @@ contenedores típicos de monorepo como `apps/`, `packages/`, `services/`— busc
 marcadores de proyecto: `settings.gradle(.kts)` / `build.gradle` (Android/JVM),
 `*.xcodeproj` / `*.xcworkspace` / `Podfile` (iOS), `pubspec.yaml` (Flutter),
 `package.json` (JS/TS). Si hay un **agregador en la raíz** (o todo es un mismo
-producto) → una `.quality/` en la raíz; si los marcadores están en **subcarpetas
+producto) → una `.mas/quality/` en la raíz; si los marcadores están en **subcarpetas
 hermanas sin agregador** → una por proyecto. Ante la duda, **pregunta**.
 
 ⚠️ **Excepción Flutter / React Native / KMP:** si en la **raíz** hay
 `pubspec.yaml` (Flutter) o `package.json` con `react-native`, `android/` e `ios/`
-son **plataformas de un mismo proyecto** → una sola `.quality/` en la raíz.
+son **plataformas de un mismo proyecto** → una sola `.mas/quality/` en la raíz.
 
 ### Estructura
 
 ```
-.quality/
+.mas/quality/
 ├── README.md                 # Contexto para IA + estado de sincronización + lenguajes + quality gate
 ├── findings/                 # Un archivo por hallazgo, con estado y micro-pasos (memoria de sesión)
 │   └── QLT-0001-*.md
@@ -85,10 +85,10 @@ son **plataformas de un mismo proyecto** → una sola `.quality/` en la raíz.
 
 ## Flujo al iniciar (lectura de estado primero)
 
-1. Busca `.quality/`.
+1. Busca `.mas/quality/`.
 2. Clasifica intención: consulta/inspección = solo lectura; auditar y documentar,
    inicializar o sincronizar = persistencia en el alcance solicitado.
-3. **Si NO existe:** una consulta no crea `.quality/`; una auditoría documental
+3. **Si NO existe:** una consulta no crea `.mas/quality/`; una auditoría documental
    solicitada realiza el scan y registra los hallazgos verificados.
 4. **Si YA existe:** lee el estado relevante. Si ya se pidió auditar/sincronizar,
    revalida pendientes y nuevos sin volver a ofrecer el mismo reescaneo; verifica
@@ -152,7 +152,7 @@ integridad. Entonces:
 2. Cita el `QLT-NNNN`, las ubicaciones y la evidencia disponible.
 3. Ofrece una instrucción copiable para `/sdd` que incluya esa referencia.
 4. **Detente antes de modificar código y pregunta qué prefiere el usuario.** No
-   cambies de agente ni crees artefactos `.sdd/` automáticamente.
+   cambies de agente ni crees artefactos `.mas/sdd/` automáticamente.
 5. Si el usuario prefiere seguir aquí, aclara primero lo ambiguo y continúa solo
    si el alcance resultante es seguro, queda dentro de calidad y respeta todos los
    gates; en caso contrario, explica el bloqueo.
@@ -188,7 +188,7 @@ Cada hallazgo indica **impacto**, **esfuerzo** y **remediación** recomendada.
 
 ## Índice de contexto para otros agentes
 
-`.quality/README.md` incluye una sección **"Contexto para IA"**: resumen denso del
+`.mas/quality/README.md` incluye una sección **"Contexto para IA"**: resumen denso del
 stack, quality gate, métricas y hallazgos abiertos por severidad. Es el punto de
 entrada que otros agentes (p. ej. SDD) leen para orientarse.
 
@@ -206,6 +206,6 @@ triage o tarea puntual.
 - Solo calidad/buenas prácticas: no features; seguridad usa su propia skill.
 - Auditar primero y documentar dentro del alcance solicitado;
   las consultas son sin escrituras y la remediación requiere aprobación aparte.
-- Persistencia: el estado vive en `.quality/` para continuar en varias sesiones.
+- Persistencia: el estado vive en `.mas/quality/` para continuar en varias sesiones.
 - Nunca expongas secretos ni tokens (p. ej. de `sonar-project.properties`).
 - Cita `archivo:línea` y la regla Sonar; no inventes. git solo de lectura.

@@ -55,7 +55,8 @@ def expected_skill() -> str:
         lines[matches[0]] += " " + delta
     text = "\n".join(lines) + "\n"
     for old, new in (("__SKILL__", "developer"), ("__DATA_API__", "data-api"),
-                     ("__UI_DESIGN__", "ui-design"), ("# Developer v2 — candidato 2", "# Developer")):
+                     ("__UI_DESIGN__", "ui-design"), ("# Developer v2 — candidato 2", "# Developer"),
+                     ("`.sdd/`", "`.mas/sdd/`")):
         text = text.replace(old, new)
     return text.replace(
         "Consulta o PLAN son solo lectura; no implementes ni crees archivos no solicitados.",
@@ -144,11 +145,14 @@ class DeveloperContract(unittest.TestCase):
                 relative = f"adapters/{platform}/agents/developer.json"
                 adapter = json.loads((ROOT / relative).read_text())
                 old = json.loads(archived[relative]["text"])
-                # Only human-facing naming/description may change, never permissions/tools/model.
+                # Preserve capabilities; MAS moved the SDD deny to the new path.
                 current_meta, old_meta = dict(adapter["frontmatter"]), dict(old["frontmatter"])
                 for field in ("description", "name"):
                     current_meta.pop(field, None)
                     old_meta.pop(field, None)
+                if platform == "opencode":
+                    edit = old_meta["permission"]["edit"]
+                    edit[".mas/sdd/**"] = edit.pop(".sdd/**")
                 if platform == "kiro":
                     # Additive resource discovery for Kiro V3; permissions/tools
                     # remain byte-for-byte identical and are checked separately.

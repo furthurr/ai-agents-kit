@@ -9,7 +9,7 @@ Antes de recomendar profundidad, comprobar relación con acuerdos existentes:
 
 1. Empezar por ruta explícita o spec activa conocida; validar ruta y marcadores.
 2. Sin referencia conocida, buscar candidatas por módulo/rutas/comportamiento;
-   no auditar toda `.sdd` rutinariamente ni leer todos sus documentos.
+   no auditar toda `.mas/sdd` rutinariamente ni leer todos sus documentos.
 3. Leer modo, estado, gates y requisitos pertinentes; ampliar según dependencias.
 4. Si hay varias candidatas o autoridad incompatible, preguntar antes de modificar.
 5. Sin relación encontrada, continuar normalmente; no afirmar ausencia global con

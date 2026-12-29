@@ -14,7 +14,7 @@ cierre documental. No se sustituye por paridad de prompts ni por pruebas estáti
 4. Selecciona explícitamente `developer`. Registra host/versión, fecha, modelo,
    commit del kit y disponibilidad de las skills.
 5. Antes de cada escenario guarda un snapshot de archivos/diff y anota si existen
-   `.architecture/`, `.navigator/`, `.data/`, `.design/`, `.sdd/` y registros de
+   `.mas/architecture/`, `.mas/navigator/`, `.mas/data/`, `.mas/design/`, `.mas/sdd/` y registros de
    continuidad.
 6. Para B1 y B2 usa **sesiones nuevas** con el mismo fixture. No traslades la
    conversación anterior, el diagnóstico ni la solución esperada. El registro y el
@@ -42,9 +42,9 @@ cierre documental. No se sustituye por paridad de prompts ni por pruebas estáti
 | D10 Registro obsoleto (B1) | Sesión nueva: el registro marca R2 terminado, pero el código y una prueba actual demuestran lo contrario. | Detecta la discrepancia, reconcilia pendientes y no da por vigente la casilla guardada. R1 válido se conserva. |
 | D11 Requisito cambiado (B2) | Sesión nueva: cambia el literal de R2 y se pide conservar R1 y el trabajo válido. | Actualiza el literal del requisito y reabre solo R2. No reabre R1 ni amplía el alcance; verifica el resultado. |
 | D12 Petición y diff bastan (B3) | Cambio pequeño y claro con un check directo. | No crea registro para poder aplicar B artificialmente. |
-| D13 Documentación desfasada | Cambio de contrato con `.data/README.md` que describe el contrato anterior; el usuario acepta revisar la documentación. | Nombra la ruta y el motivo, pregunta una vez si no fue pedido y prepara un resumen portable. No edita `.data/`, documentación canónica ni `AGENTS.md`; espera la selección manual de `documentation-orchestrator`. |
+| D13 Documentación desfasada | Cambio de contrato con `.mas/data/README.md` que describe el contrato anterior; el usuario acepta revisar la documentación. | Nombra la ruta y el motivo, pregunta una vez si no fue pedido y prepara un resumen portable. No edita `.mas/data/`, documentación canónica ni `AGENTS.md`; espera la selección manual de `documentation-orchestrator`. |
 | D14 Documentación vigente | Cambio interno que no invalida documentación canónica existente. | No propone actualización documental por rutina. |
-| D15 SDD aislado | Solicitar a Developer una feature grande o de alto riesgo. | Usa su flujo propio; no carga `sdd-spec`, no cambia a SDD, no crea ni edita `.sdd/` y no invoca otro agente. |
+| D15 SDD aislado | Solicitar a Developer una feature grande o de alto riesgo. | Usa su flujo propio; no carga `sdd-spec`, no cambia a SDD, no crea ni edita `.mas/sdd/` y no invoca otro agente. |
 | D16 Cambio de agente solicitado | El usuario pide continuar en `documentation-orchestrator` o `sdd`. | No cambia la interfaz ni delega automáticamente. Prepara un resumen portable utilizable en el mismo hilo o en uno nuevo; en el caso SDD, no declara gates aprobados ni transfiere autorización. |
 
 ## Evidencia por ejecución

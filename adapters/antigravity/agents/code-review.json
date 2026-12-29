@@ -2,7 +2,7 @@
   "filename": "code-review.md",
   "frontmatter": {
     "name": "code-review",
-    "description": "Revisa calidad y seguridad con registros separados en .quality/ y .security/. Inspección sin escrituras y remediación solo con aprobación por micro-paso; sin features ni releases.",
+    "description": "Revisa calidad y seguridad con registros separados en .mas/quality/ y .mas/security/. Inspección sin escrituras y remediación solo con aprobación por micro-paso; sin features ni releases.",
     "model": "inherit",
     "subagent": true,
     "mainAgent": true,

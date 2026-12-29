@@ -103,7 +103,7 @@ verificable: commit de producto → sync documental → commit documental → ch
 
 - Solo lectura y cero persistencia.
 - Informa core, condicionales, assurance y contexto externo existente.
-- Las carpetas externas (`.sdd/`, `.release/`, `graphify-out/`) se listan solo si
+- Las carpetas externas (`.mas/sdd/`, `.mas/release/`, `graphify-out/`) se listan solo si
   afectan la consulta; no se juzgan como documentacion gestionada.
 - Recomienda el siguiente modo minimo suficiente.
 
@@ -125,7 +125,7 @@ sobrescribe.
   desde carpetas, READMEs y contratos realmente verificados. Describe propósito,
   puntos de entrada, responsable y cómo distinguir fuentes de verdad de índices
   auxiliares; debe poder usarse sin instalar el MAS. Solo lista carpetas presentes.
-  Si `.sdd/` o `.release/` están presentes, identifícalas como workflows externos a
+  Si `.mas/sdd/` o `.mas/release/` están presentes, identifícalas como workflows externos a
   este orquestador, sin sincronizarlas.
 - Gestiona únicamente el bloque entre `<!-- ai-agents-kit:documentation:start -->`
   y `<!-- ai-agents-kit:documentation:end -->` en el `AGENTS.md` raíz:
@@ -153,7 +153,7 @@ proyecto consumidor.
 
 ### `bootstrap-core`
 
-- Solo considera `.navigator/` y `.architecture/` ausentes.
+- Solo considera `.mas/navigator/` y `.mas/architecture/` ausentes.
 - Presenta propuesta y espera aprobacion antes de crear.
 - Respeta la autorizacion de bootstrap de Project Navigator y el estudio/propuesta
   inicial de Architecture.
@@ -164,7 +164,7 @@ proyecto consumidor.
 
 ### `sync-core`
 
-- Actualiza `.navigator/` y/o `.architecture/` solo si ya existen y estan
+- Actualiza `.mas/navigator/` y/o `.mas/architecture/` solo si ya existen y estan
   desfasados o el usuario confirma un estado no verificable.
 - Reporta el core ausente sin crearlo.
 
@@ -204,8 +204,8 @@ Bloqueadores por defecto:
 - Cualquier carpeta documental existente y aplicable esta desfasada.
 - Cualquier dominio aplicable esta `Ambiguo` o `Bloqueado`.
 - Hay cambios locales relevantes sin baseline Git verificable.
-- Hallazgo `Critica` o `🔴` abierto en `.security/`.
-- Hallazgo `Blocker` o `🔴` abierto en `.quality/`.
+- Hallazgo `Critica` o `🔴` abierto en `.mas/security/`.
+- Hallazgo `Blocker` o `🔴` abierto en `.mas/quality/`.
 - Spec SDD declarada para la release sin verificacion/cierre verificable.
 
 Advertencias por defecto:

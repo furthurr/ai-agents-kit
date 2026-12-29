@@ -3,19 +3,19 @@
 Referencia portable de descubrimiento y consumo, disponible en la skill
 `documentation-orchestrator` sin cargar su workflow de mantenimiento. No define
 formatos nuevos: [Architecture](../../architecture/SKILL.md) conserva autoridad
-sobre `.architecture/` y [Project Navigator](../../project-navigator/SKILL.md)
-sobre config, formatos, disponibilidad y capas de `.navigator/`.
+sobre `.mas/architecture/` y [Project Navigator](../../project-navigator/SKILL.md)
+sobre config, formatos, disponibilidad y capas de `.mas/navigator/`.
 
 ## Orden de lectura bajo demanda
 
 1. Leer primero instrucciones del host/proyecto y steering aplicable, incluido
-   `.sdd/steering/` cuando corresponda. Código, steering y contratos canónicos
+   `.mas/sdd/steering/` cuando corresponda. Código, steering y contratos canónicos
    son autoridad; el contexto core ayuda a localizar y explicar, no los sustituye.
 2. Consultar core solo si ayuda al alcance; no cargar carpetas ni índices completos.
-3. Para arquitectura, entrar por `.architecture/README.md` y su «Contexto para IA».
+3. Para arquitectura, entrar por `.mas/architecture/README.md` y su «Contexto para IA».
    Abrir solo secciones o ADRs relevantes. Contrastar la marca de sincronización
    con Git y cambios estructurales relevantes antes de afirmar vigencia.
-4. Para navegación, localizar `.navigator/config.yaml` en raíz/subproyectos
+4. Para navegación, localizar `.mas/navigator/config.yaml` en raíz/subproyectos
    conocidos, excluyendo backups. Elegir instancia única o `project.root` más
    específico que contenga el alcance; en empate no adivinar. Leer el config en
    esta petición y resolver artefactos junto a él, no junto al código consultado.

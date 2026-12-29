@@ -25,10 +25,10 @@ de pruebas.
 
 - `validate.py` prueba coherencia estructural y reproducibilidad del repo; no
   prueba el descubrimiento/ejecución en cada aplicación host
-  (`../tools/validate.py:219-245`).
+  (`../../tools/validate.py:219-245`).
 - La instalación modifica directorios externos al repo. Los preflight y backups
   son mitigaciones; esta documentación no ejecuta ni verifica instalaciones
-  reales (`../docs/instalacion.md:112-139`).
+  reales (`../../docs/instalacion.md:112-139`).
 - La aplicación de una solución a `ARQ-001` tendría que definir el comportamiento
   ante interrupción y comprobarlo en los entornos soportados. No se modifica
   código como parte de este bootstrap.

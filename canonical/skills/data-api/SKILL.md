@@ -14,7 +14,7 @@ description: >-
 
 Esta skill es la **referencia canónica** para documentar, auditar y desarrollar la
 **capa de datos y APIs** de un proyecto, sin importar la tecnología. Su objetivo
-es que cualquier agente o persona encuentre en `.data/` un contrato claro de qué
+es que cualquier agente o persona encuentre en `.mas/data/` un contrato claro de qué
 datos entran/salen y cómo. `developer` la usa para criterios técnicos de
 implementación y `documentation-orchestrator` para trabajo documental. La skill
 mantiene autoridad sobre sus estándares de dominio.
@@ -39,14 +39,14 @@ mantiene autoridad sobre sus estándares de dominio.
 ## Elegir el flujo según la intención
 
 - **Consulta sin persistencia:** responde con el código y los contratos existentes.
-  No crees `.data/`, archivos ni índices, y no inicies una extracción documental
+  No crees `.mas/data/`, archivos ni índices, y no inicies una extracción documental
   completa por una pregunta sobre un endpoint, DTO o modelo.
 - **Implementación de producto:** Developer coordina la característica completa;
   esta skill aporta criterios de datos/API bajo demanda. No inicialices ni
-  sincronices `.data/` como efecto de implementar un endpoint, modelo o repositorio.
-- **Documentación con persistencia:** trabaja en `.data/` solo cuando el usuario
+  sincronices `.mas/data/` como efecto de implementar un endpoint, modelo o repositorio.
+- **Documentación con persistencia:** trabaja en `.mas/data/` solo cuando el usuario
   solicite documentar, inicializar, sincronizar o registrar hallazgos. Una auditoría
-  puede limitarse a informar sin escribir. Si falta `.data/`, presenta primero el
+  puede limitarse a informar sin escribir. Si falta `.mas/data/`, presenta primero el
   estudio, modo y alcance propuestos; espera su aprobación antes de crearla.
 
 ## Estándares que reconoce
@@ -63,9 +63,9 @@ mantiene autoridad sobre sus estándares de dominio.
 - **GraphQL SDL** (si hay GraphQL) · **AsyncAPI** (si hay eventos/colas/streaming)
   · **gRPC/Protobuf** (si hay `.proto`).
 
-## Carpeta canónica: `.data/`
+## Carpeta canónica: `.mas/data/`
 
-Toda la documentación de datos/APIs autorizada vive en una carpeta `.data/`
+Toda la documentación de datos/APIs autorizada vive en una carpeta `.mas/data/`
 (oculta, estilo `.github/`) que **se versiona** con el repo. Las consultas y las
 implementaciones de producto no requieren crearla. Créala solo si está incluida
 en el plan documental aprobado. **Nunca** incluyas secretos, tokens, credenciales ni
@@ -81,16 +81,16 @@ de primer nivel —y contenedores típicos de monorepo como `apps/`, `packages/`
 
 - **Un solo proyecto** — hay un **agregador en la raíz** (p. ej. `settings.gradle`
   que incluye los módulos, `package.json` con workspaces, o un `pubspec.yaml`
-  raíz), o todo el repo es un mismo producto multi-módulo → **una** `.data/` en la
+  raíz), o todo el repo es un mismo producto multi-módulo → **una** `.mas/data/` en la
   **raíz del repositorio**.
 - **Varios proyectos/apps independientes** — los marcadores aparecen en
   **subcarpetas hermanas sin agregador en la raíz** (p. ej. `backend/` y
-  `mobile/`, o `android/` e `ios/` como apps nativas separadas) → una `.data/`
-  **dentro de cada proyecto** (`<proyecto>/.data/`), sincronizada solo con su
+  `mobile/`, o `android/` e `ios/` como apps nativas separadas) → una `.mas/data/`
+  **dentro de cada proyecto** (`<proyecto>/.mas/data/`), sincronizada solo con su
   subárbol. **Nunca mezcles** proyectos distintos.
 - ⚠️ **Excepción Flutter / React Native / KMP:** si en la **raíz** hay
   `pubspec.yaml` (Flutter) o `package.json` con `react-native`, las carpetas
-  `android/` e `ios/` son **plataformas de un mismo proyecto** → una sola `.data/`
+  `android/` e `ios/` son **plataformas de un mismo proyecto** → una sola `.mas/data/`
   en la raíz.
 - Si el escaneo es **ambiguo**, **pregunta** antes de escribir (recomendado: una
   por proyecto para apps nativas separadas).
@@ -102,7 +102,7 @@ interna**, y **propone** el modo; el usuario confirma.
 
 ### Modo `lite` (proyectos pequeños / cliente móvil sin BD interna)
 ```
-.data/
+.mas/data/
 └── README.md     # Contexto para IA + catálogo de endpoints + modelos/DTOs
                   # + mapeo a dominio + campos sensibles/PII + deuda técnica
 ```
@@ -113,7 +113,7 @@ el proyecto a modo `full`.
 
 ### Modo `full` (medianos/grandes o con persistencia/múltiples fuentes)
 ```
-.data/
+.mas/data/
 ├── README.md                 # Índice + Estado de sincronización + Contexto para IA
 ├── 01-endpoints.md           # Catálogo de endpoints (o referencia al OpenAPI)
 ├── 02-models.md              # Modelos/DTOs, tipos, validaciones (JSON Schema)
@@ -154,15 +154,15 @@ NO generes toda la documentación de golpe:
    documentar primero.
 3. Pregunta qué generar y **espera confirmación**.
 
-### 1. Localizar / crear `.data/`
+### 1. Localizar / crear `.mas/data/`
 Si el plan documental aprobado incluye crearla y no existe, créala en la ubicación
 resultante de *"Ubicación: uno o varios proyectos"* (raíz o una por proyecto) y
 según el modo confirmado. Versionada, sin secretos.
 
 ### 2. Leer el estado de sincronización
-En `.data/README.md`, sección **"Estado de sincronización"** (último commit
+En `.mas/data/README.md`, sección **"Estado de sincronización"** (último commit
 documentado, tecnología, modo, si hay BD). Léela. Si existe, lee también
-`.architecture/README.md` ("Contexto para IA") **best-effort** para ubicar la
+`.mas/architecture/README.md` ("Contexto para IA") **best-effort** para ubicar la
 capa de datos; si no existe, continúa sin él.
 
 ### 3. Revisar el historial de git (incremental)
@@ -170,7 +170,7 @@ capa de datos; si no existe, continúa sin él.
   (network, api, dto, model, repository, entity, dao, schema, migration, proto,
   graphql, openapi). `git diff <hash>..HEAD -- <rutas>` para el detalle.
 - **Multi-proyecto:** acota el escaneo al subárbol del proyecto, p. ej.
-  `git log <hash>..HEAD -- <proyecto>/`; cada `.data/` sincroniza solo su carpeta.
+  `git log <hash>..HEAD -- <proyecto>/`; cada `.mas/data/` sincroniza solo su carpeta.
 - Sin marca (primera vez): barrido completo de la capa de datos.
 - Sin git: barrido completo con marca por **fecha**.
 - Solo git de **lectura**.
@@ -191,18 +191,18 @@ Escribe el hash de `HEAD` (o fecha), tecnología, modo y flag de BD en `README.m
 `developer` determina el flujo global y utiliza su modo PLAN ante requisitos o
 decisiones esenciales pendientes, contratos incompatibles, esquemas/migraciones,
 varias fuentes o riesgo relevante de pérdida, duplicación o inconsistencia. Esta
-skill no recomienda ni inicia SDD; no crea `.sdd/` ni detiene una implementación
+skill no recomienda ni inicia SDD; no crea `.mas/sdd/` ni detiene una implementación
 multicapa. Implementa solo la parte de datos/API según el plan global aprobado,
 conserva la compatibilidad acordada y valida contratos y pruebas pertinentes.
 
 Durante una implementación de producto, no ejecutes el bootstrap/sync completo de
-`.data/` salvo que el usuario lo solicite como parte del alcance. Al cierre, Developer
-evalúa si `.data/` quedó desactualizada y ofrece la actualización documental
+`.mas/data/` salvo que el usuario lo solicite como parte del alcance. Al cierre, Developer
+evalúa si `.mas/data/` quedó desactualizada y ofrece la actualización documental
 correspondiente.
 
 ## Índice de contexto para otros agentes
 
-`.data/README.md` incluye una sección **"Contexto para IA"**: resumen denso de
+`.mas/data/README.md` incluye una sección **"Contexto para IA"**: resumen denso de
 qué APIs consume/expone la app, modelos clave, fuentes de datos, auth y campos
 sensibles. Es el punto de entrada que otros agentes leen para orientarse.
 

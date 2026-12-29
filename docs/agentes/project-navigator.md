@@ -7,7 +7,7 @@
 | Entrada responsable | `documentation-orchestrator` (agente) |
 | Skill | [`project-navigator`](../../canonical/skills/project-navigator/SKILL.md) |
 | Propósito | Navegar e investigar un repositorio usando la capa más barata suficiente |
-| Memoria | `.navigator/` |
+| Memoria | `.mas/navigator/` |
 | Estilo | Divulgación progresiva y respuestas con fuentes |
 
 La skill Project Navigator, ejecutada localmente por Documentation Orchestrator,
@@ -20,7 +20,7 @@ elige la mínima capa que puede responder la pregunta y cita el índice o el có
 - Para localizar módulos, dependencias o un símbolo.
 - Para estimar el impacto de cambiar algo.
 - Antes de una feature o refactor cuando falta un mapa del proyecto.
-- Para crear o actualizar índices de `.navigator/` bajo petición explícita.
+- Para crear o actualizar índices de `.mas/navigator/` bajo petición explícita.
 
 ## Capas de navegación
 
@@ -44,7 +44,7 @@ elige la mínima capa que puede responder la pregunta y cita el índice o el có
 El bootstrap crea como mínimo:
 
 ```text
-.navigator/
+.mas/navigator/
 ├── config.yaml
 ├── ai-context.md
 └── module-map.json
@@ -83,7 +83,7 @@ Para instalaciones anteriores, consulta [migración segura](../migracion-agentes
 ## Límites y confirmaciones
 
 - Por defecto es de solo lectura.
-- Solo escribe en `.navigator/`; no crea, exporta ni sobrescribe `AGENTS.md`.
+- Solo escribe en `.mas/navigator/`; no crea, exporta ni sobrescribe `AGENTS.md`.
   `documentation-orchestrator` mantiene su bloque documental con un plan aprobado.
 - No implementa features, refactors, tests, CI ni cambios en Git remoto.
 - No recomienda ni selecciona niveles, modelos o proveedores LLM.

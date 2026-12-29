@@ -1,7 +1,7 @@
 ---
 name: ui-design
 description: >-
-  Documenta y desarrolla sistemas visuales en `.design/`. Úsala ante tokens,
+  Documenta y desarrolla sistemas visuales en `.mas/design/`. Úsala ante tokens,
   componentes, temas, tipografía, estilos o accesibilidad visual; no para tareas
   generales de producto, datos o APIs.
 ---
@@ -28,7 +28,7 @@ La skill mantiene autoridad sobre sus estándares visuales.
 - Documentar el sistema de diseño: colores, tipografía, espaciado, formas,
   sombras/elevación, íconos y componentes.
 - Antes de trabajar cualquier pantalla o componente visual (leer primero
-  `.design/` para reutilizar lo estandarizado).
+  `.mas/design/` para reutilizar lo estandarizado).
 - Auditar la UI y registrar **deuda técnica** (colores hardcodeados, tamaños
   mágicos, inconsistencias, duplicados, falta de estandarización).
 - Sincronizar la documentación tras cambios de diseño en el repositorio.
@@ -36,26 +36,26 @@ La skill mantiene autoridad sobre sus estándares visuales.
 ## Elegir el flujo según la intención
 
 - **Consulta sin persistencia:** responde con las fuentes existentes. No crees
-  `.design/`, archivos ni índices, y no inicies un inventario documental completo
+  `.mas/design/`, archivos ni índices, y no inicies un inventario documental completo
   por una pregunta sobre un token, componente o patrón visual.
 - **Implementación de producto:** Developer coordina la implementación completa;
   esta skill aporta criterios visuales bajo demanda. No inicialices ni sincronices
-  `.design/` como efecto de implementar una pantalla o componente.
-- **Documentación con persistencia:** trabaja en `.design/` solo cuando el usuario
+  `.mas/design/` como efecto de implementar una pantalla o componente.
+- **Documentación con persistencia:** trabaja en `.mas/design/` solo cuando el usuario
   solicite documentar, inicializar, sincronizar o registrar hallazgos. Una auditoría
-  puede limitarse a informar sin escribir. Si falta `.design/`, presenta primero el
+  puede limitarse a informar sin escribir. Si falta `.mas/design/`, presenta primero el
   estudio y el alcance propuesto; espera su aprobación antes de crearla.
 
-## Carpeta canónica: `.design/`
+## Carpeta canónica: `.mas/design/`
 
-Toda la documentación visual vive en una carpeta `.design/` (oculta, estilo
+Toda la documentación visual vive en una carpeta `.mas/design/` (oculta, estilo
 `.github/`). Su **ubicación depende de cuántos proyectos hay** (ver "Ubicación:
-uno o varios proyectos"): una `.design/` en la **raíz** si es un solo proyecto, o
+uno o varios proyectos"): una `.mas/design/` en la **raíz** si es un solo proyecto, o
 **una por proyecto** si hay varios independientes. Créala solo dentro de una
 operación documental aprobada.
 
 ```
-.design/
+.mas/design/
 ├── README.md                      # Índice + Estado de sincronización + Contexto para IA
 ├── foundations/
 │   ├── colors.md                  # Paleta, colores semánticos, temas claro/oscuro
@@ -91,7 +91,7 @@ de nombres (color, theme, font, style, spacing, component) y documenta igual.
 
 ## Ubicación: uno o varios proyectos
 
-Antes de crear `.design/`, determina si el workspace tiene **uno o varios
+Antes de crear `.mas/design/`, determina si el workspace tiene **uno o varios
 proyectos independientes** (busca marcadores en carpetas distintas:
 `settings.gradle(.kts)`/`build.gradle`, `*.xcodeproj`/`Podfile`, `pubspec.yaml`,
 `package.json`):
@@ -99,14 +99,14 @@ proyectos independientes** (busca marcadores en carpetas distintas:
 - ⚠️ **Excepción Flutter / React Native / KMP:** si en la **raíz** hay
   `pubspec.yaml` (Flutter) o `package.json` con `react-native`, las carpetas
   `android/` e `ios/` son **plataformas del mismo proyecto**, NO proyectos
-  independientes → usa **UN solo `.design/` en la raíz**.
+  independientes → usa **UN solo `.mas/design/` en la raíz**.
 - **Un solo producto multi-módulo** (p. ej. una app Android con módulos
-  `core`, `feature/*`): usa **UN solo `.design/` en la raíz** y, si hay estilos
+  `core`, `feature/*`): usa **UN solo `.mas/design/` en la raíz** y, si hay estilos
   por módulo, crea una sub-sección por módulo dentro de cada archivo (p. ej. en
   `colors.md`: `## <módulo>`).
 - **Varios proyectos/apps independientes** en carpetas separadas (p. ej. una app
-  Android y una app iOS, cada una en su carpeta): crea **una `.design/` dentro de
-  cada proyecto** (`<proyecto>/.design/`). **No** las mezcles en una sola carpeta
+  Android y una app iOS, cada una en su carpeta): crea **una `.mas/design/` dentro de
+  cada proyecto** (`<proyecto>/.mas/design/`). **No** las mezcles en una sola carpeta
   de la raíz, porque suelen tener design systems distintos.
 - Si dudas si el diseño es compartido o independiente, **pregunta** al usuario
   antes de escribir.
@@ -123,14 +123,14 @@ producto siguen las reglas de intención anteriores. Primero:
 3. Pregunta al usuario qué quiere generar (todo, o por bloques: colores primero,
    luego tipografía, etc.). **Espera su confirmación** antes de escribir en masa.
 
-### 1. Localizar / crear `.design/`
+### 1. Localizar / crear `.mas/design/`
 Si el plan documental aprobado incluye crearla y no existe, créala con la
 estructura de arriba y un `README.md` inicial.
-`.design/` **se versiona con el repositorio** (es documentación). No coloques
+`.mas/design/` **se versiona con el repositorio** (es documentación). No coloques
 dentro binarios pesados ni copias de assets: referencia su ruta original.
 
 ### 2. Leer el estado de sincronización
-En `.design/README.md` hay una sección **"Estado de sincronización"** con el
+En `.mas/design/README.md` hay una sección **"Estado de sincronización"** con el
 último commit documentado (hash + fecha) y la tecnología detectada. Léela.
 
 ### 3. Revisar el historial de git (incremental)
@@ -154,7 +154,7 @@ Actualiza `ui-tech-debt.md` con hallazgos priorizados por severidad (ver
 plantilla). Del más delicado al menos importante.
 
 ### 6. Actualizar la marca de sincronización
-Escribe en `.design/README.md` el hash de `HEAD` y la fecha actual como último
+Escribe en `.mas/design/README.md` el hash de `HEAD` y la fecha actual como último
 commit documentado.
 
 ## Uso durante implementación de producto
@@ -162,13 +162,13 @@ commit documentado.
 `developer` resuelve requisitos visuales ambiguos, rediseños de múltiples pantallas
 o flujos, nuevos estados/comportamientos, cambios reutilizables de impacto amplio y
 coordinación entre UI y otras capas mediante su modo PLAN. Esta skill no recomienda
-ni inicia SDD, no crea `.sdd/` y no detiene un cambio multicapa. Implementa UI conforme
+ni inicia SDD, no crea `.mas/sdd/` y no detiene un cambio multicapa. Implementa UI conforme
 al plan global aprobado, reutiliza patrones existentes y verifica estados y
 accesibilidad pertinentes.
 
 Durante una implementación de producto, no ejecutes el bootstrap/sync completo de
-`.design/` salvo que el usuario lo solicite como parte del alcance. Al cierre,
-Developer evalúa si `.design/` quedó desactualizada y ofrece la actualización
+`.mas/design/` salvo que el usuario lo solicite como parte del alcance. Al cierre,
+Developer evalúa si `.mas/design/` quedó desactualizada y ofrece la actualización
 documental correspondiente.
 
 ## Qué documentar (checklist visual)
@@ -186,7 +186,7 @@ documental correspondiente.
 
 ## Índice de contexto para otros agentes
 
-`.design/README.md` incluye una sección **"Contexto para IA"**: resumen denso del
+`.mas/design/README.md` incluye una sección **"Contexto para IA"**: resumen denso del
 stack visual, dónde viven los tokens, temas y estado de estandarización. Es el
 punto de entrada que otros agentes leen para orientarse antes de tocar UI.
 

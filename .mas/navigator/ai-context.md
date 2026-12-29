@@ -25,11 +25,11 @@
 
 ## Docs y contexto externo
 - `README.md`, `docs/README.md` y `docs/arquitectura-del-kit.md` — presentes.
-- `.architecture/` — presente; índice en `README.md` (C4, flujos, despliegue,
+- `.mas/architecture/` — presente; índice en `README.md` (C4, flujos, despliegue,
   ADRs y deuda); overview en `01-overview.md`.
-- `.quality/` — auditoría tools/scripts del 2026-10-05; índice y tablero `quality-tech-debt.md`.
-- `.security/` — revisión puntual F07 del laboratorio del 2026-10-07; no certifica el kit completo.
-- `.data/` y `.design/` — no presentes; `.sdd/steering/` no presente (`.sdd/`
+- `.mas/quality/` — auditoría tools/scripts del 2026-10-05; índice y tablero `quality-tech-debt.md`.
+- `.mas/security/` — revisión puntual F07 del laboratorio del 2026-10-07; no certifica el kit completo.
+- `.mas/data/` y `.mas/design/` — no presentes; `.mas/sdd/steering/` no presente (`.mas/sdd/`
   contiene `specs/`).
 - `AGENTS.md` — presente; `CLAUDE.md`, `.cursorrules`, `.cursor/rules/` — no detectados.
 

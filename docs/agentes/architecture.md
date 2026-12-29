@@ -7,7 +7,7 @@
 | Entrada responsable | `documentation-orchestrator` (agente) |
 | Skill | [`architecture`](../../canonical/skills/architecture/SKILL.md) |
 | Propósito | Documentar, auditar y explicar la arquitectura de un proyecto |
-| Artefactos | `.architecture/` |
+| Artefactos | `.mas/architecture/` |
 | Alcance | Módulos, capas, dependencias, patrones, decisiones y deuda arquitectónica |
 
 La skill `architecture`, ejecutada localmente por Documentation Orchestrator,
@@ -51,17 +51,17 @@ según el alcance.
 5. Actualiza los documentos afectados, diagramas, ADRs y deuda técnica.
 6. Si una deuda requiere implementación compleja, recomienda SDD con la referencia
    y espera que el usuario decida; nunca cambia de agente automáticamente.
-7. Registra el commit documentado en `.architecture/README.md`.
+7. Registra el commit documentado en `.mas/architecture/README.md`.
 
 ## Qué produce
 
-En modo `lite` crea un `.architecture/README.md` y, opcionalmente, `decisions/`.
+En modo `lite` crea un `.mas/architecture/README.md` y, opcionalmente, `decisions/`.
 La deuda se mantiene en una sección del README.
 
 En modo `full` puede crear, entre otros:
 
 ```text
-.architecture/
+.mas/architecture/
 ├── README.md
 ├── 01-overview.md
 ├── 02-context.md
@@ -105,5 +105,5 @@ Presenta primero el plan; conserva los gates de ambas skills.
 - Puede recomendar SDD para implementar deuda que requiera requisitos, diseño,
   migraciones o coordinación, pero mantiene su prohibición de modificar código.
 - En la primera ejecución presenta estudio y propuesta antes de escribir en masa.
-- Solo usa Git en lectura y mantiene la documentación dentro de `.architecture/`.
+- Solo usa Git en lectura y mantiene la documentación dentro de `.mas/architecture/`.
 - Nunca incluye secretos, tokens o credenciales.

@@ -87,7 +87,7 @@ usar SDD:
 - Contratos `.agent-lab/sdd-escalation/catalog/`: `contracts.md`,
   `contracts-f05-f07.md`, `contracts-f08-f09.md`, `contracts-f10.md` y
   `contracts-x13.md`, con scaffold, garantías y criterios.
-- `.sdd/specs/laboratorio-evaluacion-sdd/x13-offline-multiusuario/requirements.md`
+- `.mas/sdd/specs/laboratorio-evaluacion-sdd/x13-offline-multiusuario/requirements.md`
   y `design.md`: alcance de X13 y comparación con F10.
 - Resultado `.agent-lab/sdd-escalation/results/x13-level13-verdict.md` y `.json`:
   Luna/MAX obtuvo **10/11 familias funcionales**, C12 válido y falló

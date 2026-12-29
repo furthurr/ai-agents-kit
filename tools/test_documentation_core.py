@@ -72,8 +72,8 @@ class DocumentationCoreContract(unittest.TestCase):
             f"y {len(manifest['platforms'])} plataformas"
         )
         contexts = (
-            read(ROOT / ".navigator/ai-context.md"),
-            read(ROOT / ".architecture/07-crosscutting.md"),
+            read(ROOT / ".mas/navigator/ai-context.md"),
+            read(ROOT / ".mas/architecture/07-crosscutting.md"),
         )
         for context in contexts:
             with self.subTest(context=context[:80]):
@@ -111,7 +111,7 @@ class DocumentationCoreContract(unittest.TestCase):
                      "`documentation-orchestrator`", "pregunta una vez por la actualización si no fue pedida",
                      "Su mantenimiento y `AGENTS.md` corresponden a ese agente",
                      "prepara contexto portable y espera selección manual, sin actualizarla",
-                     "No cargues SDD ni crees/modifiques `.sdd/`", "No delegues")
+                     "No cargues SDD ni crees/modifiques `.mas/sdd/`", "No delegues")
         plan = read(SKILLS / "developer/references/plan-conversacional.md")
         self.require(plan, "No implementes en PLAN", "único archivo que puedes escribir",
                      "bloque de código cercado con `text`", "espera que el usuario lo elija antes de escribir")
@@ -121,7 +121,7 @@ class DocumentationCoreContract(unittest.TestCase):
             self.assertNotIn("{{sdd_agent}}", read(SKILLS / domain_skill / "SKILL.md"))
         opencode = json.loads(read(ROOT / "adapters/opencode/agents/developer.json"))
         self.assertEqual(opencode["frontmatter"]["permission"]["task"], "deny")
-        self.assertEqual(opencode["frontmatter"]["permission"]["edit"][".sdd/**"], "deny")
+        self.assertEqual(opencode["frontmatter"]["permission"]["edit"][".mas/sdd/**"], "deny")
         for platform in json.loads(read(ROOT / "canonical/manifest.json"))["platforms"]:
             adapter = json.loads(read(ROOT / f"adapters/{platform}/agents/developer.json"))
             self.assertIn("PLAN", adapter["frontmatter"]["description"])
@@ -138,7 +138,7 @@ class DocumentationCoreContract(unittest.TestCase):
 
     def test_shared_context_fragment_is_compact_and_preserves_fallback(self):
         text = read(ROOT / "canonical/shared/project-context.md")
-        self.require(text, ".architecture/README.md", ".navigator/",
+        self.require(text, ".mas/architecture/README.md", ".mas/navigator/",
                      "references/project-context.md", "fuentes directas",
                      "sin bootstrap ni sync automáticos", "No hagas handoff obligatorio")
 
@@ -146,7 +146,7 @@ class DocumentationCoreContract(unittest.TestCase):
         path = DOCS / "references/project-context.md"
         self.assertTrue(path.is_file(), "shared reference missing")
         text = read(path)
-        self.require(text, "steering", ".architecture/README.md", "Contexto para IA",
+        self.require(text, "steering", ".mas/architecture/README.md", "Contexto para IA",
                      "config.yaml", "project.root", "ai-context.md", "module-map.json",
                      "source_commit", "HEAD", "working tree", "generated_at",
                      "bajo demanda", "fuentes directas", "no bloquea",

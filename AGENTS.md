@@ -23,10 +23,10 @@ un perfil de autonomía ni concede permisos técnicos o de implementación.
 | Carpeta / entrada | Propósito | Responsable del mantenimiento |
 |---|---|---|
 | [docs/](docs/README.md) | Guías de uso, instalación y desarrollo del kit. | Orquestación documental, dentro del alcance aprobado. |
-| [.architecture/](.architecture/README.md) | Arquitectura, decisiones y flujos. | Especialidad de arquitectura. |
-| [.navigator/](.navigator/ai-context.md) | Contexto y mapas para localizar código; no sustituyen las fuentes directas. | Especialidad de navegación. |
-| [.quality/](.quality/README.md) | Registros de calidad y evidencia de sus revisiones. | Especialidad de calidad / rol de revisión. |
-| [.security/](.security/README.md) | Registros de seguridad, hallazgos y límites de cobertura. | Especialidad de seguridad / rol de revisión. |
+| [.mas/architecture/](.mas/architecture/README.md) | Arquitectura, decisiones y flujos. | Especialidad de arquitectura. |
+| [.mas/navigator/](.mas/navigator/ai-context.md) | Contexto y mapas para localizar código; no sustituyen las fuentes directas. | Especialidad de navegación. |
+| [.mas/quality/](.mas/quality/README.md) | Registros de calidad y evidencia de sus revisiones. | Especialidad de calidad / rol de revisión. |
+| [.mas/security/](.mas/security/README.md) | Registros de seguridad, hallazgos y límites de cobertura. | Especialidad de seguridad / rol de revisión. |
 
 Consulta fechas, alcance y marcas de cada índice antes de asumir vigencia.
 Este bloque no acredita una sincronización global ni amplía las auditorías
@@ -34,6 +34,6 @@ históricas. Si un índice contradice código o configuración actual, verifica 
 fuentes directas y comunica la discrepancia sin regenerar documentación ajena al
 alcance solicitado.
 
-`.sdd/` y `.release/` pertenecen a workflows externos a la orquestación documental;
+`.mas/sdd/` y `.mas/release/` pertenecen a workflows externos a la orquestación documental;
 su presencia no autoriza crearlos, modificarlos ni sincronizarlos desde este flujo.
 <!-- ai-agents-kit:documentation:end -->

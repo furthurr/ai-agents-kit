@@ -7,7 +7,7 @@
 | ID | `sdd` |
 | Skill | [`sdd-spec`](../../canonical/skills/sdd-spec/SKILL.md) |
 | Propósito | Convertir features y bugfixes en trabajo trazable antes de implementarlos |
-| Artefactos | `.sdd/specs/<ruta-spec>/`, plana o agrupada por módulo |
+| Artefactos | `.mas/sdd/specs/<ruta-spec>/`, plana o agrupada por módulo |
 | Particularidad | Puede implementar código de producto según la profundidad y sus confirmaciones |
 
 SDD separa el **qué y porqué** del **cómo** y deja decisiones trazables.
@@ -118,7 +118,7 @@ Política: [alcance y profundidad](../../canonical/skills/sdd-spec/references/sc
 
 Antes de recomendar profundidad para una modificación, SDD comprueba specs
 relacionadas mediante búsqueda localizada: ruta indicada/spec activa primero,
-después candidatas por módulo y comportamiento si hace falta. No audita toda `.sdd`
+después candidatas por módulo y comportamiento si hace falta. No audita toda `.mas/sdd`
 ni afirma ausencia global por una búsqueda limitada. La política detallada de
 [continuidad](../../canonical/skills/sdd-spec/references/spec-continuity.md) se carga
 solo ante relación o ambigüedad relevante.
@@ -214,10 +214,10 @@ implementa, añade un `verification.md` compacto con la evidencia.
 
 ## Contexto opcional de Project Navigator
 
-Si existe una instancia aplicable de `.navigator/`, SDD comprueba su configuración,
+Si existe una instancia aplicable de `.mas/navigator/`, SDD comprueba su configuración,
 capas y frescura antes de usarla. El orden de lectura es:
 
-1. steering de la plataforma y `.sdd/steering/`;
+1. steering de la plataforma y `.mas/sdd/steering/`;
 2. preflight y capa mínima de Navigator;
 3. README del dominio y documentación estrictamente necesaria;
 4. código y pruebas puntuales según la fase.
@@ -227,7 +227,7 @@ Un Navigator `vigente` orienta la exploración inicial. Si está `desfasado` o
 en documentación y código reales. Si está `ausente` o resulta `ambiguo`, se omite
 y el flujo continúa: Navigator nunca es un requisito para usar SDD.
 
-SDD no crea ni actualiza `.navigator/` automáticamente. Puede recomendar bootstrap
+SDD no crea ni actualiza `.mas/navigator/` automáticamente. Puede recomendar bootstrap
 o update, pero el usuario debe decidir si continúa con `documentation-orchestrator`,
 que ejecuta la skill Project Navigator con sus propios gates. El código, el steering
 y los contratos canónicos siguen siendo las fuentes de verdad.
@@ -235,7 +235,7 @@ y los contratos canónicos siguen siendo las fuentes de verdad.
 ## Qué produce
 
 ```text
-.sdd/specs/
+.mas/sdd/specs/
 ├── <nombre-feature>/              # ruta plana, continúa siendo válida
 │   ├── spec.md                     # SDD-Tiny: documento único
 │   ├── requirements.md            # o bugfix.md (SDD-Lite / Standard)
@@ -300,7 +300,7 @@ combinaciones inválidas.
 - No inventa requisitos, cumplimiento, resultados de tests ni evidencia.
 - No añade dependencias de testing sin un test que las use en la misma entrega.
 - No presenta un Navigator desfasado o sin baseline verificable como vigente.
-- No escribe `.navigator/` ni cambia automáticamente a `documentation-orchestrator`.
-- Respeta `.architecture/`, `.design/`, `.data/`, `.security/` y `.quality/` cuando
+- No escribe `.mas/navigator/` ni cambia automáticamente a `documentation-orchestrator`.
+- Respeta `.mas/architecture/`, `.mas/design/`, `.mas/data/`, `.mas/security/` y `.mas/quality/` cuando
   existen; si falta contexto, documenta solo lo imprescindible dentro de la spec.
 - Confirma acciones destructivas y nunca expone secretos.

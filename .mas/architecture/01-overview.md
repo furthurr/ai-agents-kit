@@ -6,7 +6,7 @@ AI Agents Kit mantiene skills y agentes de un sistema multiagente en una fuente
 versionada común y los adapta a seis herramientas de asistencia de código. El
 objetivo arquitectónico es compartir comportamiento entre plataformas evitando
 duplicar prompts, a la vez que se representa cada formato host mediante
-adaptadores (`../README.md:5-15`; `../canonical/manifest.json:1-31`).
+adaptadores (`../../README.md:5-15`; `../../canonical/manifest.json:1-31`).
 
 Objetivos observables:
 
@@ -18,7 +18,7 @@ Objetivos observables:
   desconocido del usuario.
 
 La arquitectura de las fuentes y el pipeline se describe también en
-`../docs/arquitectura-del-kit.md:7-43`.
+`../../docs/arquitectura-del-kit.md:7-43`.
 
 ## 1.2 Alcance
 
@@ -26,12 +26,12 @@ La arquitectura de las fuentes y el pipeline se describe también en
 plataforma, renderer, validador, artefactos generados, utilidades de soporte y
 scripts de instalación/backup. El recorrido oficial es
 `canonical/` → `adapters/` → `generated/` → `scripts/install/`
-(`../docs/desarrollo.md:6-17`).
+(`../../docs/desarrollo.md:6-17`).
 
 **Fuera del sistema:** los clientes Copilot, OpenCode, Kiro, Claude Code, Pi y Antigravity,
 sus runtimes, permisos de sesión y configuración local del usuario. El kit
 produce y copia archivos para esos hosts; no ejecuta sus funciones como un
-servicio propio (`../docs/instalacion.md:3-12`).
+servicio propio (`../../docs/instalacion.md:3-12`).
 
 ## 1.3 Stakeholders
 
@@ -44,13 +44,13 @@ servicio propio (`../docs/instalacion.md:3-12`).
 ## 1.4 Restricciones y convenciones
 
 - Python 3 para render, validación e importación; Bash o PowerShell para los
-  wrappers de instalación/backup (`../docs/instalacion.md:7-12`).
+  wrappers de instalación/backup (`../../docs/instalacion.md:7-12`).
 - `canonical/manifest.json` es la fuente de inventario; una nueva skill/agente o
   plataforma debe declararse y satisfacer los adapters requeridos
-  (`../docs/desarrollo.md:39-56, 58-87`).
-- `generated/` se regenera; no se edita a mano (`../docs/instalacion.md:3-5`).
+  (`../../docs/desarrollo.md:39-56, 58-87`).
+- `generated/` se regenera; no se edita a mano (`../../docs/instalacion.md:3-5`).
 - La documentación del kit establece español por defecto para prompts y
-documentos (`../docs/desarrollo.md:129-136`).
+documentos (`../../docs/desarrollo.md:129-136`).
 - Las rutas de instalación son globales al usuario y los instaladores ofrecen
   dry-run y backup (véase [distribución](06-deployment.md)).
 

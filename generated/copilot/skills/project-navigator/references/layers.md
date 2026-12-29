@@ -12,18 +12,18 @@ Nunca volcar índices completos al contexto del modelo.
 | Dónde se define un símbolo / firma / métodos | 2 `symbols.json` (si existe) | 4 |
 | Cómo se relaciona X con Y / impacto de cambiar Z | 3 grafo (si existe y `graph` on) | 1 + 4 |
 | Detalle de implementación | 4 código puntual (rango de líneas) | — |
-| Bootstrap / indexar / actualizar navigator | Modo escritura en `.navigator/` | — |
+| Bootstrap / indexar / actualizar navigator | Modo escritura en `.mas/navigator/` | — |
 
 ## Capa 0 — Contexto raíz
 
-- Path: `.navigator/ai-context.md`
+- Path: `.mas/navigator/ai-context.md`
 - Breve: propósito y mapa general; referencias para detalle
 - Plantilla: `templates/ai-context.template.md`
 - Enfoque híbrido: artefacto canónico interno + fuentes externas solo lectura/merge (ver `sources.md`)
 
 ## Capa 1 — Mapa estructural
 
-- Path: `.navigator/module-map.json`
+- Path: `.mas/navigator/module-map.json`
 - Schema version MVP = `1`
 - Campos obligatorios raíz: `version`, `generated_at`, `root`, `modules`
 - Por módulo: `id`, `name`, `path`, `responsibility`, `kind`
@@ -37,7 +37,7 @@ Nunca volcar índices completos al contexto del modelo.
 
 ## Capa 2 — Símbolos (opt-in)
 
-- Path: `.navigator/symbols.json`
+- Path: `.mas/navigator/symbols.json`
 - Solo si `layers.symbols: true` o el usuario pide indexar símbolos
 - Schema version MVP = `1`
 - Por símbolo: `id`, `name`, `kind`, `file`, `line` (obligatorios)
@@ -51,7 +51,7 @@ Nunca volcar índices completos al contexto del modelo.
 
 ## Capa 3 — Knowledge graph (opt-in)
 
-- Path por defecto: `.navigator/graph/graph.json` (`config.graph.path`)
+- Path por defecto: `.mas/navigator/graph/graph.json` (`config.graph.path`)
 - Solo si `layers.graph: true` y `graph.provider` ≠ `none`
 - MVP: no bloquear bootstrap si falta; provider default `none`
 - Consulta: solo subgrafo, path o query pertinentes
@@ -74,7 +74,7 @@ Nunca volcar índices completos al contexto del modelo.
 6. En cada consulta, derivar disponibilidad desde `config.yaml` + filesystem
    mediante el gate de `config.md`; nunca desde memoria conversacional
 7. Resolver artefactos desde el directorio del config seleccionado; nunca crear
-   o buscar `.navigator/` junto al archivo de código consultado
+   o buscar `.mas/navigator/` junto al archivo de código consultado
 
 ## Relación entre capas
 

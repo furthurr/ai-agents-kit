@@ -3,7 +3,7 @@
 AI Agents Kit transforma fuentes compartidas y adapters declarativos en archivos
 de agente/skill para herramientas host. El contribuidor mantiene el repo; el
 usuario instala la salida en su entorno y opera desde el cliente correspondiente.
-El sistema declara seis hosts en el manifiesto (`../canonical/manifest.json:22-29`).
+El sistema declara seis hosts en el manifiesto (`../../canonical/manifest.json:22-29`).
 
 ```mermaid
 flowchart LR
@@ -51,12 +51,12 @@ flowchart LR
 - Los instaladores actúan sobre el `HOME`/directorio de configuración del
   usuario. Backup, dry-run y preflight reducen el riesgo de sobrescritura
   incompleta, pero la configuración local continúa siendo externa al repo
-  (`../docs/instalacion.md:53-60, 99-138`).
+  (`../../docs/instalacion.md:53-60, 99-138`).
 - Importar personalizaciones crea una copia de revisión; la promoción a las
-  fuentes canónicas es manual (`../docs/instalacion.md:170-189`).
+  fuentes canónicas es manual (`../../docs/instalacion.md:170-189`).
 
 ## Evidencia
 
-- Propósito y plataformas: `../README.md:5-15`.
-- Inventario de plataformas: `../canonical/manifest.json:24-30`.
-- Separación entre repo y host: `../docs/instalacion.md:3-12`.
+- Propósito y plataformas: `../../README.md:5-15`.
+- Inventario de plataformas: `../../canonical/manifest.json:24-30`.
+- Separación entre repo y host: `../../docs/instalacion.md:3-12`.

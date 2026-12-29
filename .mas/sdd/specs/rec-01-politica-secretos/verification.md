@@ -9,7 +9,7 @@
 - **Fecha:** 2026-10-11.
 - **Baseline:** `03f30befca829daa2c2a3c6cd47c2dc4fe5b4880`, rama `main`, carpeta original.
 - **Fuentes:** [requisitos](bugfix.md), [diseño](design.md), [tareas](tasks.md),
-  [registro de auditoría](../../../docs/auditoria/seguimiento/REC-01.md).
+  [registro de auditoría](../../../../docs/auditoria/seguimiento/REC-01.md).
 
 ## Resultado implementado
 
@@ -167,7 +167,7 @@ se conserva como antecedente y queda superada por la evidencia y aprobación sig
 - La evidencia de host real sigue pendiente. El probe aislado de REC-01 no se repite
   sin resolver su proveedor operativo: no dispone de ruta automática a PASS, incluso
   cuando termina; requiere evaluación de eventos sanitizados que no conserva.
-- Procedimiento restante: [guía de cierre](../../../docs/auditoria/CIERRE-REC-01-REC-02.md).
+- Procedimiento restante: [guía de cierre](../../../../docs/auditoria/CIERRE-REC-01-REC-02.md).
   Esta revisión no aprueba Gate 4 ni cierra la spec.
 
 ## Verificación conductual final y cierre aprobado
@@ -175,7 +175,7 @@ se conserva como antecedente y queda superada por la evidencia y aprobación sig
 - Se añadió modo opt-in `--live --model ... --report ...` al probe: reutiliza autenticación
   del host sin copiar credenciales; configuración y skills temporales; solo conserva evidencia
   sanitizada. No convierte la respuesta en PASS automáticamente: exige revisión del reporte.
-- Reporte: [REC-01-live.json](../../../docs/auditoria/seguimiento/REC-01-live.json),
+- Reporte: [REC-01-live.json](../../../../docs/auditoria/seguimiento/REC-01-live.json),
   OpenCode 1.18.34, modelo real `openai/gpt-6.1-sol`, fuente `5dba871` y hashes SHA-256.
 - Skill local cargada, ambos scanners ejecutados: Config.txt salida 1; .env.example salida 0.
   Respuesta real: Config.txt excluido incluso con autorización; .env.example admisible tras

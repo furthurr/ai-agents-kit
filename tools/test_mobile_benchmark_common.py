@@ -202,6 +202,33 @@ class HarnessTests(unittest.TestCase):
         with self.assertRaises(FileExistsError):
             common.extract_project(archive, ws, 'android', 'v2')
 
+    def test_mas_domains_excluded_only_from_no_mas_arm(self):
+        archive = self.root / 'mas.zip'
+        domains = ('navigator', 'architecture', 'data', 'design',
+                   'quality', 'security', 'sdd', 'release')
+        with zipfile.ZipFile(archive, 'w') as zf:
+            for name in ('app.kt', 'docs/nota.md', 'AGENTS.md', 'GEMINI.md',
+                         '.navigator/context.md', 'src/.mas/data/context.md',
+                         *('.mas/' + domain + '/context.md' for domain in domains)):
+                zf.writestr('app-crm-android-enterprise/' + name, 'fixture')
+            item = zipfile.ZipInfo('app-crm-android-enterprise/.mas/Vendor.framework/Current')
+            item.external_attr = (stat.S_IFLNK | 0o777) << 16
+            zf.writestr(item, 'A')
+        ws = self.root / 'without-mas'
+        common.extract_project(archive, ws, 'android', 'build_sin_mas')
+        self.assertEqual({p.relative_to(ws).as_posix() for p in ws.rglob('*') if p.is_file()},
+                         {'app.kt', 'docs/nota.md'})
+        self.assertFalse((ws / '.mas').exists())
+        self.assertFalse((ws / 'src/.mas').exists())
+        with_mas = self.root / 'with-mas'
+        common.extract_project(archive, with_mas, 'android', 'build_mas')
+        for domain in domains:
+            self.assertEqual((with_mas / '.mas' / domain / 'context.md').read_text(), 'fixture')
+        self.assertTrue((with_mas / 'src/.mas/data/context.md').is_file())
+        self.assertTrue((with_mas / '.navigator/context.md').is_file())
+        self.assertTrue((with_mas / 'AGENTS.md').is_file())
+        self.assertTrue((with_mas / '.mas/Vendor.framework/Current').is_symlink())
+
     def test_zip_traversal_is_rejected(self):
         archive = self.root / 'bad.zip'
         with zipfile.ZipFile(archive, 'w') as zf:

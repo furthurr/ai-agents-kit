@@ -3,6 +3,16 @@
 Historial de cambios de MAS (Multi-Agent System). Las versiones siguen SemVer y
 los tags usan el formato `vX.Y.Z`.
 
+## [5.0.0] - 2026-12-28
+
+### Cambios incompatibles
+
+- Centralizar los ocho dominios documentales gestionados por MAS bajo `.mas/`.
+  Conservar sus nombres, formatos, flujos y permisos equivalentes; los agentes
+  leen y escriben la documentación desde la nueva ubicación.
+- Mantener `AGENTS.md`, `README.md` y `docs/` en su ubicación previa.
+  No se incorpora lógica de migración ni compatibilidad con las rutas anteriores.
+
 ## [4.1.0] - 2026-12-03
 
 ### Funcionalidades

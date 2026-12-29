@@ -2,7 +2,7 @@
 
 Los contenedores son límites lógicos del pipeline; no son contenedores Docker ni
 servicios desplegados. La arquitectura documentada es un flujo local de archivos
-(`../docs/arquitectura-del-kit.md:7-32`).
+(`../../docs/arquitectura-del-kit.md:7-32`).
 
 ```mermaid
 flowchart LR
@@ -47,21 +47,21 @@ flowchart LR
 | Configuración local | Skills y agentes instalados en el entorno de usuario. | Fuera del repo; consumida por el cliente host. |
 
 El manifest declara los inventarios de skills, agentes y plataformas
-(`../canonical/manifest.json:1-31`). El renderer combina el manifest, contenido
+(`../../canonical/manifest.json:1-31`). El renderer combina el manifest, contenido
 canónico y adapters para producir la salida por plataforma
-(`../tools/render.py:74-116`).
+(`../../tools/render.py:74-116`).
 
 ## Datos persistentes
 
 - Fuentes versionadas: `canonical/`, `adapters/`, `tools/`, `scripts/`, `docs/`.
 - Salida del pipeline: `generated/`, derivable desde las fuentes.
-- Contexto documental: `.navigator/` y `.architecture/`; no son entradas del
+- Contexto documental: `.mas/navigator/` y `.mas/architecture/`; no son entradas del
   renderer ni artefactos que se instalen en los hosts.
 - Las carpetas raíz `copilot/` y `opencode/` son snapshots legados y no forman
-  parte del flujo oficial (`../docs/desarrollo.md:15-17`).
+  parte del flujo oficial (`../../docs/desarrollo.md:15-17`).
 - Datos de usuario: configuración en el directorio local del host; puede incluir
   personalizaciones.
 - Importaciones para revisión: `imports/`, ignorada por Git por posible contenido
-  local (`../.gitignore:21-23`; `../docs/instalacion.md:262-265`).
+  local (`../../.gitignore:21-23`; `../../docs/instalacion.md:262-265`).
 
 No se identifica base de datos ni almacenamiento remoto propio en este flujo.

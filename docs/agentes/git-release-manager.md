@@ -41,7 +41,7 @@ Este agente reúne dos procedimientos relacionados, pero no idénticos:
 ### Releases
 
 1. Detecta la tecnología y el archivo real de versión.
-2. Lee tags, historial y, si existe, el contexto de `.release/`.
+2. Lee tags, historial y, si existe, el contexto de `.mas/release/`.
 3. Propone el bump SemVer y el CHANGELOG.
 4. Espera confirmación antes de editar la versión o CHANGELOG.
 5. Tras otra confirmación, crea el commit, tag y push según el alcance aprobado.
@@ -67,7 +67,7 @@ el bump y genera el CHANGELOG antes de modificar archivos.
 - Un commit con mensaje y ámbito coherentes.
 - Un `CHANGELOG.md` o la ubicación definida por el proyecto.
 - Un tag anotado `vX.Y.Z` o la convención del proyecto.
-- Un perfil `.release/` cuando el proyecto necesita contexto persistente.
+- Un perfil `.mas/release/` cuando el proyecto necesita contexto persistente.
 - Informe exacto de comandos ejecutados, rama, hash y remote.
 
 ## Límites y confirmaciones

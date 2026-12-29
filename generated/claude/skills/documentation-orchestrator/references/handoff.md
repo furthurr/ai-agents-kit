@@ -5,7 +5,7 @@ Referencia para **emitir y recibir** continuidad entre
 preparar o validar un handoff; no va completo en el prompt del orquestador.
 
 El handoff se usa solo cuando el usuario solicita continuar con `code-review` o
-hacen falta su rol o permisos. `.data/` y `.design/` se documentan localmente con
+hacen falta su rol o permisos. `.mas/data/` y `.mas/design/` se documentan localmente con
 sus skills; no se emite handoff a los agentes retirados. Para una misma acción, el
 orquestador carga la skill local **o** emite el handoff; nunca hace ambas cosas.
 
@@ -23,11 +23,11 @@ orquestador carga la skill local **o** emite el handoff; nunca hace ambas cosas.
 - action: sync
 - handoff_reason: el usuario solicita continuar con Code Review para seguridad
 - project_root: .
-- scope: [.security/]
+- scope: [.mas/security/]
 - context_refs:
-    - .architecture/README.md
-    - .data/06-sensitive-data.md
-- write_scope: [.security/]
+    - .mas/architecture/README.md
+    - .mas/data/06-sensitive-data.md
+- write_scope: [.mas/security/]
 - requires_confirmation: true
 - gate_state: [plan global aprobado]
 - status: pending
@@ -54,7 +54,7 @@ orquestador carga la skill local **o** emite el handoff; nunca hace ambas cosas.
 
 | target | `scope` y máximo `write_scope` |
 |--------|---------------------------------|
-| `code-review` | `[.quality/]`, `[.security/]` o `[.quality/, .security/]` |
+| `code-review` | `[.mas/quality/]`, `[.mas/security/]` o `[.mas/quality/, .mas/security/]` |
 
 En `code-review` incluso un dominio requiere lista. Rechaza listas vacías,
 duplicados, carpetas ajenas y targets retirados `code-quality`/`security`; no los
@@ -115,7 +115,7 @@ permanezca en el proyecto; seleccionar calidad no autoriza escribir en seguridad
 - handoff_id: HND-20260903-001
 - status: delivered
 - evidence:
-    - .security/README.md
+    - .mas/security/README.md
 - result_summary: documentación de seguridad sincronizada
 ```
 

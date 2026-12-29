@@ -19,7 +19,7 @@ planificación no implementa.
 
 ## Documento único y ruta
 
-- Usa un único archivo `.sdd/specs/<ruta-spec>/spec.md`, respetando las reglas de
+- Usa un único archivo `.mas/sdd/specs/<ruta-spec>/spec.md`, respetando las reglas de
   rutas planas o agrupadas de `SKILL.md`.
 - Crea `spec.md` con estado inicial `Planificado` **antes de modificar código de
   producto**. Después, actualiza ese mismo archivo como documento vivo; no crees una

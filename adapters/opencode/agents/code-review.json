@@ -1,7 +1,7 @@
 {
   "filename": "code-review.md",
   "frontmatter": {
-    "description": "Revisa calidad y seguridad mediante code-quality (Sonar) y security (OWASP/CWE). Mantiene .quality/ y .security/ separados, registra hallazgos verificados sin repetir filtros y remedia con aprobación por micro-paso. No expone secretos ni hace features o releases.",
+    "description": "Revisa calidad y seguridad mediante code-quality (Sonar) y security (OWASP/CWE). Mantiene .mas/quality/ y .mas/security/ separados, registra hallazgos verificados sin repetir filtros y remedia con aprobación por micro-paso. No expone secretos ni hace features o releases.",
     "mode": "all",
     "temperature": 0.2,
     "permission": {

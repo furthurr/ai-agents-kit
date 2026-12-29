@@ -1,7 +1,7 @@
 # Contexto opcional de Project Navigator
 
 Project Navigator es una ayuda de navegación, no una dependencia de SDD. Este
-contrato se aplica antes de consumir `.navigator/`; la autoridad sobre el formato,
+contrato se aplica antes de consumir `.mas/navigator/`; la autoridad sobre el formato,
 bootstrap y update de sus índices sigue perteneciendo a la skill
 `project-navigator`.
 
@@ -10,7 +10,7 @@ Para descubrir también arquitectura, aplica el
 de `documentation-orchestrator`, sin cargar su workflow ni delegar la lectura.
 Esta referencia mantiene el contexto específico de SDD y no cambia la selección
 explícita de metodología ni sus gates. Steering primero; cuando ayude al
-alcance arquitectónico, entra por `.architecture/README.md` antes de escalar a
+alcance arquitectónico, entra por `.mas/architecture/README.md` antes de escalar a
 capas Navigator, sin inventario global obligatorio.
 
 ## Principios
@@ -18,14 +18,14 @@ capas Navigator, sin inventario global obligatorio.
 - El código, el steering y los contratos canónicos aplicables son las fuentes de
   verdad. Navigator reduce exploración; no reemplaza su verificación.
 - La ausencia, ambigüedad o falta de frescura de Navigator no bloquea SDD.
-- SDD no crea ni actualiza `.navigator/` sin petición o aprobación explícita.
+- SDD no crea ni actualiza `.mas/navigator/` sin petición o aprobación explícita.
 - No se invoca ni se cambia automáticamente a otro agente.
 
 ## Orden de lectura
 
 En exploración y en cada fase que necesite contexto nuevo:
 
-1. Leer el steering de la plataforma y `.sdd/steering/`.
+1. Leer el steering de la plataforma y `.mas/sdd/steering/`.
 2. Ejecutar el preflight mínimo de Navigator.
 3. Leer solo la capa mínima útil de Navigator.
 4. Leer el README de contexto de dominio aplicable y documentación adicional
@@ -40,7 +40,7 @@ de ubicación y las afirmaciones se validan en fuentes directas.
 ## Preflight mínimo
 
 1. Resolver la raíz del repositorio o workspace.
-2. Localizar candidatos con nombre exacto `.navigator/config.yaml` en la raíz y
+2. Localizar candidatos en la ruta exacta `.mas/navigator/config.yaml` en la raíz y
    subproyectos conocidos; ignorar backups y nombres parecidos.
 3. Seleccionar la instancia única o el `project.root` más específico que contenga
    el alcance consultado. Si varias empatan, clasificar `ambiguo`; no adivinar.

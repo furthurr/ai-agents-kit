@@ -22,8 +22,8 @@ cambiar sus fuentes, adaptadores, renderer o distribución.
 - **Módulos y límites:** `canonical/` conserva inventario y contenido común;
   `adapters/` expresa diferencias de host; `tools/` renderiza, valida y apoya
   mantenimiento/importación; `generated/` es salida regenerable; `scripts/`
-  instala o importa artefactos; `docs/` describe el uso y el pipeline. `.navigator/`
-  y `.architecture/` aportan contexto documental para IA/equipo, no artefactos
+  instala o importa artefactos; `docs/` describe el uso y el pipeline. `.mas/navigator/`
+  y `.mas/architecture/` aportan contexto documental para IA/equipo, no artefactos
   del runtime del kit.
 - **Regla de dependencia:** `canonical/manifest.json` gobierna el catálogo.
   Renderer/validador consumen `canonical/` y `adapters/`; los instaladores
@@ -32,12 +32,12 @@ cambiar sus fuentes, adaptadores, renderer o distribución.
   canónico desde un host.
 - **Decisión clave:** separación de fuentes comunes y adaptación de plataforma;
   registrada en [ADR 0001](decisions/0001-fuente-canonica-y-adaptadores.md).
-- **Fuentes de contexto:** `../README.md:5-15`,
-  `../docs/arquitectura-del-kit.md:7-43` y
-  `../canonical/manifest.json:1-31`.
+- **Fuentes de contexto:** `../../README.md:5-15`,
+  `../../docs/arquitectura-del-kit.md:7-43` y
+  `../../canonical/manifest.json:1-31`.
 
 Las carpetas raíz `copilot/` y `opencode/` son snapshots legados cuando están
-presentes; no forman parte del pipeline canónico (`../docs/desarrollo.md:15-17`).
+presentes; no forman parte del pipeline canónico (`../../docs/desarrollo.md:15-17`).
 
 ## Índice
 
@@ -59,11 +59,11 @@ La revisión del 2026-10-12 confirma once skills, cinco agentes y seis distribuc
 SDD ofrece `direct`, SDD-Tiny y SDD-Lite, mientras `standard` queda como legacy
 opt-in. El contexto del orquestador asigna documentación UI/Data a sus skills y la
 implementación de producto a Developer.
-Fuentes: `../canonical/manifest.json:1-31`, `../docs/catalogo.md:6, 22-39`,
-`../docs/uso.md:22-35`,
-`../canonical/skills/sdd-spec/references/scope-depth.md:16-59`,
-`../canonical/skills/sdd-spec/references/spec-continuity.md:22-77` y
-`../.github/workflows/ci.yml:10-73`.
+Fuentes: `../../canonical/manifest.json:1-31`, `../../docs/catalogo.md:6, 22-39`,
+`../../docs/uso.md:22-35`,
+`../../canonical/skills/sdd-spec/references/scope-depth.md:16-59`,
+`../../canonical/skills/sdd-spec/references/spec-continuity.md:22-77` y
+`../../.github/workflows/ci.yml:10-73`.
 El working tree contiene cambios locales sin integrar; el baseline documentado es
 `10373b3`. Los cambios fuera de los apartados citados no se presumen reflejados en
 esta revisión. No se sincronizaron diagramas. La documentación no certifica una

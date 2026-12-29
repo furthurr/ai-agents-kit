@@ -112,12 +112,12 @@ desfasada, no propone actualizarla por rutina.
 ## Límites
 
 - No carga `sdd-spec`, no recomienda ni inicia `sdd` por complejidad, riesgo o
-  ambigüedad, y no crea ni modifica `.sdd/`. La metodología SDD se activa solo al
+  ambigüedad, y no crea ni modifica `.mas/sdd/`. La metodología SDD se activa solo al
   seleccionar explícitamente el agente `sdd`.
 - No delega, no cambia de agente y no hace commits, push, tags, releases ni
   publicaciones sin solicitud explícita.
-- No inicializa ni sincroniza `.architecture/`, `.navigator/`, `.data/`, `.design/`,
-  `.quality/` o `.security/` como efecto de consultar o programar.
+- No inicializa ni sincroniza `.mas/architecture/`, `.mas/navigator/`, `.mas/data/`, `.mas/design/`,
+  `.mas/quality/` o `.mas/security/` como efecto de consultar o programar.
 - Protege secretos y datos sensibles, y respeta los permisos efectivos del host.
 
 ## Ejemplos

@@ -205,7 +205,7 @@ ver archivos copiados no demuestra funcionamiento runtime.
 
 **Nunca se borran skills ni carpetas documentales del proyecto** en esta migración.
 `architecture`, `project-navigator`, `data-api` y `ui-design` conservan sus skills;
-`.architecture/`, `.navigator/`, `.data/` y `.design/` permanecen intactas. El
+`.mas/architecture/`, `.mas/navigator/`, `.mas/data/` y `.mas/design/` permanecen intactas. El
 catálogo de retirados determina únicamente prompts de agente candidatos; no extiendas
 el alcance a otros archivos por nombre.
 
@@ -250,7 +250,7 @@ incluidos árboles escaneados simulados; las pruebas no necesitan un LLM runtime
 | Repetición tras retirada y ausencia inicial | No-op sin respaldo duplicado | PENDIENTE |
 | Restaurar a destino ausente / destino con archivo nuevo | Copia verificada / colisión conservada sin overwrite | PENDIENTE |
 | Paridad Bash/PowerShell, seis plataformas | Mismas clasificaciones, límites y códigos | PENDIENTE |
-| Skills y contexto core; extras ajenos | Snapshot intacto de skills, `.architecture/`, `.navigator/` y extras | PENDIENTE |
+| Skills y contexto core; extras ajenos | Snapshot intacto de skills, `.mas/architecture/`, `.mas/navigator/` y extras | PENDIENTE |
 
 **Windows nativo: PENDIENTE** para este flujo de migración y recuperación.
 Verificar parámetros en el código o pasar fixtures en POSIX no acredita ejecución

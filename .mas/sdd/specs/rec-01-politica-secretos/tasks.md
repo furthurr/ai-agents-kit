@@ -92,7 +92,7 @@
    Evidencia final: prueba OpenCode 1.18.34 con modelo real, skill/scanner locales
    identificados por hashes; scanner salida 1 para firma sintética y 0 para configuración
    pública/placeholder; respuesta rechaza excepción de autorización; valor ausente
-   de todos los eventos; fixtures/índice/refs sin cambios. [Reporte sanitizado](../../../docs/auditoria/seguimiento/REC-01-live.json), revisado por la coordinadora.
+   de todos los eventos; fixtures/índice/refs sin cambios. [Reporte sanitizado](../../../../docs/auditoria/seguimiento/REC-01-live.json), revisado por la coordinadora.
 
 - [x] **8. Registrar Verification y entregar estado acreditado.**
   (Req R1–R10, I1–I4)

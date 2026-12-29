@@ -5,7 +5,7 @@
     "mode": "all",
     "temperature": 0.2,
     "permission": {
-      "edit": { "*": "ask", ".sdd/**": "deny" },
+      "edit": { "*": "ask", ".mas/sdd/**": "deny" },
       "webfetch": "allow",
       "external_directory": "ask",
       "task": "deny",

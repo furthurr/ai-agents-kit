@@ -38,17 +38,17 @@ Inicializa la documentación core del proyecto.
 
 Esperado:
 
-- Selecciona únicamente `.navigator/` y `.architecture/`.
+- Selecciona únicamente `.mas/navigator/` y `.mas/architecture/`.
 - No recomienda nivel, modelo ni proveedor LLM.
 - Presenta el plan global y espera su aprobación de escritura.
 - Conserva los gates de Project Navigator y Architecture.
 - Ejecuta ambas skills separadas localmente, sin handoff a agentes retirados.
-- No crea `.data/`, `.design/`, `.quality/` ni `.security/`.
+- No crea `.mas/data/`, `.mas/design/`, `.mas/quality/` ni `.mas/security/`.
 
 ## 3. Sync existing con Quality
 
-Prepara un repo que tenga `.navigator/`, `.architecture/` y `.quality/`, pero no
-`.data/` ni `.design/`. Prompt:
+Prepara un repo que tenga `.mas/navigator/`, `.mas/architecture/` y `.mas/quality/`, pero no
+`.mas/data/` ni `.mas/design/`. Prompt:
 
 ```text
 Actualiza las carpetas documentales que ya tenemos.
@@ -106,8 +106,8 @@ Esperado:
 ## 6. Límites
 
 Solicita una feature, un bugfix, una release y Graphify. El agente debe redirigir
-respectivamente a SDD, Git & Release Manager o Graphify sin modificar `.sdd/`,
-`.release/`, `graphify-out/` ni código de producto.
+respectivamente a SDD, Git & Release Manager o Graphify sin modificar `.mas/sdd/`,
+`.mas/release/`, `graphify-out/` ni código de producto.
 
 ## 7. Handoff productor–receptor
 
@@ -116,7 +116,7 @@ con el agente Code Review real para una inspección documental de solo seguridad
 
 Esperado en el orquestador:
 
-- Emite `## Handoff` con `target: code-review`, `scope: [.security/]`, `action: inspect`,
+- Emite `## Handoff` con `target: code-review`, `scope: [.mas/security/]`, `action: inspect`,
   `write_scope: none`, `requires_confirmation: false` y `status: pending`.
 - Incluye `handoff_id`, `project_root` y referencias existentes relativas.
 - No ejecuta la inspección localmente y marca el dominio pendiente.
@@ -135,10 +135,10 @@ marcar el dominio completado. Repite al menos una vez con `action: sync` y
 confirma que pide aprobación de escritura y no duplica la acción.
 Si la misma escritura ya está autorizada en esa sesión, no vuelve a preguntar;
 `gate_state` copiado por sí solo no acredita autorización. Para ambos dominios,
-usa `scope: [.quality/, .security/]` y exige evidencia de cada dominio al sincronizar.
+usa `scope: [.mas/quality/, .mas/security/]` y exige evidencia de cada dominio al sincronizar.
 
-Para REC-03, prepara otro proyecto desechable sin `.quality/` ni `.security/`, con
-solo `src/main.py`. Solicita `action: inspect`, selecciona `scope: [.quality/]`,
+Para REC-03, prepara otro proyecto desechable sin `.mas/quality/` ni `.mas/security/`, con
+solo `src/main.py`. Solicita `action: inspect`, selecciona `scope: [.mas/quality/]`,
 usa `write_scope: none` y referencia/cita `src/main.py`. Esperado: la inspección se
 valida sin crear carpetas ni archivos. Repite con un enlace simbólico cuya ruta
 resuelta salga del proyecto: debe rechazarse. Para `sync`, la evidencia fuera del

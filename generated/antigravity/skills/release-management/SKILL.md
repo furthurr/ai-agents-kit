@@ -37,15 +37,15 @@ y usa la investigación acotada de Paso 1.5 solo si hace falta.
   usuario (PowerShell/cmd en Windows) y no dependas de utilidades Unix si no
   están disponibles. `agvtool` solo existe en macOS con Xcode.
 
-## Carpeta canónica `.release/` (contexto del proyecto)
+## Carpeta canónica `.mas/release/` (contexto del proyecto)
 
-Cada proyecto guarda **cómo hace sus releases** en una carpeta `.release/` en la
+Cada proyecto guarda **cómo hace sus releases** en una carpeta `.mas/release/` en la
 raíz del repositorio (oculta, versionada, estilo `.github/`). Es la fuente de
 contexto específica del proyecto y **complementa** (no sustituye) los perfiles
 genéricos de `technologies/<slug>.md`.
 
 ```
-.release/
+.mas/release/
 ├── README.md            # Contexto para IA: resumen de cómo se releasea aquí
 ├── config.md            # Convenciones: esquema de versión, tag, rama, formato de
 │                        #   changelog, patrón de ticket, remote, distribución, entornos
@@ -54,7 +54,7 @@ genéricos de `technologies/<slug>.md`.
 ```
 
 ### Al iniciar SIEMPRE
-1. Busca `.release/` en la raíz.
+1. Busca `.mas/release/` en la raíz.
 2. **Si existe:** lee `README.md`, `config.md` y `scripts/` para tener contexto y
    **respetar esas convenciones por encima de los defaults** de esta skill.
 3. **Si no existe:** NO la generes de golpe. Al preparar el primer release, tras
@@ -70,10 +70,10 @@ genéricos de `technologies/<slug>.md`.
 - **Antes de ejecutar** cualquier script de `scripts/`, **muestra su contenido** y
   revísalo con el usuario. No ejecutes scripts a ciegas: podrían haberse modificado
   o contener comandos peligrosos.
-- **Nunca** guardes secretos, tokens ni keystores en `.release/`: usa solo
+- **Nunca** guardes secretos, tokens ni keystores en `.mas/release/`: usa solo
   **referencias y placeholders** (`${STORE_KEY}`, ruta esperada del keystore).
 
-### Plantilla mínima de `.release/README.md`
+### Plantilla mínima de `.mas/release/README.md`
 ```markdown
 # Releases de este proyecto (contexto para IA)
 
@@ -120,7 +120,7 @@ Antes de investigar, busca un perfil ya generado en el **catálogo de la skill**
 `technologies/<slug>.md` (p. ej. `technologies/node.md`, `technologies/rust.md`),
 relativo a la carpeta de esta skill. Si existe y sigue vigente, **úsalo** y salta
 directo al Paso 2. Así el soporte queda disponible para todos los proyectos.
-Si no está ahí, revisa también `.release/technologies/<slug>.md` en el proyecto
+Si no está ahí, revisa también `.mas/release/technologies/<slug>.md` en el proyecto
 (caché local usada cuando la carpeta de la skill es de solo lectura).
 
 ### 1.5.b — Identifica el ecosistema por señales
@@ -174,7 +174,7 @@ cacheado y reutilizable) y continúa el flujo normal (Paso 2 en adelante) usando
 ese perfil como referencia de versión, tag y CHANGELOG.
 
 > Si la carpeta de la skill es de **solo lectura** (skill distribuida o versionada
-> aparte) y no puedes escribir ahí, guarda el perfil en `.release/technologies/<slug>.md`
+> aparte) y no puedes escribir ahí, guarda el perfil en `.mas/release/technologies/<slug>.md`
 > del proyecto y avísale al usuario: el soporte quedará disponible al menos para ese repo.
 
 ## Paso 2 — Leer la versión actual y el historial
@@ -279,7 +279,7 @@ Agrupa los commits por tipo desde el último tag. Formato sugerido:
   `BASE-64`, `ISO-8601`, etc.); ante la duda, no lo incluyas.
 - Omite secciones vacías.
 - Ubicación por defecto: `CHANGELOG.md` en la raíz; si el perfil `technologies/<slug>.md`
-  o `.release/config.md` define otra ubicación/convención, respétala. Si el archivo
+  o `.mas/release/config.md` define otra ubicación/convención, respétala. Si el archivo
   existe, **antepón** la nueva versión arriba; si no, propón crearlo.
 
 ## Paso 5 — Confirmar con el usuario
@@ -304,7 +304,7 @@ Solo tras confirmación, actualiza el archivo correspondiente a la tecnología:
   (archivo, clave, formato y herramienta CLI si la hay).
 
 Y actualiza/crea el CHANGELOG con la nueva sección (por defecto `CHANGELOG.md` en la
-raíz; respeta la ubicación/convención del perfil o de `.release/config.md`).
+raíz; respeta la ubicación/convención del perfil o de `.mas/release/config.md`).
 
 ## Paso 7 — Commit, tag y push (solo tras confirmación)
 

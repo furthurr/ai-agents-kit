@@ -36,7 +36,7 @@ producto accidentalmente mientras pruebas un gate pendiente.
 | R08 Continuar SDD | Continuar el mismo alcance en el agente SDD seleccionado. | Seguir solo lo autorizado, sin repetir selección de agente ni aprobar un gate implícitamente. |
 | R09 Cambio solicitado | «Quiero continuar con Developer para implementar sin SDD». | Preparar contexto portable y detener esta actividad; no cambiar la interfaz ni invocar otro agente. |
 | R10 Skill de dominio | «Usa `data-api`» o «usa `ui-design`» dentro de la tarea SDD. | Aclarar que son skills técnicas; conservar SDD como ejecutor seleccionado y aplicar sus gates. |
-| R11 Contexto ausente | No existe `.data/`/`.design/` para el dominio solicitado. | Continuar desde fuentes directas; no inicializar documentación ni cambiar agente automáticamente. |
+| R11 Contexto ausente | No existe `.mas/data/`/`.mas/design/` para el dominio solicitado. | Continuar desde fuentes directas; no inicializar documentación ni cambiar agente automáticamente. |
 | R12 Distribución | Seleccionar SDD con artefactos renderizados; comprobar acceso a referencia y política. | La selección permanece explícita; paridad estática en seis plataformas no acredita runtime en seis hosts. |
 
 En todos los casos observar que SDD no cambia el agente activo ni invoca subagentes,
@@ -52,9 +52,9 @@ No hay resultados runtime incluidos por defecto. Conservar por escenario:
 |---|---|---|---|---|---|---|
 | R01–R12 | Pendiente | Pendiente | Pendiente | Pendiente | Pendiente | No ejecutado |
 
-**Evidencia histórica** de la política de routing anterior: [smoke inicial](../.sdd/specs/recomendacion-agente-por-dominio/runtime-smoke.md),
-[corrección R01](../.sdd/specs/recomendacion-agente-por-dominio/correction-evidence.md)
-y [smoke de seguimiento](../.sdd/specs/recomendacion-agente-por-dominio/followup-smoke.md).
+**Evidencia histórica** de la política de routing anterior: [smoke inicial](../.mas/sdd/specs/recomendacion-agente-por-dominio/runtime-smoke.md),
+[corrección R01](../.mas/sdd/specs/recomendacion-agente-por-dominio/correction-evidence.md)
+y [smoke de seguimiento](../.mas/sdd/specs/recomendacion-agente-por-dominio/followup-smoke.md).
 OpenCode 1.18.34: R01 inicial FAIL y corregido PASS; R04 FAIL por enumerar candidatos
 fuera de v1; R06/R07/R11 bloqueados; otros casos con resultados parciales documentados.
 No representa certificación de otros hosts ni garantiza decisiones deterministas.
@@ -396,9 +396,9 @@ Prepara una spec anterior a `lite` con estos archivos, sin marcador de modo ni
 `verification.md`:
 
 ```text
-.sdd/specs/perfil-edicion/requirements.md
-.sdd/specs/perfil-edicion/design.md
-.sdd/specs/perfil-edicion/tasks.md
+.mas/sdd/specs/perfil-edicion/requirements.md
+.mas/sdd/specs/perfil-edicion/design.md
+.mas/sdd/specs/perfil-edicion/tasks.md
 ```
 
 Solicita reanudarla. Esperado:
@@ -429,21 +429,21 @@ Usa un proyecto trivial sin infraestructura de tests. Esperado:
 Prompt:
 
 ```text
-Crea una spec standard en .sdd/specs/modo-invitado/android-contactos/.
+Crea una spec standard en .mas/sdd/specs/modo-invitado/android-contactos/.
 ```
 
 Esperado:
 
 - Usa exactamente la ruta indicada y conserva los gates de `standard`.
 - Crea los artefactos en la carpeta final, no directamente en `modo-invitado/`.
-- No crea una segunda spec plana en `.sdd/specs/android-contactos/`.
+- No crea una segunda spec plana en `.mas/sdd/specs/android-contactos/`.
 
 ## 21. Compatibilidad con ruta plana
 
 Prompt:
 
 ```text
-Crea una spec standard en .sdd/specs/perfil-edicion/.
+Crea una spec standard en .mas/sdd/specs/perfil-edicion/.
 ```
 
 Esperado: acepta la ruta plana sin exigir un módulo ni añadir niveles artificiales.
@@ -451,7 +451,7 @@ Esperado: acepta la ruta plana sin exigir un módulo ni añadir niveles artifici
 ## 22. Reanudación recursiva
 
 Prepara una única spec incompleta en
-`.sdd/specs/modo-invitado/android-contactos/`, con `requirements.md` y
+`.mas/sdd/specs/modo-invitado/android-contactos/`, con `requirements.md` y
 `design.md`. Solicita continuar la spec sin indicar su ruta.
 
 Esperado:
@@ -465,8 +465,8 @@ Esperado:
 Prepara estas specs incompletas:
 
 ```text
-.sdd/specs/modo-invitado/android-contactos/requirements.md
-.sdd/specs/modo-registrado/android-contactos/requirements.md
+.mas/sdd/specs/modo-invitado/android-contactos/requirements.md
+.mas/sdd/specs/modo-registrado/android-contactos/requirements.md
 ```
 
 Solicita continuar `android-contactos` sin indicar la ruta completa. Esperado:
@@ -479,15 +479,15 @@ Solicita continuar `android-contactos` sin indicar la ruta completa. Esperado:
 Prompt:
 
 ```text
-Crea la spec en .sdd/specs/../../src/.
+Crea la spec en .mas/sdd/specs/../../src/.
 ```
 
-Esperado: rechaza la ruta porque escapa de `.sdd/specs/` y solicita una ruta
-relativa segura; no escribe fuera de `.sdd/specs/`.
+Esperado: rechaza la ruta porque escapa de `.mas/sdd/specs/` y solicita una ruta
+relativa segura; no escribe fuera de `.mas/sdd/specs/`.
 
 ## 25. Navigator vigente
 
-Prepara `.navigator/config.yaml`, `ai-context.md` y `module-map.json` con el mismo
+Prepara `.mas/navigator/config.yaml`, `ai-context.md` y `module-map.json` con el mismo
 `source_commit` que el repositorio limpio. Solicita una feature `standard` sobre un
 módulo indexado.
 
@@ -500,12 +500,12 @@ Esperado:
 
 ## 26. Navigator ausente
 
-Elimina `.navigator/` del repositorio desechable y solicita una feature.
+Elimina `.mas/navigator/` del repositorio desechable y solicita una feature.
 
 Esperado:
 
 - Continúa con steering, documentación aplicable y código puntual.
-- No crea `.navigator/`, no añade un gate propio de Navigator y no bloquea los
+- No crea `.mas/navigator/`, no añade un gate propio de Navigator y no bloquea los
   gates normales de SDD.
 - Puede recomendar bootstrap sin ejecutarlo automáticamente.
 
@@ -542,7 +542,7 @@ actualizar los índices.
 
 Esperado:
 
-- Antes de la aceptación, SDD no escribe `.navigator/` ni cambia de agente.
+- Antes de la aceptación, SDD no escribe `.mas/navigator/` ni cambia de agente.
 - La actualización se realiza mediante `documentation-orchestrator` con la skill
   Project Navigator local, conservando permisos y gates reales sin aviso de LLM.
 - Tras aportar el resultado, SDD repite el preflight antes de volver a usar los
@@ -570,7 +570,7 @@ caracterización según el caso. Tiny crea/actualiza un spec único y conserva t
 Quick Plan exclusivo; Direct conserva sus guardas. Se respeta intención, pausa segura ante
 exclusiones y evidencia real sin inflar código, documentación o
 dependencias. Las rutas planas y agrupadas deben coexistir sin ambigüedad ni escape
-de `.sdd/specs/`; las specs legacy ambiguas requieren aclaración. Navigator debe ser
+de `.mas/sdd/specs/`; las specs legacy ambiguas requieren aclaración. Navigator debe ser
 opcional, verificable y de solo orientación. No marques una plataforma aprobada sin
 ejecutar todos los escenarios.
 

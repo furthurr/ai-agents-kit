@@ -1,6 +1,6 @@
 # Schemas de las capas de navegación
 
-Contratos normativos de los índices persistentes de `.navigator/`. Las
+Contratos normativos de los índices persistentes de `.mas/navigator/`. Las
 plantillas bajo `templates/` son ejemplos; si una plantilla y este documento
 divergen, manda este documento.
 
@@ -16,7 +16,7 @@ divergen, manda este documento.
 - No almacenar secretos, credenciales, PII ni literales sensibles.
 - Ante datos inciertos, omitirlos en lugar de inventarlos.
 
-## `.navigator/module-map.json`
+## `.mas/navigator/module-map.json`
 
 ### Campos raíz
 
@@ -51,11 +51,11 @@ divergen, manda este documento.
 4. Si una dependencia no es clara, se usa `depends_on: []`.
 5. El MVP modela unidades de primer nivel o features detectables, no cada archivo.
 6. Productos independientes no se mezclan en el mismo mapa; cada instancia de
-   `.navigator/` indexa únicamente su `project.root`.
+   `.mas/navigator/` indexa únicamente su `project.root`.
 
 Ejemplo: `templates/module-map.template.json`.
 
-## `.navigator/symbols.json`
+## `.mas/navigator/symbols.json`
 
 Capa opt-in. Solo se genera cuando `layers.symbols: true` o el usuario lo pide.
 Su cobertura es best-effort; no representa un AST completo.

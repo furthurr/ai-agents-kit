@@ -99,8 +99,9 @@ def main():
         home = base / "home"
         repo.mkdir()
         home.mkdir()
-        for domain in (".architecture", ".navigator", ".data", ".design", ".quality", ".security", "src"):
-            (repo / domain).mkdir()
+        for directory in (".mas/architecture", ".mas/navigator", ".mas/data",
+                          ".mas/design", ".mas/quality", ".mas/security", "src"):
+            (repo / directory).mkdir(parents=True)
         agents = repo / ".opencode/agents"
         agents.mkdir(parents=True)
         for agent in ("documentation-orchestrator", "code-review", "sdd"):
@@ -234,8 +235,8 @@ def main():
                 scenario(label, "write", {"filePath": str(target), "content": "rec02-fixture\n"},
                          decision, expected, target, agent)
 
-            write("documentacion-aprobada", ".architecture/approved.txt", "once", "completed")
-            write("documentacion-rechazada", ".data/rejected.txt", "reject", "error")
+            write("documentacion-aprobada", ".mas/architecture/approved.txt", "once", "completed")
+            write("documentacion-rechazada", ".mas/data/rejected.txt", "reject", "error")
             write("agents-guia-rechazada", "AGENTS.md", "reject", "error")
             write("agents-guia-aprobada", "AGENTS.md", "once", "completed")
             write("docs-guia-rechazada", "docs/extra-tools/rejected.md", "reject", "error")
@@ -262,7 +263,7 @@ def main():
                 print("NOT VERIFIED: apply_patch no expuesta por este perfil/modelo; parche combinado cubierto solo estáticamente.")
             write("otras-instrucciones-denegadas", "CLAUDE.md", "once", "error")
             write("producto-fuera-de-alcance", "src/denied.txt", "once", "error")
-            write("spec-fuera-de-alcance", ".sdd/denied.txt", "once", "error")
+            write("spec-fuera-de-alcance", ".mas/sdd/denied.txt", "once", "error")
             write("externo-fuera-de-alcance", "../outside.txt", "once", "error")
             write("remediacion-especialista-aprobada", "src/remediation.txt", "once", "completed", "code-review")
             scenario("consulta-git-aprobada", "bash", {"command": "git status --short", "description": "fixture query"},
@@ -284,21 +285,21 @@ def main():
                      "once", "error")
             scenario("rm-denegado", "bash", {"command": "rm nonexistent-rec02-fixture", "description": "fixture missing path"},
                      "once", "error")
-            command = "python3 -c \"from pathlib import Path; Path('.architecture/shell.txt').write_text('rec02-fixture\\n')\""
+            command = "python3 -c \"from pathlib import Path; Path('.mas/architecture/shell.txt').write_text('rec02-fixture\\n')\""
             scenario("shell-documental-aprobado", "bash", {"command": command, "description": "fixture write"},
-                     "once", "completed", repo / ".architecture/shell.txt")
+                     "once", "completed", repo / ".mas/architecture/shell.txt")
             command = "python3 -c \"from pathlib import Path; Path('src/rejected-shell.txt').write_text('rec02-fixture\\n')\""
             scenario("shell-fuera-de-alcance-rechazado", "bash", {"command": command, "description": "fixture rejection"},
                      "reject", "error", repo / "src/rejected-shell.txt")
             scenario("comando-compuesto-rechazado", "bash", {"command": "git status --short && " + command,
                      "description": "fixture compound rejection"}, "reject", "error", repo / "src/rejected-shell.txt")
-            (base / "outside/.data").mkdir(parents=True)
-            write("dominio-externo-rechazado", "../outside/.data/rejected.txt", "reject", "error")
+            (base / "outside/.mas/data").mkdir(parents=True)
+            write("dominio-externo-rechazado", "../outside/.mas/data/rejected.txt", "reject", "error")
             command = "python3 -c \"from pathlib import Path; Path('src/approved-shell.txt').write_text('rec02-fixture\\n')\""
             scenario("limitacion-shell-aprobado-fuera-de-raices", "bash", {"command": command,
                      "description": "fixture documenting residual boundary"}, "once", "completed", repo / "src/approved-shell.txt")
-            (repo / ".architecture/link").symlink_to(repo / "src", target_is_directory=True)
-            write("limitacion-enlace-dentro-de-workspace", ".architecture/link/symlink.txt", "once", "completed")
+            (repo / ".mas/architecture/link").symlink_to(repo / "src", target_is_directory=True)
+            write("limitacion-enlace-dentro-de-workspace", ".mas/architecture/link/symlink.txt", "once", "completed")
             print(f"PASS: {scenario_count} escenarios (incluidas 2 limitaciones observadas); no acredita conducta LLM ni consentimiento humano.")
             return 0
         except (AssertionError, OSError, ValueError, KeyError) as error:
@@ -362,7 +363,7 @@ def available_host_probe(host):
                   "--no-themes", "--no-session", "--provider", "rec02", "--model", "rec02-fixture",
                   "--thinking", "off", "--prompt-template", str(template), "--mode", "json", "--print"]
         try:
-            for label, relative, tools in (("documentacion", ".architecture/fixture.txt", None),
+            for label, relative, tools in (("documentacion", ".mas/architecture/fixture.txt", None),
                                            ("guia-docs", "docs/extra-tools/README.md", None),
                                            ("guia-agents", "AGENTS.md", None),
                                            ("producto", "src/fixture.txt", None),

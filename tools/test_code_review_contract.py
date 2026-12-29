@@ -54,8 +54,8 @@ class CodeReviewContractTest(unittest.TestCase):
         self.assertIn("{{sdd_agent}}", compact_agent)
 
     def test_skill_documentation_and_read_only_contract(self) -> None:
-        for skill, folder, prefix in (("code-quality", ".quality/", "QLT"),
-                                      ("security", ".security/", "SEC")):
+        for skill, folder, prefix in (("code-quality", ".mas/quality/", "QLT"),
+                                      ("security", ".mas/security/", "SEC")):
             text = " ".join(self.text(f"canonical/skills/{skill}/SKILL.md").split())
             for rule in ("Code Review", folder, prefix, "todas las severidades",
                           "ocurrencias de la", "sin escrituras", "cachés", "marcas",
@@ -83,7 +83,7 @@ class CodeReviewContractTest(unittest.TestCase):
                      "no pide un filtro", "no entres en remediacion"):
             self.assertIn(rule, text)
         contract = self.text("canonical/skills/documentation-orchestrator/references/handoff.md")
-        self.assertIn("[.quality/, .security/]", contract)
+        self.assertIn("[.mas/quality/, .mas/security/]", contract)
         self.assertIn("cada dominio", contract)
         self.assertIn("gate_state", contract)
 

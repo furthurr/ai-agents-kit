@@ -8,13 +8,13 @@ skill canónicos en `canonical/`; estas páginas sirven como orientación rápid
 
 | Necesitas… | Agente | Skill principal | Escribe principalmente en… |
 |---|---|---|---|
-| Entender el repositorio, módulos o símbolos | [Documentation Orchestrator](documentation-orchestrator.md) | `project-navigator` | Consulta sin escritura; índices autorizados en `.navigator/` |
-| Documentar decisiones y estructura técnica | [Documentation Orchestrator](documentation-orchestrator.md) | `architecture` | `.architecture/` con autorización |
+| Entender el repositorio, módulos o símbolos | [Documentation Orchestrator](documentation-orchestrator.md) | `project-navigator` | Consulta sin escritura; índices autorizados en `.mas/navigator/` |
+| Documentar decisiones y estructura técnica | [Documentation Orchestrator](documentation-orchestrator.md) | `architecture` | `.mas/architecture/` con autorización |
 | Implementar una feature en UI, datos/APIs y negocio | [Developer](developer.md) | `developer` + `data-api`/`ui-design` bajo demanda | Código y pruebas; si la documentación canónica queda desfasada, prepara continuidad para `documentation-orchestrator` |
-| Documentar colores, componentes, APIs o persistencia | [Documentation Orchestrator](documentation-orchestrator.md) | `documentation-orchestrator` + skills de dominio | `.design/`, `.data/` con aprobación |
-| Revisar calidad, seguridad o ambas | [Code Review](code-review.md) | `code-quality` y/o `security` | `.quality/` y/o `.security/`; correcciones autorizadas |
+| Documentar colores, componentes, APIs o persistencia | [Documentation Orchestrator](documentation-orchestrator.md) | `documentation-orchestrator` + skills de dominio | `.mas/design/`, `.mas/data/` con aprobación |
+| Revisar calidad, seguridad o ambas | [Code Review](code-review.md) | `code-quality` y/o `security` | `.mas/quality/` y/o `.mas/security/`; correcciones autorizadas |
 | Comprobar o sincronizar documentación | [Documentation Orchestrator](documentation-orchestrator.md) | `documentation-orchestrator` + skills locales; `code-review` si hay handoff | Carpetas documentales aplicables |
-| Trabajar con metodología SDD | [SDD](sdd.md) | `sdd-spec` | `.sdd/` y código aprobado por las tareas; solo al seleccionar SDD explícitamente |
+| Trabajar con metodología SDD | [SDD](sdd.md) | `sdd-spec` | `.mas/sdd/` y código aprobado por las tareas; solo al seleccionar SDD explícitamente |
 | Crear commits, push o preparar releases | [Git & Release Manager](git-release-manager.md) | `git-commit` + `release-management` | Git, versión, tag y CHANGELOG |
 
 ## Agente frente a skill

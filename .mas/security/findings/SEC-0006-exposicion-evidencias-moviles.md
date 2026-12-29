@@ -176,4 +176,4 @@ garantiza retirar copias externas.
 Si se descubre una credencial real de Genera, su rotación/revocación corresponde
 al responsable.
 
-Guía de publicación: [privacidad móvil](../../docs/experimentos/PRIVACIDAD-MOVIL.md).
+Guía de publicación: [privacidad móvil](../../../docs/experimentos/PRIVACIDAD-MOVIL.md).

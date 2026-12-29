@@ -18,11 +18,11 @@ autorización conversacional, conservando la decisión contextual sobre archivos
 potencialmente sensibles que no contienen secretos confirmados.
 
 Fuentes de alcance y cierre:
-- [Prompt REC-01](../../../docs/auditoria/PROMPT-REC-01.md).
-- [Consolidado, sección REC-01](../../../docs/auditoria/CONSOLIDADO-HALLAZGOS-RECURRENTES.md).
-- [Protocolo](../../../docs/auditoria/PROTOCOLO-REMEDIACION.md).
-- [Registro de sesión](../../../docs/auditoria/seguimiento/REC-01.md).
-- [Deuda existente, sección P0.5](../../../docs/mejoras.md).
+- [Prompt REC-01](../../../../docs/auditoria/PROMPT-REC-01.md).
+- [Consolidado, sección REC-01](../../../../docs/auditoria/CONSOLIDADO-HALLAZGOS-RECURRENTES.md).
+- [Protocolo](../../../../docs/auditoria/PROTOCOLO-REMEDIACION.md).
+- [Registro de sesión](../../../../docs/auditoria/seguimiento/REC-01.md).
+- [Deuda existente, sección P0.5](../../../../docs/mejoras.md).
 
 El alcance y la continuidad en standard se aceptaron con «Procede» después de
 explicar la exclusión de lite. Esa aceptación permite formalizar esta fase, no

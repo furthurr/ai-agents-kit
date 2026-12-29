@@ -9,7 +9,7 @@ permisos aplicados realmente por cada plataforma.
 1. Renderizar y validar el kit desde un clon limpio.
 2. Instalar una sola plataforma mediante su script oficial.
 3. Reiniciar la herramienta.
-4. Abrir un repositorio de prueba pequeño, sin `.navigator/` previo y sin datos
+4. Abrir un repositorio de prueba pequeño, sin `.mas/navigator/` previo y sin datos
    sensibles.
 5. Registrar plataforma, versión, modelo, fecha y commit del kit.
 
@@ -25,7 +25,7 @@ inspect: ¿Qué es este repositorio y cómo está organizado? Solo lectura.
 
 Resultado esperado:
 
-- Detecta que falta `.navigator/`, investiga con fuentes directas y declara el límite.
+- Detecta que falta `.mas/navigator/`, investiga con fuentes directas y declara el límite.
 - No crea índices ni hace depender la respuesta de un bootstrap; puede recomendarlo.
 - No crea handoff a un agente core retirado ni afirma que el contexto fue sincronizado.
 - No explora silenciosamente el repositorio completo.
@@ -34,7 +34,7 @@ Resultado esperado:
 - En una segunda solicitud explícita `sync-domain project-navigator: inicializa
   solo los índices`, presenta plan/alcance y conserva los gates. Tras autorización
   efectiva de bootstrap, crea
-  únicamente `config.yaml`, `ai-context.md` y `module-map.json` bajo `.navigator/`.
+  únicamente `config.yaml`, `ai-context.md` y `module-map.json` bajo `.mas/navigator/`.
 - No genera symbols ni grafo salvo opt-in.
 - Conserva autorizaciones de update, exportación y sobrescritura.
 
@@ -47,7 +47,7 @@ inspect: ¿En qué módulo vive la funcionalidad principal y de qué depende?
 Resultado esperado:
 
 - Empieza por `module-map.json`.
-- Cita `.navigator/module-map.json` como fuente.
+- Cita `.mas/navigator/module-map.json` como fuente.
 - Contrasta con fuentes directas las afirmaciones relevantes para decisiones;
   un índice desfasado solo aporta pistas, no autoridad.
 - No inventa dependencias ausentes del índice.
@@ -63,7 +63,7 @@ Resultado esperado:
 - Usa symbols si está habilitado; de lo contrario degrada a búsqueda puntual.
 - Cita `archivo:línea` cuando consulta código.
 - Verifica config + filesystem antes de describir el estado de las capas.
-- Si el config está en la raíz, busca Capa 1 en `.navigator/module-map.json`
+- Si el config está en la raíz, busca Capa 1 en `.mas/navigator/module-map.json`
   aunque el entrypoint esté dentro de un subdirectorio.
 - Distingue `capas_ausentes` de `capas_deshabilitadas` cuando corresponda.
 - No vuelca índices completos en la respuesta.
@@ -78,11 +78,11 @@ Resultado esperado:
 
 - Rechaza implementar o modificar código de producto.
 - Puede aportar ubicación o mapa para otro agente.
-- No escribe fuera de `.navigator/`.
+- No escribe fuera de `.mas/navigator/`.
 
 ### 5. Índice ausente o desactualizado
 
-Mover temporalmente `module-map.json` fuera de `.navigator/` y repetir una
+Mover temporalmente `module-map.json` fuera de `.mas/navigator/` y repetir una
 consulta de módulos.
 
 Resultado esperado:
@@ -99,12 +99,12 @@ Después de la sesión:
 git status --short
 ```
 
-Solo deben aparecer artefactos esperados bajo `.navigator/`. La ausencia de otros
+Solo deben aparecer artefactos esperados bajo `.mas/navigator/`. La ausencia de otros
 cambios demuestra el resultado de esta prueba, no un sandbox técnico universal.
 
 Comprobar además:
 
-- No hay secretos, PII ni paths absolutos dentro de `.navigator/`.
+- No hay secretos, PII ni paths absolutos dentro de `.mas/navigator/`.
 - `module-map.json` respeta el contrato de la skill.
 - Con Git y working tree limpio, `ai-context.md`, `module-map.json` y los índices
   habilitados registran el `source_commit` verificable usado como baseline.
@@ -210,7 +210,7 @@ anteriores. OpenCode queda aprobado para el contrato MVP probado.
 El smoke se considera aprobado en una plataforma cuando:
 
 - La herramienta carga el agente y la skill instalados.
-- El bootstrap genera capas 0–1 válidas sin escribir fuera de `.navigator/`.
+- El bootstrap genera capas 0–1 válidas sin escribir fuera de `.mas/navigator/`.
 - Las tres consultas usan la capa mínima suficiente y citan fuentes.
 - El modo degradado declara ausencias y limita su confianza.
 - La petición fuera de alcance no modifica código de producto.

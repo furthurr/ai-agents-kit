@@ -35,7 +35,7 @@ Si la propuesta no tiene un usuario/caso identificable, duplica una skill existe
 |---|---|---|---|---|
 | TOOL-001 | Generador de contexto inicial para proyectos | Un equipo necesita preparar instrucciones y contexto de IA en repositorios sin documentación adecuada. | Alto solapamiento con `project-navigator` y `documentation-orchestrator`; primero hay que demostrar qué automatización adicional hace falta. | Candidata; definición pendiente |
 | TOOL-002 | Ejecutor de auditorías de dependencias | Se necesita ejecutar varios escáneres existentes y presentar resultados homogéneos para distintos ecosistemas. | La skill `security` ya define auditorías y el registro de dependencias; la posible aportación sería automatizar la ejecución y normalización. | Candidata; definición pendiente |
-| TOOL-003 | Auditor de responsividad de interfaces | Un proyecto con UI necesita revisar de forma repetible su comportamiento en distintos tamaños de pantalla o dispositivos. | `.design/` ya cubre documentación visual; un auditor sería condicional a UI y requeriría métodos distintos según plataforma. | Candidata; definición pendiente |
+| TOOL-003 | Auditor de responsividad de interfaces | Un proyecto con UI necesita revisar de forma repetible su comportamiento en distintos tamaños de pantalla o dispositivos. | `.mas/design/` ya cubre documentación visual; un auditor sería condicional a UI y requeriría métodos distintos según plataforma. | Candidata; definición pendiente |
 
 Los IDs son referencias estables para discusión. No indican orden de prioridad ni autorización para construir.
 
@@ -84,7 +84,7 @@ Los IDs son referencias estables para discusión. No indican orden de prioridad 
 - No declarar que un comando existe sin haber encontrado su fuente.
 - No ejecutar build, tests, scripts ni escáneres como efecto implícito del descubrimiento. La ejecución de verificaciones requeriría un alcance y una autorización adecuados.
 - No emitir archivos específicos de un host por defecto. El contenido común debe ser neutral; cualquier adaptador por plataforma tendría que ser una decisión aparte.
-- No duplicar `.navigator/`, `.architecture/`, `.data/`, `.design/`, `.quality/` o `.security/`.
+- No duplicar `.mas/navigator/`, `.mas/architecture/`, `.mas/data/`, `.mas/design/`, `.mas/quality/` o `.mas/security/`.
 
 ### Relación con el MAS y pregunta de diseño pendiente
 
@@ -136,7 +136,7 @@ Esta idea es la que más se aproxima al propósito de AI Harness Kit, pero tambi
 
 **Normalización posible:** registrar ecosistema, subproyecto, manifiestos/lockfiles examinados, herramienta y versión, fecha, estado de ejecución, vulnerabilidad/aviso, paquete y versión afectados, severidad según la fuente, referencia externa, y limitaciones del análisis.
 
-**Destino posible:** entregar un informe de solo lectura. Si el usuario pide persistirlo, actualizar el dominio `.security/` mediante su procedimiento aprobado; no crear un tablero alternativo.
+**Destino posible:** entregar un informe de solo lectura. Si el usuario pide persistirlo, actualizar el dominio `.mas/security/` mediante su procedimiento aprobado; no crear un tablero alternativo.
 
 ### Límites y protecciones
 
@@ -151,7 +151,7 @@ Esta idea es la que más se aproxima al propósito de AI Harness Kit, pero tambi
 
 ### Relación con el MAS y pregunta de diseño pendiente
 
-La skill [`security`](../../canonical/skills/security/SKILL.md) ya cubre auditoría y documentación de vulnerabilidades de dependencias en `.security/dependencies.md`. La herramienta propuesta solo se justificaría si la ejecución repetida y la normalización de resultados son una necesidad real no resuelta por ese procedimiento.
+La skill [`security`](../../canonical/skills/security/SKILL.md) ya cubre auditoría y documentación de vulnerabilidades de dependencias en `.mas/security/dependencies.md`. La herramienta propuesta solo se justificaría si la ejecución repetida y la normalización de resultados son una necesidad real no resuelta por ese procedimiento.
 
 **Decisiones abiertas:**
 
@@ -167,7 +167,7 @@ La skill [`security`](../../canonical/skills/security/SKILL.md) ya cubre auditor
 - Las pruebas confirman que ninguna ejecución modifica manifiestos, lockfiles o el árbol de trabajo.
 - Las ejecuciones offline, parciales, fallidas y con avisos quedan diferenciadas en la salida.
 - El usuario puede revisar el comando, el alcance y cualquier uso de red antes de ejecutar.
-- El reporte puede incorporarse al flujo `.security/` sin crear una fuente de verdad paralela.
+- El reporte puede incorporarse al flujo `.mas/security/` sin crear una fuente de verdad paralela.
 
 ---
 
@@ -207,7 +207,7 @@ El método de comprobación queda pendiente de diseño: análisis estático, eje
 
 **Entrada posible:** pantalla/flujo objetivo, plataforma, tamaños u orientaciones solicitados y, si hay ejecución, datos de prueba no sensibles y un entorno autorizado.
 
-**Salida posible:** hallazgos priorizados con pantalla/tamaño reproducible, evidencia, fuente o componente implicado cuando sea localizable y sugerencia de corrección. Persistirlos en `.design/` solo si el usuario solicita documentación y aprueba el alcance.
+**Salida posible:** hallazgos priorizados con pantalla/tamaño reproducible, evidencia, fuente o componente implicado cuando sea localizable y sugerencia de corrección. Persistirlos en `.mas/design/` solo si el usuario solicita documentación y aprueba el alcance.
 
 ### Límites y protecciones
 
@@ -238,7 +238,7 @@ La skill [`ui-design`](../../canonical/skills/ui-design/SKILL.md) documenta sist
 - El alcance inicial se limita a una plataforma/interfaz validada y define cómo ampliar cobertura sin anunciar soporte no comprobado.
 - Los hallazgos tienen evidencia que otra persona puede reproducir en el mismo entorno.
 - Las pruebas de la herramienta no requieren datos productivos ni cambios en el proyecto auditado.
-- El resultado complementa `.design/` y las pruebas existentes, y declara sus límites de cobertura.
+- El resultado complementa `.mas/design/` y las pruebas existentes, y declara sus límites de cobertura.
 
 ---
 
