@@ -3,6 +3,20 @@
 Historial de cambios de MAS (Multi-Agent System). Las versiones siguen SemVer y
 los tags usan el formato `vX.Y.Z`.
 
+## [5.0.4] - 2026-12-29
+
+- Reducir y precisar el prompt de instalación del README; cargar la guía de
+  recuperación del mismo release únicamente ante el caso aplicable.
+- Documentar alternativas de descarga, validación, colisiones, comparación
+  con la versión base, respaldos verificados y reintentos acotados.
+- Distinguir las reglas oficiales de los agentes de los permisos adicionales
+  del host; conservar personalizaciones y la migración documental opt-in.
+- Verificar la actualización de 4.1.0 en un perfil aislado de OpenCode 2.5.1,
+  incluidos descubrimiento de agentes, hashes y respaldo; validar los
+  instaladores de los seis hosts sin atribuirles pruebas conversacionales.
+- Mantener agentes, skills, permisos, adaptadores, instaladores y migrador
+  sin cambios funcionales respecto de 5.0.3.
+
 ## [5.0.3] - 2026-12-29
 
 - Optimizar las imágenes de identidad visual y la imagen histórica a AVIF:

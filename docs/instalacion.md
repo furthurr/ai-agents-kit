@@ -4,6 +4,21 @@ Los instaladores copian los artefactos de `generated/<plataforma>/` a las rutas
 globales de cada herramienta. **No edites `generated/` a mano**: se regenera por
 completo en cada render.
 
+Si aparece un bloqueo, consulta el índice
+[docs/instalacion-recuperacion/README.md](instalacion-recuperacion/README.md)
+de esta misma versión; lee únicamente la guía correspondiente al fallo antes
+de continuar. La recuperación no cambia el alcance de la instalación ni los
+permisos del host. Instalar el release solicitado incluye sus artefactos y
+reglas oficiales; no significa activar permisos adicionales, modo autónomo
+ni modificar la configuración de seguridad del host. Consulta la guía de
+actualización si difieren las reglas de una versión anterior.
+Antes de copiar, inspecciona las rutas efectivas que el script va a escribir:
+el dry-run lista destinos previstos, pero no garantiza detectar colisiones,
+symlinks o personalizaciones. Si existen archivos con bytes distintos del release,
+sigue la guía de actualización del índice. Verifica y conserva aparte el respaldo
+del estado anterior de los elementos existentes que se sobrescribirán; un destino
+nuevo sin elementos previos no necesita respaldo de contenido.
+
 ## Requisitos
 
 - **Python 3** — render, validación, métricas e importación
@@ -362,9 +377,15 @@ Comportamiento:
 
 ## Restaurar un backup
 
-Cada instalación sin `--force` deja el estado anterior en su raíz de backup (ver
-*Destinos de instalación*). Para volver atrás, elige el backup por fecha y copia
-su contenido sobre el destino. Ejemplo con Kiro:
+Una instalación sin `--force` respalda los elementos previamente existentes
+que va a sobrescribir; no es una instantánea transaccional ni garantiza hashes
+del respaldo. Antes de recuperar, identifica el respaldo real e inventario previo,
+verifica sus hashes y confirma los destinos efectivos del intento, incluidos
+`XDG_CONFIG_HOME` u otros directorios configurados. Los ejemplos siguientes
+son orientativos y no deben ejecutarse sobre rutas que no correspondan al
+respaldo. En Pi, los agentes se respaldan bajo `prompts/`, no `agents/`.
+Restaura solo las rutas afectadas, sin sobrescribir cambios posteriores sin aprobación.
+Ejemplo con Kiro:
 
 Los ejemplos de fusión siguientes son recuperación general de una instalación,
 no restauración segura de agentes retirados. Para esos agentes usa la

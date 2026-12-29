@@ -13,20 +13,19 @@ compartido para [GitHub Copilot](https://github.com/features/copilot),
 Copia este prompt en el chat de la herramienta donde quieras instalar MAS:
 
 ```text
-Instala o actualiza MAS (Multi-Agent System) solo en la herramienta de IA actual.
-Selecciona la última versión estable publicada en:
-https://github.com/furthurr/ai-agents-kit/releases
-Usa el ZIP de código fuente de ese release o un clon superficial de su tag.
-Lee docs/instalacion.md y docs/compatibilidad-hosts.md de esa versión. Identifica
-el host, su versión y el destino efectivo. Renderiza y valida antes de
-instalar; si falla un preflight, detente e informa. Revisa el dry-run e instala
-con el script de esa plataforma, con respaldo y sin forzar sobrescrituras.
-Si quedan agentes retirados de una versión anterior, informa y sigue
-docs/migracion-agentes.md: respalda y pide aprobación para retirar. Conserva
-contenido personalizado y contexto del proyecto. No habilites permisos
-adicionales ni migres documentación como parte de la instalación.
-Verifica los artefactos instalados, informa versión, destino, respaldos y
-pendientes, y reinicia el host si puedes; si no, indícame cómo recargarlo.
+Instala o actualiza MAS solo en el host actual.
+Descarga el ZIP del último release estable de
+https://github.com/furthurr/ai-agents-kit/releases; si falla, clona superficialmente
+su tag; si ambos fallan, detente.
+Sigue docs/instalacion.md: identifica host, versiones, destino; renderiza, valida,
+revisa dry-run y colisiones antes de copiar.
+Ante bloqueos o diferencias locales, consulta docs/instalacion-recuperacion/README.md;
+aplica solo el caso pertinente. Reintenta ese paso una vez; si persiste, detente e informa.
+Instala artefactos oficiales con respaldo verificado, sin forzar. Pide aprobación para sobrescribir
+personalizaciones, retirar agentes o realizar acciones riesgosas. No amplíes permisos del host
+ni migres documentación.
+Verifica artefactos, informa versión, destino, respaldo, pendientes; reinicia el host
+o indica cómo recargarlo.
 ```
 
 ## Migración opcional de documentación MAS 4.x
