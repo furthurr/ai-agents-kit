@@ -3,7 +3,7 @@
 Historial de cambios de MAS (Multi-Agent System). Las versiones siguen SemVer y
 los tags usan el formato `vX.Y.Z`.
 
-## [5.0.1] - Pendiente de publicación
+## [5.0.1] - 2026-12-28
 
 - Añadir una guía y un script opt-in para trasladar documentación MAS 4.x a
   `.mas/`, con diagnóstico de solo lectura, respaldo verificado y aprobación antes
