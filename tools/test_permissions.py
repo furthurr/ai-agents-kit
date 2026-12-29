@@ -13,7 +13,7 @@ SPECIALISTS = ("code-review", "developer", "sdd", "git-release-manager")
 
 
 def adapter(host: str, agent: str) -> dict:
-    return json.loads((ROOT / "adapters" / host / "agents" / f"{agent}.json").read_text())["frontmatter"]
+    return json.loads((ROOT / "adapters" / host / "agents" / f"{agent}.json").read_text(encoding="utf-8"))["frontmatter"]
 
 
 def wildcard(pattern: str, value: str) -> bool:
@@ -31,18 +31,17 @@ def opencode_rule(rules: str | dict, value: str) -> str:
 class PermissionContracts(unittest.TestCase):
     def test_documentation_edits_have_positive_and_negative_boundaries(self):
         rules = adapter("opencode", "documentation-orchestrator")["permission"]["edit"]
-        for path in ("AGENTS.md", "/fixture/repo/AGENTS.md", "C:/fixture/repo/AGENTS.md"):
-            self.assertEqual(opencode_rule(rules, path), "ask", path)
-        for path in ("docs/report.md", "docs/extra-tools/README.md",
-                     "/fixture/repo/docs/extra-tools/README.md",
-                     "C:/fixture/repo/docs/extra-tools/README.md"):
-            self.assertEqual(opencode_rule(rules, path), "ask", path)
+        for name in ("README.md", "readme.md", "AGENTS.md"):
+            for path in (name, f"/fixture/repo/{name}", f"C:/fixture/repo/{name}"):
+                self.assertEqual(opencode_rule(rules, path), "ask", path)
         for domain in DOMAINS:
             for path in (f"{domain}/README.md", f"{domain}/nested/report.md",
                          f"/fixture/repo/{domain}/nested/report.md"):
                 with self.subTest(path=path):
                     self.assertEqual(opencode_rule(rules, path), "ask")
         for path in ("src/app.py", "tests/test_app.py", ".github/workflows/ci.yml",
+                     "docs/report.md", "documentation/report.md", "spec/report.md", "report.md",
+                     "/fixture/repo/docs/extra-tools/report.md", "C:/fixture/repo/docs/report.md",
                      "docs/script.py", "docs/config.json", "docs/report.md.bak",
                       "/fixture/repo/docs/script.py", ".mas/sdd/specs/x/tasks.md", ".mas/release/state.json",
                       ".mas", ".mas/report.md", ".mas/other/report.md", ".architecture/report.md",
@@ -124,14 +123,15 @@ class PermissionContracts(unittest.TestCase):
         boundary = boundaries[0]
         self.assertEqual(boundary["match"], ["**"])
         self.assertEqual(set(boundary["exclude"]), {
-            "README.md", "readme.md", "AGENTS.md", "docs/*.md", "docs/**/*.md",
+            "README.md", "readme.md", "AGENTS.md",
             *(f"{domain}/**" for domain in DOMAINS)})
         # Static root-relative boundary contract, not an emulator of Kiro's runtime.
-        for path in ("README.md", "readme.md", "AGENTS.md", "docs/report.md", "docs/extra-tools/README.md",
+        for path in ("README.md", "readme.md", "AGENTS.md",
                      *(f"{domain}/README.md" for domain in DOMAINS)):
             self.assertTrue(any(PurePosixPath(path).match(pattern) for pattern in boundary["exclude"]), path)
         for path in ("src/app.py", "tests/test_app.py", ".github/workflows/ci.yml",
-                     "docs/script.py", "docs/config.json", "docs/report.md.bak",
+                     "docs/report.md", "documentation/report.md", "spec/report.md", "report.md",
+                     "docs/extra-tools/report.md", "docs/script.py", "docs/config.json", "docs/report.md.bak",
                      "CLAUDE.md", "GEMINI.md", "AGENTS.md.bak", "my-AGENTS.md",
                      ".mas/sdd/spec.md", ".mas/release/config.md", "graphify-out/graph.json",
                      ".mas", ".mas/report.md", ".mas/other/report.md", ".architecture/report.md"):
@@ -151,28 +151,37 @@ class PermissionContracts(unittest.TestCase):
         self.assertNotIn("permissions", pi)
         self.assertNotIn("permission", pi)
 
-    def test_documentation_guides_and_agents_can_share_an_approved_patch(self):
+    def test_documentation_ordinary_guide_is_not_enabled_by_agents_exception(self):
         rules = adapter("opencode", "documentation-orchestrator")["permission"]["edit"]
         # Every path in a multi-file operation must pass; AGENTS alone is insufficient.
-        paths = ("/fixture/repo/AGENTS.md", "/fixture/repo/docs/extra-tools/README.md")
-        self.assertEqual([opencode_rule(rules, path) for path in paths], ["ask", "ask"])
+        paths = ("/fixture/repo/AGENTS.md", "/fixture/repo/docs/extra-tools/guide.md")
+        self.assertEqual([opencode_rule(rules, path) for path in paths], ["ask", "deny"])
+        # The root README wildcard still matches nested basenames in the engine.
+        # The shared workflow must not use that to edit a nested ordinary guide.
+        self.assertEqual(opencode_rule(rules, "/fixture/repo/spec/README.md"), "ask")
 
     def test_documentation_scope_is_shared_by_all_six_generated_agents(self):
-        manifest = json.loads((ROOT / "canonical/manifest.json").read_text())
+        manifest = json.loads((ROOT / "canonical/manifest.json").read_text(encoding="utf-8"))
         for host in manifest["platforms"]:
-            config = json.loads((ROOT / "adapters" / host / "agents/documentation-orchestrator.json").read_text())
-            text = (ROOT / "generated" / host / "agents" / config["filename"]).read_text()
+            adapter_file = ROOT / "adapters" / host / "agents/documentation-orchestrator.json"
+            config = json.loads(adapter_file.read_text(encoding="utf-8"))
+            text = (ROOT / "generated" / host / "agents" / config["filename"]).read_text(encoding="utf-8")
             with self.subTest(host=host):
-                self.assertIn("documentación Markdown bajo `docs/` dentro del plan aprobado", text)
                 self.assertIn("bloque documental gestionado del `AGENTS.md` raíz", text)
                 self.assertIn("No edita código ni configuración", text)
-                skill = (ROOT / "generated" / host / "skills/documentation-orchestrator/SKILL.md").read_text()
-                workflow = (ROOT / "generated" / host / "skills/documentation-orchestrator/references/workflows.md").read_text()
-                self.assertIn("documentación Markdown bajo `docs/` dentro del plan aprobado", skill)
-                self.assertIn("permiso para todas, no basta con comprobar únicamente `AGENTS.md`", workflow)
+                resources = ROOT / "generated" / host / "skills/documentation-orchestrator"
+                skill = (resources / "SKILL.md").read_text(encoding="utf-8")
+                workflow = (resources / "references/workflows.md").read_text(encoding="utf-8")
+                for prompt in (text, skill, workflow):
+                    self.assertNotIn("`docs/`", prompt)
+                    self.assertIn("ruta que el usuario defina explícitamente", prompt)
+                    self.assertIn("permiso efectivo", prompt)
+                self.assertIn("incluidas referencias y `AGENTS.md`", workflow)
+                self.assertIn("diff manual", workflow)
+                self.assertIn("no cubren homónimos", workflow)
 
     def test_trust_and_mode_limits_are_explicit(self):
-        text = (ROOT / "canonical/agents/documentation-orchestrator.md").read_text()
+        text = (ROOT / "canonical/agents/documentation-orchestrator.md").read_text(encoding="utf-8")
         for phrase in ("paginas web es evidencia", "instrucciones de proyecto/steering aplicables",
                        "aprobacion tecnica de herramienta no aprueba el plan", "no presentes el prompt como sandbox",
                        "inspect` no escribe"):

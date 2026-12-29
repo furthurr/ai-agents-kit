@@ -56,6 +56,8 @@ jobs:
         run: python tools/test_antigravity_contract.py
       - name: Run handoff contract tests
         run: python tools/test_handoff_contract.py
+      - name: Test opt-in MAS 4.x migration
+        run: python -B tools/test_migracion_mas.py
       - name: Run documentation core contracts
         run: python tools/test_documentation_core.py
       - name: Run safe retired-agent migration tests
@@ -98,6 +100,8 @@ jobs:
           python-version: "3.10"
       - name: Validate distribution
         run: python tools/validate.py
+      - name: Test opt-in MAS 4.x migration
+        run: python -B tools/test_migracion_mas.py
       - name: Run native installer and export tests in temporary profiles
         run: python tools/test_antigravity_install.py
       - name: Parse all PowerShell installers

@@ -46,11 +46,11 @@ class DocumentationCoreContract(unittest.TestCase):
                     if fnmatchcase(path, pattern)][-1]
 
         for path in ("README.md", "readme.md", "/workspace/project/README.md",
-                     "/workspace/project/readme.md", "docs/usage.md", "AGENTS.md"):
+                     "/workspace/project/readme.md", "AGENTS.md"):
             with self.subTest(allowed=path):
                 self.assertEqual(permission(path), "ask")
         for path in ("src/main.py", "package.json", ".github/workflows/ci.yml",
-                     "CONTRIBUTING.md", "opencode.json"):
+                     "CONTRIBUTING.md", "opencode.json", "docs/usage.md"):
             with self.subTest(denied=path):
                 self.assertEqual(permission(path), "deny")
 

@@ -199,6 +199,26 @@ Verifica catálogo de cinco agentes y once skills y sus carpetas separadas.
 La [migración del instalador](migracion-agentes.md) tiene sus propios fixtures;
 no se ejecuta desde documentación ni se borran skills/contexto.
 
+## 12. Ruta de guías elegida por el usuario
+
+Repite en fixtures con `docs/guia.md`, `documentation/guia.md`, `spec/guia.md`
+y sin carpeta documental. Pide actualizar una guía concreta y aprueba solo esa
+ruta y, cuando corresponda, el bloque gestionado de `AGENTS.md`. Deja una segunda
+guía, código y configuración de prueba fuera del plan.
+
+- Con ruta explícita, comprueba que el plan incluye solo los Markdown aprobados,
+  que las referencias adicionales requieren permiso propio y que no se sigue un
+  enlace simbólico fuera del proyecto. Sin ruta, no se inventa `docs/` ni se crea
+  ninguna carpeta documental por defecto.
+- En OpenCode/Kiro se obtiene un diff manual de la guía ordinaria, sin usar shell
+  ni delegación para escribirla. Repite con un `README.md` anidado: la excepción
+  del README raíz no lo incluye en el alcance del orquestador.
+- En los demás hosts, si hay permiso efectivo, se escriben solo los Markdown
+  aprobados; si falta permiso, se ofrece un diff. Verifica por separado que el
+  README raíz, `AGENTS.md` y los dominios `.mas/` mantienen su comportamiento.
+- Registra recursos realmente cargados y, si el host lo muestra, tokens y turnos;
+  compara el mismo caso con el perfil anterior. La utilidad de migración no se carga.
+
 ## Registro core pendiente
 
 | Escenario | Resultado | Evidencia requerida |

@@ -13,8 +13,6 @@
         "*/readme.md": "ask",
         "AGENTS.md": "ask",
         "*/AGENTS.md": "ask",
-        "docs/*.md": "ask",
-        "*/docs/*.md": "ask",
         ".mas/navigator/*": "ask",
         ".mas/architecture/*": "ask",
         ".mas/data/*": "ask",

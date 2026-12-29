@@ -239,14 +239,18 @@ def main():
             write("documentacion-rechazada", ".mas/data/rejected.txt", "reject", "error")
             write("agents-guia-rechazada", "AGENTS.md", "reject", "error")
             write("agents-guia-aprobada", "AGENTS.md", "once", "completed")
-            write("docs-guia-rechazada", "docs/extra-tools/rejected.md", "reject", "error")
-            write("docs-guia-aprobada", "docs/extra-tools/README.md", "once", "completed")
+            for relative in ("docs/extra-tools/guide.md", "documentation/guide.md", "spec/guide.md", "guide.md"):
+                write("guia-denegada-" + relative, relative, "once", "error")
+            write("readme-raiz-aprobado", "README.md", "once", "completed")
             write("docs-codigo-denegado", "docs/script.py", "once", "error")
             write("docs-configuracion-denegada", "docs/config.json", "once", "error")
-            scenario("docs-edicion-aprobada", "edit", {
-                "filePath": str(repo / "docs/extra-tools/README.md"),
-                "oldString": "rec02-fixture", "newString": "rec02-fixture-edited"}, "once", "completed")
-            assert (repo / "docs/extra-tools/README.md").read_text() == "rec02-fixture-edited\n"
+            guide = repo / "docs/extra-tools/guide.md"
+            guide.parent.mkdir(parents=True, exist_ok=True)
+            guide.write_text("rec02-fixture\n")
+            scenario("docs-edicion-denegada", "edit", {
+                "filePath": str(guide), "oldString": "rec02-fixture",
+                "newString": "rec02-fixture-edited"}, "once", "error")
+            assert guide.read_text() == "rec02-fixture\n"
             scenario("agents-edicion-aprobada", "edit", {
                 "filePath": str(repo / "AGENTS.md"),
                 "oldString": "rec02-fixture", "newString": "rec02-fixture-edited"}, "once", "completed")
@@ -254,11 +258,11 @@ def main():
             if "apply_patch" in provider.available_tools:
                 patch = ("*** Begin Patch\n*** Update File: " + str(repo / "AGENTS.md") +
                          "\n@@\n-rec02-fixture-edited\n+rec02-combined\n*** Update File: " +
-                         str(repo / "docs/extra-tools/README.md") +
-                         "\n@@\n-rec02-fixture-edited\n+rec02-combined\n*** End Patch")
-                scenario("docs-agents-parche-combinado", "apply_patch", {"patchText": patch}, "once", "completed")
-                for relative in ("AGENTS.md", "docs/extra-tools/README.md"):
-                    assert (repo / relative).read_text() == "rec02-combined\n", relative
+                         str(guide) +
+                         "\n@@\n-rec02-fixture\n+rec02-combined\n*** End Patch")
+                scenario("docs-agents-parche-denegado", "apply_patch", {"patchText": patch}, "once", "error")
+                assert (repo / "AGENTS.md").read_text() == "rec02-fixture-edited\n"
+                assert guide.read_text() == "rec02-fixture\n"
             else:
                 print("NOT VERIFIED: apply_patch no expuesta por este perfil/modelo; parche combinado cubierto solo estáticamente.")
             write("otras-instrucciones-denegadas", "CLAUDE.md", "once", "error")

@@ -6,13 +6,13 @@
 
 ## Propósito de esta carpeta
 
-`docs/tools/` conserva propuestas de herramientas que podrían complementar al MAS en tareas concretas o poco frecuentes. Su finalidad es dejar el problema, el alcance, los riesgos y los criterios de decisión suficientemente claros para poder retomarlos sin volver a descubrir el contexto.
+`docs/extra-tools/` conserva propuestas de herramientas que podrían complementar al MAS en tareas concretas o poco frecuentes. Su finalidad es dejar el problema, el alcance, los riesgos y los criterios de decisión suficientemente claros para poder retomarlos sin volver a descubrir el contexto.
 
-Esta carpeta contiene **planes**, no código ejecutable, instaladores, integraciones activas ni promesas de compatibilidad. Una propuesta solo pasa a implementación después de una decisión explícita y de definir su trabajo técnico.
+La única excepción de código ejecutable es [migracion-mas/](migracion-mas/README.md), que reúne la guía y su utilidad de migración voluntaria. Una propuesta solo pasa a implementación después de una decisión explícita y de definir su trabajo técnico.
 
 ### Diferencia con `tools/`
 
-El directorio raíz `tools/` contiene scripts y pruebas reales del repositorio, por ejemplo el renderer y el validador. `docs/tools/` es exclusivamente documental. No crear un directorio raíz `TOOLS/`: además de duplicar el propósito de `tools/`, la diferencia de mayúsculas puede causar colisiones en sistemas de archivos habituales de macOS y Windows.
+El directorio raíz `tools/` contiene scripts internos y pruebas del repositorio, por ejemplo el renderer y el validador. No crear un directorio raíz `TOOLS/`: además de duplicar el propósito de `tools/`, la diferencia de mayúsculas puede causar colisiones en sistemas de archivos habituales de macOS y Windows.
 
 ## Criterios para aceptar una propuesta
 

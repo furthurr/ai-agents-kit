@@ -25,11 +25,29 @@ pruebas con fixtures no certifican soporte completo en los seis hosts.
 
 Los ocho dominios de contexto documental se unifican bajo `.mas/`: `navigator/`,
 `architecture/`, `data/`, `design/`, `quality/`, `security/`, `sdd/` y `release/`.
-Los agentes mantienen sus funcionalidades y permisos equivalentes. `README.md`,
-`AGENTS.md` y `docs/` conservan su ubicación. Este cambio es incompatible con las
-rutas de MAS 4.x: no incluye migración automática ni compatibilidad con las rutas
-anteriores. Está pensado para proyectos nuevos o proyectos cuya documentación MAS
-ya reside bajo `.mas/`. Consulta el [historial de cambios](CHANGELOG.md).
+El README y `AGENTS.md` raíz conservan su ubicación. Para otras guías Markdown,
+el orquestador usa la ruta que indiques, según los [permisos del host](docs/permisos-hosts.md).
+Consulta el [historial de cambios](CHANGELOG.md).
+
+### Migrar la documentación de MAS 4.x al formato de MAS 5.0
+
+Si ya usas `.mas/` o empiezas un proyecto nuevo, no necesitas migrar. Para
+documentación que todavía esté en las rutas de 4.x, sigue la
+[guía opt-in](docs/extra-tools/migracion-mas/README.md) o copia este prompt en tu IA.
+Las URLs fijadas solo se habilitan al publicar `v5.0.1` con el SHA-256 del script.
+
+```text
+Ayúdame a migrar mi documentación MAS en la raíz del proyecto.
+Lee la guía y revisa el script:
+https://github.com/furthurr/ai-agents-kit/blob/v5.0.1/docs/extra-tools/migracion-mas/README.md
+https://raw.githubusercontent.com/furthurr/ai-agents-kit/v5.0.1/docs/extra-tools/migracion-mas/migrar.py
+Identifica el commit del tag publicado v5.0.1 y verifica el SHA-256 del script
+contra la release antes de ejecutarlo. Inspecciona sin escribir, muéstrame el
+diagnóstico y el respaldo verificado, y pide mi autorización expresa antes de
+aplicar. Si no puedes ejecutar el script o falla, usa la guía y el diagnóstico
+para proponer una corrección; pide aprobación antes de tocar archivos y verifica
+el resultado. No improvises otro migrador.
+```
 
 ## Por qué existe
 

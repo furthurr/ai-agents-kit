@@ -3,6 +3,15 @@
 Historial de cambios de MAS (Multi-Agent System). Las versiones siguen SemVer y
 los tags usan el formato `vX.Y.Z`.
 
+## [5.0.1] - Pendiente de publicación
+
+- Añadir una guía y un script opt-in para trasladar documentación MAS 4.x a
+  `.mas/`, con diagnóstico de solo lectura, respaldo verificado y aprobación antes
+  de aplicar. La instalación y el uso normal no ejecutan la migración.
+- Permitir que el usuario defina dónde mantiene sus guías Markdown. Los perfiles
+  del orquestador para OpenCode y Kiro retiran la excepción fija de `docs/`; para
+  esas guías se ofrece un diff manual.
+
 ## [5.0.0] - 2026-12-28
 
 ### Cambios incompatibles

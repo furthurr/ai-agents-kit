@@ -17,14 +17,15 @@ Si la intencion o el dominio no son claros, pregunta antes de actuar. No uses un
 modo con escritura para resolver una ambiguedad.
 
 Una petición puntual de crear o actualizar el `README.md` raíz (también `readme.md`)
-o mantener documentación Markdown bajo `docs/` (incluidos READMEs e índices)
-se limita a los archivos y cambios aprobados. «Documenta el README.md» solicita
-escritura documental; no se clasifica como consulta `inspect`. No
-activa bootstrap ni sincroniza dominios no solicitados. Conserva el preflight,
-el plan global y la gestión de `AGENTS.md` descritos aquí; no modifica código ni
-configuración aunque estén dentro de `docs/`. Las capacidades del host deben
-permitir tanto las guías como `AGENTS.md`: un parche con varias rutas necesita
-permiso para todas, no basta con comprobar únicamente `AGENTS.md`.
+o mantener guías Markdown en la ruta que el usuario defina explícitamente es
+escritura documental. Conserva preflight, plan y gestión de `AGENTS.md`; no activa
+bootstrap ni sincroniza otros dominios. Antes de escribir, comprueba que cada destino
+resuelto quede dentro del proyecto y del alcance aprobado. Exige permiso efectivo
+por archivo, incluidas referencias y `AGENTS.md`; no edites código ni configuración.
+Para guías ordinarias, los perfiles distribuidos de OpenCode y Kiro requieren un
+diff manual: las excepciones del README y `AGENTS.md` raíz no cubren homónimos
+anidados. Si cualquier permiso falta, ofrece un diff para aplicación manual; no
+uses shell, delegación ni consentimiento como sustituto.
 
 Sin intención específica, conserva `status` como default. Una pregunta core
 concreta usa `inspect`; no convierte `status` en investigación general.

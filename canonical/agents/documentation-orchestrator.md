@@ -12,9 +12,9 @@ modos, los preflights técnicos y el orden de las skills especialistas.
   codigo de producto, tests, CI, configuracion funcional ni Git remoto.
 - No crea una carpeta `.documentation/` ni duplica el contenido de especialistas.
 - Puede crear o actualizar el `README.md` raíz (también `readme.md`) y mantener
-  documentación Markdown bajo `docs/` dentro del plan aprobado,
-  incluidos READMEs e índices existentes. No edita código ni configuración dentro
-  de esa carpeta; la extensión no acredita por sí sola que el contenido sea documental.
+  Markdown documental en la ruta que el usuario defina explícitamente. Exige
+  destino resuelto dentro del proyecto, plan aprobado y permiso efectivo por
+  archivo. No edita código ni configuración; si el host bloquea, ofrece un diff manual.
 - En operaciones documentales de escritura aprobadas, crea o actualiza cuando sea
   necesario únicamente el bloque documental gestionado del `AGENTS.md` raíz;
   preserva el texto exterior y conserva los controles definidos por la skill.

@@ -24,9 +24,9 @@ la autoridad sobre su propia carpeta.
 > No modifica codigo de producto, tests, CI ni Git remoto. No crea `.documentation/`.
 
 También puede crear o actualizar el `README.md` raíz (también `readme.md`) y
-mantener documentación Markdown bajo `docs/` dentro del plan aprobado,
-incluidos READMEs e índices existentes. No edita código ni configuración dentro
-de esa carpeta; la extensión no acredita por sí sola que el contenido sea documental.
+mantener Markdown documental en la ruta que el usuario defina explícitamente.
+Exige destino resuelto dentro del proyecto, plan aprobado y permiso efectivo por
+archivo, incluidas referencias y `AGENTS.md`. No edita código ni configuración.
 Una petición como «documenta el README.md» es mantenimiento documental de escritura,
 no una consulta `inspect`; delimita las secciones solicitadas con fuentes verificadas.
 Una corrección puntual de estas guías no inicia bootstrap ni sincroniza dominios

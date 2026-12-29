@@ -104,11 +104,13 @@ lista de una o ambas carpetas y la evidencia debe respetar esa selección.
 ## Qué puede modificar
 
 Puede crear o actualizar el `README.md` raíz (también `readme.md`) y documentación
-Markdown bajo `docs/`, incluidos READMEs e índices, dentro del alcance aprobado.
+Markdown en la ruta que indiques explícitamente. Cada destino debe resolverse
+dentro del proyecto y figurar en el plan aprobado con permiso efectivo del host.
 Por ejemplo: `@documentation-orchestrator Documenta el README.md con la instalación
 y el uso verificados del proyecto`. Es una petición de escritura documental;
 conserva el preflight, el plan y la gestión del bloque documental de `AGENTS.md`.
-En OpenCode, estas rutas tienen permiso `ask`, igual que las guías bajo `docs/`.
+Con los perfiles distribuidos de OpenCode y Kiro, las guías ordinarias se entregan
+como diff para aplicación manual. Consulta los [permisos del host](../permisos-hosts.md).
 
 Los agentes pueden leer directamente contexto relevante: arquitectura entra
 por `.mas/architecture/README.md`; Navigator resuelve instancia/config y empieza por
