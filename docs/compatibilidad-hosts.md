@@ -5,13 +5,15 @@ El objetivo es no romper una instalación existente: cuando una versión vieja n
 puede leer un formato nuevo, el kit lo avisa y conserva el contenido previo; no
 borra agentes ni configuraciones ajenas.
 
-Consulta: **2026-11-10**. Las versiones “validadas” son las comprobadas en este
-repositorio o en la máquina de auditoría; no sustituyen un smoke runtime del host.
+Consulta inicial: **2026-11-10**. Actualización OpenCode: **2026-12-29**,
+baseline MAS 5.0.2 (`3a862c6`). Las versiones “validadas” son las comprobadas
+en este repositorio o en la máquina de auditoría; no sustituyen un smoke runtime
+completo del host.
 
 | Plataforma | Host | Mínimo | Validado | Formato distribuido | Comportamiento con versión antigua |
 |---|---|---|---|---|---|
 | `copilot` | GitHub Copilot CLI / VS Code | CLI 1.x o VS Code actual | CLI 1.0.109; VS Code 1.145.3 | `~/.copilot/skills/` + `~/.copilot/agents/*.agent.md` | El formato `.agent.md` y los alias de tools son estables. `argument-hint` solo aplica a VS Code; Copilot cloud lo ignora. |
-| `opencode` | OpenCode | 1.18+ | 1.18.34 (V1) y 2.2.7 (V2) | `~/.config/opencode/skills/` + `~/.config/opencode/agent/*.md` | Se conserva el frontmatter V1 a propósito: OpenCode 1.x lo usa de forma nativa y OpenCode 2.x lo traduce. En V2, `temperature` no se envía; los permisos y el modo siguen funcionando. |
+| `opencode` | OpenCode | 1.18+ | 1.18.34 (V1); 2.2.7 y 2.5.1 (V2) | `~/.config/opencode/skills/` + `~/.config/opencode/agent/*.md` | Se conserva el frontmatter V1 a propósito: OpenCode 1.x lo usa de forma nativa y OpenCode 2.x lo traduce. En V2, `temperature` no se envía; los permisos y el modo siguen funcionando. |
 | `kiro` | Kiro IDE / Kiro CLI | IDE 1.0+; CLI 2.37+ con motor V3, o CLI 3.x | IDE 1.4.154; CLI 2.37.1 con motor V3 opt-in | `~/.kiro/skills/` + `~/.kiro/agents/*.md` (Markdown V3) | Kiro CLI 2.x en motor V2 ignora los `.md`. El instalador avisa y **no toca** los agentes JSON existentes. Activa V3 con `kiro-cli settings chat.agentEngine v3` o `kiro-cli --v3`; también puedes usar el IDE. `--strict-host` aborta antes de copiar si V3 no está activo. |
 | `claude` | Claude Code | 2.1+ | 2.1.322 | `~/.claude/skills/` + `~/.claude/agents/*.md` | `user-invocable` no es un campo de subagente de Claude Code y se ignora; en VS Code sirve para ocultar la copia Claude del selector. No impide cargar el agente. |
 | `pi` | Pi | 0.99+ | 0.99.2 y 1.5.2 | `~/.pi/agent/skills/` + `~/.pi/agent/prompts/*.md` | Las rutas, `argument-hint` y `$ARGUMENTS` se mantienen en 1.x. Los agentes son prompt templates: no crean subagentes aislados ni permisos por rol. |
@@ -56,6 +58,12 @@ el kit mantiene V1 como formato común:
 - OpenCode 2.x: compatibilidad documentada; `temperature` se ignora porque V2 no
   envía el body de request del agente.
 - La ruta `agent/` sigue siendo válida; V2 también descubre `agents/`.
+
+En 5.0.2, el banco de pruebas actualizado comprobó **27 decisiones efectivas**
+del motor de permisos de OpenCode 2.5.1: lectura permitida, solicitudes de
+aprobación (`ask`), respuestas `once`/rechazo y denegaciones de edición y shell
+según el rol. La comprobación usa el motor local; no equivale a probar todas las
+herramientas ni el comportamiento de un LLM en cada escenario.
 
 Si en el futuro se retira la traducción V1, el adaptador necesitará una variante
 por versión y el instalador deberá elegirla. Hoy no es necesario y hacerlo

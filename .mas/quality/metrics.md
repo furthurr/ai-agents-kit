@@ -23,3 +23,19 @@
 - `pwsh` y `shellcheck` no estaban disponibles: no se pudo ejecutar la suite
   PowerShell ni ShellCheck. `test_install.py` comprueba estáticamente parte de
   la paridad de los instaladores.
+
+## Evidencia de mantenimiento de MAS 5.0.2
+
+- Base publicada `3a862c6`, CI de main [52456924786](https://github.com/furthurr/ai-agents-kit/actions/runs/52456924786): Linux, macOS y Windows aprobados; macOS tras reintento de infraestructura.
+- ZIP fuente distribuido: 4.788.415 bytes; se conservaron 14 fixtures activos de los experimentos.
+- Dogfood local aislado 4.1.0 → 5.0.2: instalación y migración secuenciales; 5 agentes y 43 archivos de 11 skills comprobados, seis dominios y cuatro Markdown externos revisados, 166 hashes, inspección posterior idempotente. Dos enlaces multilínea requirieron normalización sin cambiar texto ni URL, solo en la copia desechable. No se escribió en el perfil real.
+- El análisis sintáctico PowerShell de CI y las pruebas Antigravity no equivalen a ejecutar todos los instaladores y retiradas de agentes en cada host.
+- El quality gate Sonar, métricas de cobertura y conducta LLM general siguen sin acreditarse.
+
+## Validación local del candidato 5.0.3 — 2026-12-29
+
+- 34 comprobaciones locales terminaron con código 0: validación/render, suite de contratos y regresiones, sintaxis Bash, permisos, paridad y escaneos acotados.
+- Integridad 423/423, instaladores 349/349, Antigravity 22/22, migración documental 7/7 y verificador de enlaces 7/7; 251 Markdown revisados sin enlaces rotos. Los recuentos son de suites, no se suman como casos independientes.
+- OpenCode 2.5.1: 27 decisiones del motor V2 correctas; no ejecuta tools ni acredita consentimiento humano.
+- Escaneo de firmas soportadas de secretos: 754 archivos candidatos, sin coincidencias; privacidad móvil: 12 fixtures, cero hallazgos dentro del alcance.
+- Artefactos canónicos, agentes, skills, adaptadores, instaladores, migrador y permisos permanecen iguales al baseline. Sin staging, commit, push, tag ni release. **La CI remota de 5.0.3 sigue pendiente**.

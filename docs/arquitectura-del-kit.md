@@ -110,7 +110,7 @@ La fuente común permanece en `canonical/`; `adapters/antigravity/` aporta
 frontmatter y notas del host, y el renderer existente produce
 `generated/antigravity/{skills,agents}/`. No se duplican agentes como skills.
 
-- Seis agentes con `model: inherit`, `mainAgent: true`, `subagent: true` y listas
+- Cinco agentes con `model: inherit`, `mainAgent: true`, `subagent: true` y listas
   literales de tools por rol. Ningún agente recomienda ni selecciona modelos LLM.
 - `{{sdd_agent}}` → `sdd` (identificador nominal), `{{gate_instruction}}` → vacío,
   `{{steering_paths}}` → `GEMINI.md`, `AGENTS.md`, `.agents/rules/*.md`.

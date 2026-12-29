@@ -62,7 +62,9 @@ su cumplimiento conversacional en todos los hosts.
 El flujo de instalación respalda lo existente salvo que se pida `--force`,
 ofrece `--dry-run` y no elimina elementos extra del destino. La importación
 filtra por manifest y deja la promoción bajo control humano
-(`../../docs/instalacion.md:53-60, 112-139, 184-189`).
+(`../../docs/instalacion.md`). La retirada de agentes del catálogo anterior y
+la migración documental 4.x a `.mas/` son operaciones opt-in distintas de la
+instalación normal, con respaldo y aprobación de su propio alcance.
 
 ## Configuración sensible y lenguaje
 

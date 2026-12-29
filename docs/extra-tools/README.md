@@ -8,7 +8,7 @@
 
 `docs/extra-tools/` conserva propuestas de herramientas que podrían complementar al MAS en tareas concretas o poco frecuentes. Su finalidad es dejar el problema, el alcance, los riesgos y los criterios de decisión suficientemente claros para poder retomarlos sin volver a descubrir el contexto.
 
-La única excepción de código ejecutable es [migracion-mas/](migracion-mas/README.md), que reúne la guía y su utilidad de migración voluntaria. Una propuesta solo pasa a implementación después de una decisión explícita y de definir su trabajo técnico.
+La única utilidad disponible de esta carpeta es [migracion-mas/](migracion-mas/README.md), que reúne la guía y el script de migración voluntaria publicado desde MAS 5.0.1. Los IDs TOOL-001 a TOOL-003 son ideas históricas no aprobadas, no funciones disponibles. Una propuesta solo pasa a implementación después de una decisión explícita y de definir su trabajo técnico.
 
 ### Diferencia con `tools/`
 

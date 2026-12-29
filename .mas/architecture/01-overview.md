@@ -25,8 +25,10 @@ La arquitectura de las fuentes y el pipeline se describe también en
 **Dentro del sistema:** catálogo canónico, prompts y referencias, adapters por
 plataforma, renderer, validador, artefactos generados, utilidades de soporte y
 scripts de instalación/backup. El recorrido oficial es
-`canonical/` → `adapters/` → `generated/` → `scripts/install/`
-(`../../docs/desarrollo.md:6-17`).
+`canonical/` + `adapters/` → `tools/render.py` → `generated/` → `scripts/install/`
+(`../../docs/desarrollo.md`). Desde 5.0.2 la distribución ligera excluye
+los experimentos históricos; los fixtures requeridos siguen bajo `tools/fixtures/`.
+La documentación pública y el branding no son insumos de render.
 
 **Fuera del sistema:** los clientes Copilot, OpenCode, Kiro, Claude Code, Pi y Antigravity,
 sus runtimes, permisos de sesión y configuración local del usuario. El kit

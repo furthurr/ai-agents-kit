@@ -8,14 +8,16 @@ cambiar sus fuentes, adaptadores, renderer o distribución.
 - Tecnología detectada: Markdown, JSON, Python 3, Bash y PowerShell.
 - Modo: `full`.
 - Último commit documentado: `10373b3e9510cc71049eb37c5393b4e18415e40d` (fuentes verificadas; los cambios locales de esta sesión son documentales).
-- Última actualización: 2026-10-13.
-- Marca: revisión focalizada de inventario y modos operativos; no representa una sincronización completa de diagramas.
+- Última actualización de la sincronización histórica: 2026-10-13.
+- Marca histórica: revisión focalizada de inventario y modos operativos; no representa una sincronización completa de diagramas.
+- Referencia estable verificada: MAS 5.0.2 (`3a862c6e960980bd3dbb094ff313d7f92f38b367`).
+- Contraste focalizado: 2026-12-29, cambios documentales del candidato 5.0.3; no se declara un commit del candidato ni una sincronización completa.
 
 ## Contexto para IA
 
 - **Qué es el sistema:** repositorio fuente y pipeline para producir e instalar
   skills y agentes del MAS en GitHub Copilot, OpenCode, Kiro, Claude Code, Pi y
-  Antigravity (integración inicial 2.0; runtime pendiente).
+  Antigravity 2.x (instalación nativa comprobada; smoke de conducta pendiente).
   No es una aplicación de usuario ni un servicio runtime propio.
 - **Estilo arquitectónico:** contenido canónico compartido + adaptadores
   declarativos por plataforma + render determinista a artefactos consumibles.
@@ -53,7 +55,7 @@ presentes; no forman parte del pipeline canónico (`../../docs/desarrollo.md:15-
 10. [Decisiones](decisions/0001-fuente-canonica-y-adaptadores.md)
 11. [Deuda técnica de arquitectura](arch-tech-debt.md)
 
-## Alcance de esta revisión
+## Alcance de la revisión histórica de octubre
 
 La revisión del 2026-10-12 confirma once skills, cinco agentes y seis distribuciones;
 SDD ofrece `direct`, SDD-Tiny y SDD-Lite, mientras `standard` queda como legacy
@@ -66,6 +68,16 @@ Fuentes: `../../canonical/manifest.json:1-31`, `../../docs/catalogo.md:6, 22-39`
 `../../.github/workflows/ci.yml:10-73`.
 El working tree contiene cambios locales sin integrar; el baseline documentado es
 `10373b3`. Los cambios fuera de los apartados citados no se presumen reflejados en
-esta revisión. No se sincronizaron diagramas. La documentación no certifica una
+esta revisión. No se sincronizaron diagramas en esa revisión. La documentación no certifica una
 auditoría de seguridad, la compatibilidad efectiva de cada host ni la ejecución
 conversacional de los agentes.
+
+## Contraste vigente
+
+El manifiesto confirma cinco agentes, once skills y seis plataformas. La entrada
+recomendada usa el ZIP publicado o clone superficial del tag; los prompts de
+instalación y migración documental 4.x son separados. 5.0.2 retiró
+`docs/experimentos/` del paquete y preservó fixtures activos en `tools/fixtures/`.
+La CI general corre en Ubuntu y hay jobs nativos Antigravity en macOS/Windows.
+El candidato conserva el pipeline y los artefactos de agentes intactos; revisar
+[distribución](06-deployment.md) y [calidad](../quality/README.md) para límites.

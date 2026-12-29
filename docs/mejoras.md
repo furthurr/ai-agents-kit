@@ -7,7 +7,8 @@ real y facilitar una adopción sostenible.
 
 ## Evaluación de partida y objetivo
 
-Revisión documental: **2026-10-09**. En esa revisión, el catálogo tenía seis
+Revisión documental inicial: **2026-10-09**; contraste de pendientes con MAS
+5.0.2 (`3a862c6`), **2026-12-29**. En esa revisión, el catálogo tenía seis
 plataformas, seis agentes y diez skills; el inventario actual es de cinco agentes y
 once skills. Los resultados históricos de este backlog conservan sus
 fechas y cantidades; no acreditan la ejecución del working tree actual.
@@ -100,7 +101,8 @@ altera `generated/`.
 - [x] Ejecutar render reproducible, validación e integridad en CI.
 - [x] Añadir `tools/host_compat.py`, la matriz de [compatibilidad de hosts](compatibilidad-hosts.md) y avisos de versión en los instaladores de Kiro y OpenCode, con pruebas en CI.
 - [x] Comprobar sintaxis de scripts Bash.
-- [ ] Comprobar sintaxis de scripts PowerShell en un runner Windows.
+- [x] Comprobar sintaxis de scripts PowerShell en un runner Windows: el workflow
+  `ci.yml` analiza instaladores y backups con el parser de PowerShell.
 - [x] Añadir pruebas negativas: token sin resolver, adapter incompleto, filename
   inseguro, colisión y artefacto generado desactualizado.
 - [x] Validar enlaces Markdown internos y referencias bajo `references/`.
@@ -108,8 +110,8 @@ altera `generated/`.
 
 Definición de hecho: el workflow se ejecuta en pull requests, detecta al menos un
 fixture inválido por cada clase crítica y pasa desde un clon limpio. La ejecución
-del conjunto de scripts PowerShell y el parseo explícito JSON/YAML siguen
-pendientes. Los scripts Antigravity sí tienen evidencia nativa Windows; ver
+del conjunto de scripts PowerShell en runtime para todos los hosts y el parseo
+explícito JSON/YAML siguen pendientes; el análisis sintáctico en Windows sí pasó. Los scripts Antigravity sí tienen evidencia nativa Windows; ver
 [antigravity-smoke.md](antigravity-smoke.md#evidencia-automatizada-de-ci).
 
 ### P0.4 — Instalación estricta y reversible
@@ -121,7 +123,9 @@ pendientes. Los scripts Antigravity sí tienen evidencia nativa Windows; ver
 - [x] Definir cómo retirar artefactos obsoletos sin borrar contenido ajeno al kit.
 - [x] Documentar restauración de backup y desinstalación.
 - [x] Probar install, actualización, dry-run y rollback en directorios HOME
-  temporales para las cuatro plataformas.
+  temporales para las cuatro plataformas del alcance histórico. El catálogo actual
+  contiene seis; la evidencia de CI de 5.0.2 no acredita retiradas runtime en todos
+  los hosts de Windows.
 - [ ] **Completar evidencia Windows para los instaladores PowerShell del kit y
   la migración de retirados.** Antigravity install/export sí tiene 22/22 pruebas
   nativas Windows en el run 37510771502; ese resultado no cubre todos los hosts
@@ -331,7 +335,7 @@ reordenado de historias y existe una tabla fechada de smoke por plataforma y ver
   elección de modo de aceptación y conservar vigencia ante ajustes. Contrato local
   en `scope-depth.md`, `feature-level.md`, continuidad e integridad; escenarios
   runtime A01–A19 pendientes en [sdd-smoke.md](sdd-smoke.md).
-- [ ] Ejecutar el smoke manual en las cuatro plataformas y completar sus casos de
+- [ ] Completar el smoke manual en las seis plataformas actuales y sus casos de
   integrity gate y alcance; Claude Code sigue pendiente y sin esa evidencia no se
   marca la matriz como aprobada.
 
@@ -436,8 +440,8 @@ Design siguen como skills separadas, usadas por sus flujos actuales.
   a CI Windows. Restauración y desinstalación documentadas en
   [instalacion.md](instalacion.md).
 - [x] Mitad Bash de la comprobación de sintaxis de P0.3: `bash -n` sobre
-  `scripts/install/*.sh` y `scripts/backup/*.sh` en CI. La mitad PowerShell sigue
-  abierta porque requiere un runner Windows.
+  `scripts/install/*.sh` y `scripts/backup/*.sh` en CI. La mitad PowerShell aparece pendiente en esta evidencia histórica; se incorporó
+  posteriormente al runner Windows de la CI vigente.
 - [x] P0.6 cerrado. El bloque del gate se reescribió en dos oraciones: el token
   lleva solo el matiz de plataforma (o cadena vacía) y la frase común vive en
   canonical, de modo que las tres plataformas rinden prosa gramatical. La

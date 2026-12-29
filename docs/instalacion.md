@@ -283,7 +283,12 @@ CI histórica de instalación/exportación no valida este flujo nuevo.
 
 El kit sustituye los agentes `code-quality` y `security` por `code-review` en las
 distribuciones del catálogo de seis plataformas. **Las skills `code-quality` y `security` siguen existiendo**,
-igual que `.mas/quality/`, `.mas/security/` y sus IDs `QLT`/`SEC`: no hay migración de datos.
+igual que `.mas/quality/`, `.mas/security/` y sus IDs `QLT`/`SEC`. Esta
+consolidación de agentes no migra ni borra datos del proyecto por sí sola.
+Si el proyecto conserva la documentación de MAS 4.x en los dominios antiguos,
+la migración documental a `.mas/` es un paso independiente y voluntario. Consulta
+[la guía de migración](extra-tools/migracion-mas/README.md) y revisa el plan y el
+respaldo antes de aplicarlo; no confundas este flujo con la retirada de agentes.
 
 1. Regenera y valida el kit e instala tu plataforma con su script habitual.
 2. Revisa el backup de la instalación anterior. Los instaladores informan de

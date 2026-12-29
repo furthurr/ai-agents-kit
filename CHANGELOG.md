@@ -3,6 +3,17 @@
 Historial de cambios de MAS (Multi-Agent System). Las versiones siguen SemVer y
 los tags usan el formato `vX.Y.Z`.
 
+## [5.0.3] - 2026-12-29
+
+- Optimizar las imágenes de identidad visual y la imagen histórica a AVIF:
+  conservar dimensiones y transparencia, reducir el peso y actualizar el banner.
+- Actualizar la documentación pública y el contexto interno del repositorio;
+  distinguir evidencias históricas, validaciones actuales y limitaciones.
+- Ampliar el verificador de enlaces Markdown a extensiones sin distinción de
+  mayúsculas y a `.mas/` con pruebas de regresión.
+- Mantener agentes, skills, permisos, adaptadores, instaladores y migrador sin
+  cambios funcionales.
+
 ## [5.0.2] - 2026-12-28
 
 - Retirar experimentos históricos del árbol distribuido; conservar evidencias y

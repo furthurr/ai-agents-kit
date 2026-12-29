@@ -17,9 +17,9 @@ HEADING = re.compile(r"^\s{0,3}#{1,6}\s+(.+?)\s*#*\s*$")
 
 def markdown_files(root: Path) -> list[Path]:
     files = [root / "README.md"]
-    for directory in (root / "docs", root / "canonical"):
+    for directory in (root / "docs", root / "canonical", root / ".mas"):
         if directory.is_dir():
-            files.extend(directory.rglob("*.md"))
+            files.extend(path for path in directory.rglob("*") if path.suffix.lower() == ".md")
     return sorted(path for path in files if path.is_file())
 
 

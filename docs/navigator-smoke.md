@@ -135,6 +135,10 @@ directo/degradado se detallan en
 | Kiro | No disponible | Claude 4.6 | 2026-08-05 | No registrado (working tree) | Aprobado | Genera CRM `2e319a4`; cinco casos conformes, 21 módulos válidos y cero escrituras externas |
 | Claude Code | Pendiente | Pendiente | Pendiente | Working tree | Pendiente | Adaptador generado; falta ejecutar el smoke manual con Claude Code |
 
+> Las ejecuciones de agosto de 2026 pertenecen al protocolo anterior. Las rutas
+> `.navigator/` que aparecen en la evidencia se conservan tal como se observaron;
+> el protocolo actual utiliza `.mas/navigator/`. No acreditan el smoke actual.
+
 ### Evidencia OpenCode 2026-08-05
 
 - Bootstrap: capas 0–1 creadas; 34 módulos, JSON válido, sin IDs duplicados ni

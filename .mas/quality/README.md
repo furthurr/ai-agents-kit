@@ -23,12 +23,26 @@ o iniciar una remediación.
 - **Métricas:** sin reporte de cobertura, duplicación o complejidad; ver
   [`metrics.md`](metrics.md).
 - **Hallazgos abiertos registrados:** 0; [`QLT-0001`](findings/QLT-0001-expresiones-duplicadas-en-integridad.md)
-  resuelto. La suite general mantiene un fallo de enlace local documentado en el finding.
+  resuelto; su revalidación de octubre documenta 416/416. El fallo de enlace
+  local se conserva como evidencia histórica, no como un fallo vigente.
 - **Reglas Sonar de referencia:** Python, regla `python:S1764`, cacheada en
   [`standards/python.md`](standards/python.md).
 - **Límite de evidencia:** las pruebas y comprobaciones describen el snapshot
   local de esta auditoría. No validan ejecución de PowerShell en Windows ni
   equivalen a un análisis Sonar.
+
+## Contraste MAS 5.0.2 y candidato 5.0.3
+
+- Base publicada: `3a862c6e960980bd3dbb094ff313d7f92f38b367`; CI general Linux
+  y jobs macOS/Windows aprobados ([run de main](https://github.com/furthurr/ai-agents-kit/actions/runs/52456924786), reintento macOS).
+- Instalación de 5.0.2 mediante prompts publicados en perfil aislado: cinco
+  agentes y 43 archivos de skills verificados; migración documental 4.x
+  preservó los seis dominios del fixture y 166 hashes tras revisar dos enlaces
+  multilínea y cuatro documentos externos. La repetición no hizo cambios.
+  No se actualizó el entorno real.
+- Las regresiones de enlaces cubren `.MD` y `.mas/` en el candidato; los
+  resultados finales del candidato se registran en [métricas](metrics.md).
+  No hay SonarQube, cobertura medida ni garantía de conducta LLM por host.
 
 ## Índice
 

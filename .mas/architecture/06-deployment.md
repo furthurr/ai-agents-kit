@@ -17,19 +17,26 @@ como el flujo recomendado (`../../docs/instalacion.md:14-22`).
 | Kiro | `~/.kiro/skills/` | `~/.kiro/agents/` | — |
 | Claude Code | `~/.claude/skills/` | `~/.claude/agents/` | `$CLAUDE_CONFIG_DIR` |
 | Pi | `<agent-dir>/skills/` | `<agent-dir>/prompts/` | `$PI_CODING_AGENT_DIR`; default `~/.pi/agent` |
-| Antigravity 2.0 | `~/.gemini/config/skills/` | `~/.gemini/config/agents/` | Runtime pendiente de smoke |
+| Antigravity 2.x | `~/.gemini/config/skills/` | `~/.gemini/config/agents/` | Runtime pendiente de smoke |
 
 Fuente de la matriz y detalles de Pi: `../../docs/instalacion.md:68-88`.
 Los directorios son propiedad del entorno del usuario; el repo no controla el
 descubrimiento ni la carga de esos archivos después de la copia.
-Antigravity CLI documenta una ruta distinta de skills y el instalador 2.0 no la
-cubre (`../../docs/arquitectura-del-kit.md:107-138`).
+OpenCode V2 también descubre `agents/`; se mantiene el frontmatter V1 para
+compatibilidad. Antigravity CLI descubre rutas adicionales de skills con prioridad
+propia; el instalador distribuye la ruta compartida. Véase
+[compatibilidad de hosts](../../docs/compatibilidad-hosts.md).
 
 La evidencia documentada para scripts Antigravity es de 22/22 pruebas nativas
 por OS en Linux, macOS y Windows con Python 3.10 (run 37510771502).
 El workflow actual tiene un job general Ubuntu y jobs nativos Antigravity en
-macOS/Windows (`../../.github/workflows/ci.yml:10-73`). Esto no acredita runtime ni
-la migración PowerShell de agentes retirados (`../../docs/desarrollo.md:125-154`).
+macOS/Windows, más migración documental y análisis sintáctico/estático de
+instaladores en Windows. La CI de 5.0.2 aprobó los tres sistemas ([run de
+main](https://github.com/furthurr/ai-agents-kit/actions/runs/52456924786)); esto no
+acredita toda la ejecución runtime de hosts ni la retirada nativa PowerShell de
+agentes. Para distribución, el ZIP del tag o clon superficial es suficiente;
+la [migración documental 4.x](../../docs/extra-tools/migracion-mas/README.md) es
+opt-in e independiente de la instalación y retirada de agentes.
 
 ## 6.3 Requisitos de ejecución
 

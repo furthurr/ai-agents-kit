@@ -9,3 +9,6 @@
 - **Patrón de ticket:** opcional, `[A-Z]{2,10}-[0-9]+`
 - **Distribución:** tags y artefactos instalables para seis plataformas
 - **Scripts disponibles:** ver `config.md`; no hay script de release automatizado
+
+- **Procedimiento:** [configuración de releases](config.md); CI de rama y de `main`,
+  tag y release por CLI con confirmación explícita.

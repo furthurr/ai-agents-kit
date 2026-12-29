@@ -16,7 +16,7 @@ flowchart LR
   kiro["Kiro"]
   claude["Claude Code"]
   pi["Pi"]
-  antigravity["Antigravity 2.0\nruntime pendiente"]
+  antigravity["Antigravity 2.x\nsmoke de conducta pendiente"]
 
   contributor -->|edita, renderiza y valida| kit
   user -->|elige plataforma e instala| kit

@@ -15,6 +15,7 @@ flowchart LR
     tools["Toolchain\ntools/\nPython 3"]
     generated["Artefactos generados\ngenerated/<plataforma>/"]
     scripts["Wrappers\nscripts/install/ y scripts/backup/\nBash / PowerShell"]
+    docs["Guías y recursos visuales\ndocs/ + assets/\nno entran al render"]
     imports["Área local de revisión\nimports/<plataforma>/<fecha>/\nignorada por Git"]
   end
 
@@ -23,6 +24,7 @@ flowchart LR
 
   contributor --> canonical
   contributor --> adapters
+  contributor --> docs
   canonical --> tools
   adapters --> tools
   tools --> generated
@@ -30,6 +32,7 @@ flowchart LR
   scripts -->|instalación| config
   config --> hosts
   hosts --> user
+  docs --> user
   user -->|importar cambios instalados| tools
   config -->|fuente local seleccionada| tools
   tools --> imports
@@ -53,7 +56,10 @@ canónico y adapters para producir la salida por plataforma
 
 ## Datos persistentes
 
-- Fuentes versionadas: `canonical/`, `adapters/`, `tools/`, `scripts/`, `docs/`.
+- Fuentes versionadas: `canonical/`, `adapters/`, `tools/`, `scripts/`; `docs/` y
+  recursos visuales se distribuyen para consulta, no como entrada de render.
+- Desde 5.0.2 se retiró `docs/experimentos/`; las pruebas vigentes usan los
+  recursos conservados en `tools/fixtures/`.
 - Salida del pipeline: `generated/`, derivable desde las fuentes.
 - Contexto documental: `.mas/navigator/` y `.mas/architecture/`; no son entradas del
   renderer ni artefactos que se instalen en los hosts.

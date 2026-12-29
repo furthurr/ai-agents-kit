@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-10-09T06:58:55Z",
+  "generated_at": "2026-12-29T06:29:18Z",
   "root": ".",
   "modules": [
     {
@@ -9,10 +9,20 @@
       "path": "canonical",
       "responsibility": "Mantiene la fuente común de skills, agentes y el manifiesto del kit.",
       "kind": "other",
-      "tech": ["Markdown", "JSON"],
-      "entrypoints": ["canonical/manifest.json", "canonical/skills/", "canonical/agents/"],
+      "tech": [
+        "Markdown",
+        "JSON"
+      ],
+      "entrypoints": [
+        "canonical/manifest.json",
+        "canonical/skills/",
+        "canonical/agents/"
+      ],
       "depends_on": [],
-      "tags": ["source-of-truth", "MAS"]
+      "tags": [
+        "source-of-truth",
+        "MAS"
+      ]
     },
     {
       "id": "adapters",
@@ -20,21 +30,48 @@
       "path": "adapters",
       "responsibility": "Declara frontmatter, nombres y ajustes para las seis distribuciones; no acredita runtime de cada host.",
       "kind": "other",
-      "tech": ["JSON"],
-      "entrypoints": ["adapters/copilot/", "adapters/opencode/", "adapters/kiro/", "adapters/claude/", "adapters/pi/", "adapters/antigravity/"],
+      "tech": [
+        "JSON"
+      ],
+      "entrypoints": [
+        "adapters/copilot/",
+        "adapters/opencode/",
+        "adapters/kiro/",
+        "adapters/claude/",
+        "adapters/pi/",
+        "adapters/antigravity/"
+      ],
       "depends_on": [],
-      "tags": ["platforms"]
+      "tags": [
+        "platforms"
+      ]
     },
     {
       "id": "tools",
       "name": "Herramientas Python",
       "path": "tools",
-      "responsibility": "Renderiza, valida y apoya tareas de mantenimiento e importación del kit.",
+      "responsibility": "Renderiza, valida y apoya mantenimiento/importación; incluye pruebas, verificador de enlaces, banco opt-in de permisos y fixtures activos.",
       "kind": "other",
-      "tech": ["Python 3"],
-      "entrypoints": ["tools/render.py", "tools/validate.py", "tools/measure_context.py", "tools/import_installed.py"],
-      "depends_on": ["canonical", "adapters"],
-      "tags": ["render", "validation"]
+      "tech": [
+        "Python 3"
+      ],
+      "entrypoints": [
+        "tools/render.py",
+        "tools/validate.py",
+        "tools/measure_context.py",
+        "tools/import_installed.py",
+        "tools/check_links.py",
+        "tools/test_permissions_host.py",
+        "tools/fixtures/"
+      ],
+      "depends_on": [
+        "canonical",
+        "adapters"
+      ],
+      "tags": [
+        "render",
+        "validation"
+      ]
     },
     {
       "id": "generated",
@@ -42,10 +79,27 @@
       "path": "generated",
       "responsibility": "Contiene las salidas del renderer listas para instalar por plataforma; no editarlas manualmente.",
       "kind": "other",
-      "tech": ["Markdown", "JSON"],
-      "entrypoints": ["generated/copilot/", "generated/opencode/", "generated/kiro/", "generated/claude/", "generated/pi/", "generated/antigravity/"],
-      "depends_on": ["canonical", "adapters", "tools"],
-      "tags": ["generated", "platforms"]
+      "tech": [
+        "Markdown",
+        "JSON"
+      ],
+      "entrypoints": [
+        "generated/copilot/",
+        "generated/opencode/",
+        "generated/kiro/",
+        "generated/claude/",
+        "generated/pi/",
+        "generated/antigravity/"
+      ],
+      "depends_on": [
+        "canonical",
+        "adapters",
+        "tools"
+      ],
+      "tags": [
+        "generated",
+        "platforms"
+      ]
     },
     {
       "id": "scripts",
@@ -53,21 +107,40 @@
       "path": "scripts",
       "responsibility": "Instala artefactos en herramientas host y respalda/importa configuraciones locales.",
       "kind": "other",
-      "tech": ["Bash", "PowerShell"],
-      "entrypoints": ["scripts/install/", "scripts/backup/"],
-      "depends_on": ["generated"],
-      "tags": ["install", "backup"]
+      "tech": [
+        "Bash",
+        "PowerShell"
+      ],
+      "entrypoints": [
+        "scripts/install/",
+        "scripts/backup/"
+      ],
+      "depends_on": [
+        "generated"
+      ],
+      "tags": [
+        "install",
+        "backup"
+      ]
     },
     {
       "id": "docs",
       "name": "Documentación del kit",
       "path": "docs",
-      "responsibility": "Documenta el uso, desarrollo y arquitectura del pipeline del repositorio.",
+      "responsibility": "Documenta uso, desarrollo, arquitectura y migración opt-in; los experimentos históricos salieron del árbol distribuido en 5.0.2. El branding no entra al render.",
       "kind": "other",
-      "tech": ["Markdown"],
-      "entrypoints": ["docs/README.md", "docs/arquitectura-del-kit.md"],
+      "tech": [
+        "Markdown"
+      ],
+      "entrypoints": [
+        "docs/README.md",
+        "docs/arquitectura-del-kit.md",
+        "docs/extra-tools/migracion-mas/README.md"
+      ],
       "depends_on": [],
-      "tags": ["documentation"]
+      "tags": [
+        "documentation"
+      ]
     }
   ]
 }

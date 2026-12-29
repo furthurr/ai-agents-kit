@@ -1,6 +1,6 @@
 # MAS (Multi-Agent System)
 
-![MAS: más control, más enfoque, más alcance y menos ruido](assets/branding/mas-banner.png)
+![MAS: más control, más enfoque, más alcance y menos ruido](assets/branding/mas-banner.avif)
 
 Cinco **agentes especializados** y once **skills** con contexto de proyecto
 compartido para [GitHub Copilot](https://github.com/features/copilot),

@@ -70,12 +70,31 @@ def test_code_blocks_are_ignored() -> None:
         check(check_links.check_links(root, [source]) == [], "ignora enlaces de ejemplos en bloques de codigo")
 
 
+def test_case_insensitive_and_internal_docs() -> None:
+    with tempfile.TemporaryDirectory() as temporary:
+        root = Path(temporary)
+        upper = root / "docs" / "audit.MD"
+        internal = root / ".mas" / "architecture" / "README.md"
+        write(upper, "[Broken](missing.md)\n")
+        write(internal, "[Guide](../../docs/guide.md)\n")
+        write(root / "docs" / "guide.md", "# Guide\n")
+        files = check_links.markdown_files(root)
+        check(upper in files and internal in files, "incluye .MD y documentación interna .mas")
+        errors = check_links.check_links(root)
+        check(len(errors) == 1 and "audit.MD" in errors[0], "detecta enlaces rotos en Markdown con extensión mayúscula")
+        write(upper, "[Guide](guide.md)\n")
+        write(internal, "[Missing](missing.md)\n")
+        errors = check_links.check_links(root)
+        check(len(errors) == 1 and ".mas" in errors[0], "detecta enlaces rotos en documentación interna")
+
+
 def main() -> int:
     print("Tests de enlaces Markdown")
     test_valid_link_and_anchor()
     test_broken_destination()
     test_broken_anchor_and_escape()
     test_code_blocks_are_ignored()
+    test_case_insensitive_and_internal_docs()
     total = PASSED + FAILED
     print(f"{PASSED}/{total} pruebas correctas")
     return 0 if FAILED == 0 else 1

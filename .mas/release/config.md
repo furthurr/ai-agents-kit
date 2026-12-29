@@ -12,9 +12,14 @@
 1. Revisar los cambios desde el último tag y ejecutar `python3 tools/render.py`.
 2. Ejecutar `python3 tools/validate.py` y la suite completa del repositorio.
 3. Actualizar `VERSION` y añadir la entrada correspondiente en `CHANGELOG.md`.
-4. Crear un commit Conventional Commit de release.
-5. Crear el tag anotado `vX.Y.Z` sobre el commit de release.
-6. Publicar rama y tag solo después de confirmación explícita.
+4. Tras aprobación explícita, crear el commit Conventional Commit y publicar
+   la rama candidata. Esperar la CI de la rama.
+5. Integrar a `main` solo si la CI de la rama está verde y el alcance autorizado
+   incluye la integración; esperar la CI de `main` en el commit exacto.
+6. Crear el tag anotado `vX.Y.Z` sobre ese commit y publicar el release estable
+   con Git/GitHub CLI solo tras confirmación explícita y CI aprobada.
+7. Verificar tag, commit, versión y disponibilidad del paquete; no marcar como
+   publicada una versión candidata ni saltar pruebas por cancelaciones de runners.
 
 ## Bump SemVer
 
@@ -22,5 +27,6 @@
 - `MINOR`: nueva capacidad compatible (`feat`).
 - `PATCH`: corrección, documentación, refactor o mantenimiento compatible.
 
-La primera release de este repositorio es `0.1.0`; mientras permanezca en `0.x`,
-la compatibilidad todavía no se considera estable.
+La observación de la primera release `0.1.0` se conserva como antecedente
+histórico. La base estable verificada actual es 5.0.2 (`3a862c6`); un candidato
+posterior no sustituye esa base hasta publicarse y verificarse.

@@ -3,7 +3,21 @@
 Registro de hallazgos del kit y revisión puntual del circuito experimental F07.
 No es una certificación del repositorio completo ni del sandbox.
 
-## Evidencias de Genera Android/iOS — 2026-11-10
+## Contraste MAS 5.0.2 — 2026-12-29
+
+- Baseline `3a862c6e960980bd3dbb094ff313d7f92f38b367`: la distribución ya no
+  contiene `docs/experimentos/`. Se preservaron fixtures anonimizados necesarios
+  y respaldo histórico; no implica purga de objetos Git, reflogs ni copias externas.
+  SEC-0006 no se declara resuelto globalmente. Los registros de noviembre
+  conservan las rutas y resultados de su momento; `MAS.png` era una imagen
+  examinada entonces y en el candidato 5.0.3 se conserva en AVIF (`MAS.avif`).
+- OpenCode 2.5.1: 27 decisiones efectivas del motor local de permisos verificadas;
+  no equivale a ejecución completa de herramientas ni resistencia LLM.
+- El scanner de privacidad cubre los fixtures actuales y sus reglas acotadas;
+  la búsqueda de secretos soportados no certifica ausencia universal. No se
+  amplían permisos, ni se certifican otras plataformas o el sandbox completo.
+
+## Evidencias históricas de Genera Android/iOS — 2026-11-10
 
 - [SEC-0006](findings/SEC-0006-exposicion-evidencias-moviles.md): anonimización
   parcial del árbol actual, con métricas históricas conservadas. Persisten

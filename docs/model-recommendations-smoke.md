@@ -6,8 +6,11 @@ niveles, modelos o proveedores LLM.
 
 ## Contrato actual
 
-- Prueba tareas puntuales y operaciones amplias con Documentation Orchestrator,
-  Architecture, Code Review, Data & API, Project Navigator y UI Design.
+- Prueba tareas puntuales y operaciones amplias con los cinco agentes actuales:
+  Documentation Orchestrator, Code Review, Developer, SDD y Git Release Manager.
+  Architecture, Data & API, Project Navigator y UI Design son skills bajo demanda
+  del agente correspondiente, no agentes independientes. Ver
+  [catálogo](catalogo.md).
 - Ninguna respuesta recomienda un nivel/cambio LLM ni pregunta qué modelo usar.
 - Los agentes completan consultas autorizadas; estudios, propuestas, escrituras,
   remediaciones y operaciones de Git conservan sus aprobaciones propias.

@@ -11,6 +11,16 @@
 - **Estado inicial:** pendiente de verificar vigencia; ninguna remediación acreditada por esta síntesis.
 - **Documento principal:** [Consolidado de hallazgos recurrentes](CONSOLIDADO-HALLAZGOS-RECURRENTES.md).
 
+> **Contraste de mantenimiento (2026-12-29; MAS 5.0.2, `3a862c6`):** el
+> inventario vigente es de cinco agentes, once skills y seis hosts; las rutas
+> documentales canónicas están bajo `.mas/`. Los laboratorios de experimentos
+> ya no forman parte del árbol distribuido. La CI de `main` aprobó Linux,
+> macOS y Windows; la evidencia local de OpenCode 2.5.1 cubre 27 decisiones
+> de permisos, no todos los smokes conductuales pendientes. Los estados FUT y
+> REC de esta auditoría conservan su última evidencia particular; estas pruebas
+> generales no cierran hallazgos individuales. Los informes originales y sus
+> referencias a versiones anteriores se mantienen como trazabilidad histórica.
+
 ## 1. Propósito y reglas
 
 Este documento conserva problemas y recomendaciones que no se repiten con el mismo significado concreto en otros informes. **Una única mención no implica menor importancia:** los IDs ambiguos de seguridad y la documentación desfasada pueden afectar decisiones operativas.
