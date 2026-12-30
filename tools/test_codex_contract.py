@@ -129,6 +129,7 @@ class CodexContract(unittest.TestCase):
             blocked_home.mkdir()
             (blocked_home / ".codex-kit-backup").write_text("not a directory", encoding="utf-8")
             blocked_env = {**env, "HOME": str(blocked_home), "USERPROFILE": str(blocked_home)}
+            prepare_shell_profile(blocked_home, blocked_env, WINDOWS)
             before = snapshot(blocked_home)
             for flags in (["-DryRun"] if WINDOWS else ["--dry-run"], []):
                 rejected = subprocess.run(cmd + flags, env=blocked_env, capture_output=True, text=True, timeout=120)
