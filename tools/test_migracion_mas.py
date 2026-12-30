@@ -164,6 +164,67 @@ class MigrationTests(unittest.TestCase):
         self.assertFalse((self.project / ".data").exists())
         self.assertFalse((self.project / ".design").exists())
 
+    def test_legacy_index_variants_migrate_without_manual_fallback(self):
+        self.write(".architecture/README.md", "# Arquitectura de la app\n## Estado de sincronización\n- Modo: lite\n- Último commit documentado: pendiente\n")
+        self.write(".design/README.md", "# Diseño visual\n## Contexto para IA\n## Estado de sincronización\n")
+        self.write(".release/README.md", "# Releases del proyecto\n- Versión: SemVer\n- Tag anotado: vX.Y.Z\n")
+        self.write(".release/history.md", "# Historial\n")
+        self.write(".data/README.md", "# Datos\nEstado de sincronización; Contexto para IA.\n")
+        shutil.copytree(self.project, self.backup)
+        before = self.snapshot()
+        self.cli("apply", "--backup", self.backup, "--confirm", self.plan())
+        after = self.snapshot()
+        for name, value in before.items():
+            self.assertEqual(after[".mas/" + name[1:]], value, name)
+
+    def test_legacy_release_singular_and_unrelated_indexes(self):
+        self.write(".release/README.md", "# Release — Proyecto\n## Flujo de release\n1. Bump de versión en pubspec.yaml (SemVer + buildNumber).\n2. Tag anotado: vX.Y.Z.\n")
+        self.write(".design/README.md", "# Diseño de otra herramienta\nSin señales de MAS.\n")
+        self.write(".architecture/README.md", "# Arquitectura ajena\nContexto para IA citado en prosa.\n")
+        self.assertIn("Raíz ambigua", self.cli("inspect", success=False))
+        shutil.copytree(self.project, self.backup)
+        options = ("--exclude-domain", ".design", "--exclude-domain", ".architecture")
+        self.cli("apply", "--backup", self.backup, "--confirm", self.plan(*options), *options)
+        self.assertTrue((self.project / ".mas/release/README.md").is_file())
+        self.assertTrue((self.project / ".design/README.md").is_file())
+        self.assertTrue((self.project / ".architecture/README.md").is_file())
+
+    def test_generic_or_negated_legacy_signals_are_not_enough(self):
+        cases = (
+            (".architecture", "# Arquitectura de replicación\n## Estado de sincronización de las réplicas\n"),
+            (".architecture", "# Arquitectura ajena\n## Estado de sincronización\n"),
+            (".design", "# Diseño de pantallas\n## Contexto para IA\n"),
+            (".release", "# Release de firmware\nEste flujo no usa SemVer ni tag anotado: se publica por fecha.\n"),
+            (".architecture", "# Arquitectura ajena\n## Estado de sincronización\nNo se usa modo: lite ni último commit documentado: pendiente.\n"),
+            (".design", "# Diseño ajeno\nNo se usan Estado de sincronización ni Contexto para IA.\n"),
+            (".release", "# Release de firmware\n- Versión: SemVer no aplica\n- Tag anotado: ninguno\n"),
+        )
+        for domain, content in cases:
+            with self.subTest(domain=domain, content=content):
+                self.write(domain + "/README.md", content)
+                before = self.snapshot()
+                self.assertIn("Raíz ambigua", self.cli("inspect", success=False))
+                self.assertEqual(self.snapshot(), before)
+                shutil.rmtree(self.project / domain)
+
+    def test_closeout_states_are_idempotent(self):
+        self.fixture(".architecture")
+        shutil.copytree(self.project, self.backup)
+        self.cli("apply", "--backup", self.backup, "--confirm", self.plan())
+        journal = self.project / ".mas/migracion-4x.jsonl"
+        report = self.project / ".mas/informe-migracion-4x.md"
+        for state in ("traslado_completo_con_pendientes", "completa"):
+            report.write_text(f"# Informe\nEstado: `{state}`.\n", encoding="utf-8")
+            with journal.open("a", encoding="utf-8") as stream:
+                stream.write('{"estado":"' + state + '"}\n')
+            before = self.snapshot()
+            self.assertNotIn("cierre no verificado", self.cli("apply"))
+            self.assertEqual(self.snapshot(), before)
+        report.write_text("# Informe\nEstado: `traslado_completo`.\n", encoding="utf-8")
+        before = self.snapshot()
+        self.assertIn("cierre no verificado", self.cli("inspect"))
+        self.assertEqual(self.snapshot(), before)
+
     def test_external_domain_explicitly_excluded_without_blocking_safe_domains(self):
         self.fixture(".data")
         self.write("README.md", "[Datos](.data/data-tech-debt.md) y [SDD](.sdd/specs/feature/spec.md)\n")

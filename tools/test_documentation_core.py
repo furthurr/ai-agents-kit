@@ -225,6 +225,15 @@ class DocumentationCoreContract(unittest.TestCase):
                      "Release pertenece a MAS, es responsabilidad del agente `git-release-manager`",
                      "orquestador documental no lo sincroniza ni modifica")
 
+    def test_migration_refactoring_has_standard_closeout(self):
+        guide = read(ROOT / "docs/extra-tools/migracion-mas/refactorizacion.md")
+        self.require(guide, "`.mas/informe-migracion-4x.md`", "## Traslado",
+                     "## Respaldo", "## Refactorización", "## Verificaciones",
+                     "## Pendientes", "## Interacciones",
+                     '{"estado":"completa"}', '{"estado":"traslado_completo_con_pendientes"}',
+                     "sin alterar su historia", "No dupliques", "sin inventar un registro",
+                     "verifica que ambos coinciden", "cierre pendiente", "inmediatamente después del título")
+
     def test_agents_md_is_an_explicit_execution_and_close_step(self):
         agent = read(ROOT / "canonical/agents/documentation-orchestrator.md")
         skill = read(DOCS / "SKILL.md")

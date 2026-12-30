@@ -2,7 +2,9 @@
 
 Carga esta guía únicamente después de verificar el traslado: usa el registro
 `.mas/migracion-4x.jsonl` con estado `traslado_completo` o, si no hay registro,
-un mapa manual verificado junto con el respaldo. No vuelvas a mover carpetas.
+un mapa manual verificado junto con el respaldo. Si el registro ya indica
+`traslado_completo_con_pendientes` o `completa`, contrasta el cierre con el
+reporte y retoma solo pendientes o discrepancias. No vuelvas a mover carpetas.
 
 1. Lee el mapa origen/destino (entradas `movido` del registro o mapa manual)
    y las exclusiones. Verifica los destinos y el respaldo completo. Para el
@@ -32,11 +34,32 @@ un mapa manual verificado junto con el respaldo. No vuelvas a mover carpetas.
    contenido ahora bajo .mas. Comprueba rutas antiguas restantes y distingue
    exclusiones intencionales de pendientes reales. Ejecuta solo verificaciones
    pertinentes; no inventes scripts complejos ni ejecutes cambios peligrosos.
-5. Entrega un reporte Markdown separado con dominios trasladados, excluidos,
-   archivos y referencias corregidos, respaldo, verificaciones e interacciones.
-   Si queda un pendiente real, incluye un prompt copiable para resolverlo
-   usando exclusivamente esos archivos, el mapa y el respaldo, sin repetir
-   la migración. Si no quedan pendientes, no generes otro prompt.
+5. Guarda el reporte de cierre en `.mas/informe-migracion-4x.md`, con estos
+   encabezados: `## Traslado` (mapa y exclusiones), `## Respaldo`,
+   `## Refactorización` (archivos y referencias corregidos),
+   `## Verificaciones`, `## Pendientes` e `## Interacciones`.
+   Mientras verificas el cierre, escribe `Estado: traslado_completo` (cierre pendiente).
+   Al cerrar, coloca inmediatamente después del título, entre las primeras
+   cinco líneas, la línea exacta ``Estado: `completa`.`` o
+   ``Estado: `traslado_completo_con_pendientes`.`` (con las comillas
+   invertidas del formato Markdown).
+   Escribe «Ninguno» donde corresponda.
+   Si queda un pendiente real, incluye un
+   prompt copiable para resolverlo con el mapa y el respaldo, sin repetir la
+   migración. Si no quedan pendientes, no generes otro prompt.
+   Si existe un reporte previo, actualízalo solo si corresponde al mismo
+   traslado; no sobrescribas contenido ajeno.
+6. Tras guardar y verificar el reporte, si existe el registro de traslado válido
+   `.mas/migracion-4x.jsonl`, añade una línea JSON al final, sin alterar su historia:
+   `{"estado":"completa"}` si no quedan pendientes o
+   `{"estado":"traslado_completo_con_pendientes"}` si los hay.
+   Comprueba la última línea, actualiza el estado del reporte al mismo valor
+   y verifica que ambos coinciden. No dupliques un cierre idéntico.
+   Si el traslado fue manual y no hay registro, identifícalo y conserva su mapa
+   verificado en el reporte; marca allí el estado final, sin inventar un registro
+   del script. Si falla una escritura o verificación, conserva el estado
+   `traslado_completo` (cierre pendiente) en el reporte si es posible, informa
+   del fallo y reconcilia el cierre sin volver a mover raíces.
 
 La solicitud expresa de migración autoriza correcciones de rutas seguras.
 Pide intervención solo ante una pérdida, colisión o decisión ajena al alcance.

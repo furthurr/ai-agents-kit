@@ -36,11 +36,11 @@ o copia este prompt:
 
 ```text
 Migra la documentación MAS 4.x de la raíz a .mas/.
-Usa la guía y el script fijados a v5.0.6:
-https://github.com/furthurr/ai-agents-kit/blob/v5.0.6/docs/extra-tools/migracion-mas/README.md
-https://raw.githubusercontent.com/furthurr/ai-agents-kit/v5.0.6/docs/extra-tools/migracion-mas/migrar.py
+Usa la guía y el script fijados a v5.0.7:
+https://github.com/furthurr/ai-agents-kit/blob/v5.0.7/docs/extra-tools/migracion-mas/README.md
+https://raw.githubusercontent.com/furthurr/ai-agents-kit/v5.0.7/docs/extra-tools/migracion-mas/migrar.py
 Verifica el commit y SHA-256 publicado en
-https://github.com/furthurr/ai-agents-kit/releases/tag/v5.0.6 antes de ejecutar.
+https://github.com/furthurr/ai-agents-kit/releases/tag/v5.0.7 antes de ejecutar.
 Confirma ausencia de escritores concurrentes y verifica un respaldo completo
 externo, incluidos cambios locales y no versionados.
 Verifica la pertenencia de cada raíz con sus artefactos y el contexto del
@@ -53,8 +53,8 @@ confirmación para un traslado seguro.
 No fuerces colisiones ni riesgos reales. Tras verificar el traslado, carga
 docs/extra-tools/migracion-mas/refactorizacion.md del mismo tag y aplica sus
 instrucciones con el mapa del registro o, si no hay registro, con un mapa
-manual verificado. Conserva el respaldo e informa el resultado; si quedan
-pendientes, incluye un prompt de reparación.
+manual verificado. Conserva el respaldo y guarda el cierre estándar según la
+guía; si quedan pendientes, incluye un prompt de reparación.
 ```
 
 ## Qué agente elegir

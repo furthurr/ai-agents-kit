@@ -14,9 +14,9 @@ Runtime mínimo: **Python 3.10**, sin paquetes adicionales. Usa `python` o el no
 que tenga ese intérprete en tu equipo. El script trabaja en la raíz del proyecto
 actual y no necesita red ni privilegios elevados.
 
-1. Abre la [release v5.0.6](https://github.com/furthurr/ai-agents-kit/releases/tag/v5.0.6)
+1. Abre la [release v5.0.7](https://github.com/furthurr/ai-agents-kit/releases/tag/v5.0.7)
    e identifica el commit al que apunta su tag. Descarga el
-   [script fijado a v5.0.6](https://raw.githubusercontent.com/furthurr/ai-agents-kit/v5.0.6/docs/extra-tools/migracion-mas/migrar.py)
+   [script fijado a v5.0.7](https://raw.githubusercontent.com/furthurr/ai-agents-kit/v5.0.7/docs/extra-tools/migracion-mas/migrar.py)
    y revisa su contenido. El tag fija la guía y el script de este procedimiento.
 2. Calcula el SHA-256 sin ejecutar el script y compáralo con el publicado en la release:
 
@@ -47,8 +47,10 @@ python "<RUTA_AL_SCRIPT>/migrar.py" inspect --backup "<RUTA_AL_RESPALDO>"
 python "<RUTA_AL_SCRIPT>/migrar.py" apply --backup "<RUTA_AL_RESPALDO>" --confirm "<ID_DEL_PLAN>"
 ```
 
-El script reconoce las raíces MAS, compara sus inventarios y huellas con
-el respaldo, emite un ID de plan y mueve los árboles sin reemplazar destinos.
+El script reconoce las raíces MAS por sus artefactos y las variantes usuales
+de índices antiguos, compara inventarios y huellas con el respaldo, emite un
+ID de plan y mueve los árboles sin reemplazar destinos. La detección no
+sustituye la verificación de pertenencia al proyecto.
 El ID revalida el plan, no es una confirmación adicional si el usuario ya pidió
 migrar. Conserva archivos regulares, marcadores .gitkeep, recursos y directorios
 vacíos, sin interpretar ni reescribir su contenido.
@@ -76,7 +78,9 @@ El registro `.mas/migracion-4x.jsonl` contiene el estado `traslado_completo`,
 el respaldo local y el mapa origen/destino. Si no hay registro tras un traslado
 manual, usa el mapa manual verificado junto con el respaldo. El asistente
 analiza las referencias en contexto, corrige las verificables y reporta las
-excepciones. No repitas el traslado porque una referencia sea difícil de corregir.
+excepciones. Guarda el cierre en `.mas/informe-migracion-4x.md` y actualiza
+el registro existente según la guía. No repitas el traslado porque una
+referencia sea difícil de corregir.
 
 ## Recuperación
 

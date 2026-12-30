@@ -3,6 +3,14 @@
 Historial de cambios de MAS (Multi-Agent System). Las versiones siguen SemVer y
 los tags usan el formato `vX.Y.Z`.
 
+## [5.0.7] - 2026-12-30
+
+- Reconocer variantes históricas de índices de documentación MAS sin exigir
+  encabezados idénticos; mantener verificaciones de pertenencia, respaldo e integridad.
+- Uniformar el cierre documental: reporte Markdown en una ruta fija y estado
+  final en el registro de traslado existente, sin añadir otro script ni mover
+  nuevamente las raíces.
+
 ## [5.0.6] - 2026-12-29
 
 - Simplificar la migración opt-in: preservar archivos regulares sin filtrar por

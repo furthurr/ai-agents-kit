@@ -157,14 +157,30 @@ def recognized(root, domain, entries):
         return False
     text = (root / domain / "README.md").read_text(encoding="utf-8").casefold()
     if domain == ".release":
-        return "esquema de versión" in text and "convención de tag" in text
+        return (("esquema de versión" in text and "convención de tag" in text)
+                or bool(re.search(r"^# +releases?\b", text, re.M)
+                        and re.search(r"^[ \t]*(?:[-*]|\d+\.) +(?:versión: +semver(?: +en +[^\n]+)?[ \t]*$|bump de versión\b[^\n]*\(semver(?: +\+ +buildnumber)?\)\.?[ \t]*$)", text, re.M)
+                        and re.search(r"^[ \t]*(?:[-*]|\d+\.) +tag anotado: +`?vx\.y\.z`?\.?[ \t]*$", text, re.M)))
     titles = {
         ".architecture": "arquitectura", ".data": "datos", ".design": "sistema de diseño",
         ".quality": "calidad", ".security": "seguridad",
     }
     title = titles.get(domain)
-    return bool(title and re.search(rf"^# +{title}\b", text, re.M)
-                and "estado de sincronización" in text and "contexto para ia" in text)
+    if title and re.search(rf"^# +{title}\b", text, re.M):
+        if "estado de sincronización" in text and "contexto para ia" in text:
+            return True  # Keep the 5.0.6 signatures.
+    def section(name):
+        return re.search(rf"^#{{2,6}} +{name}[ \t]*$", text, re.M)
+    # Legacy compact architecture indexes and short design titles.
+    if domain == ".architecture":
+        return bool(re.search(r"^# +arquitectura\b", text, re.M)
+                    and section("estado de sincronización")
+                    and re.search(r"^- +modo: +lite[ \t]*$", text, re.M)
+                    and re.search(r"^- +último commit documentado: +(?:pendiente\b|`?[0-9a-f]{7,40}\b)", text, re.M))
+    if domain == ".design":
+        return bool(re.search(r"^# +diseño\b", text, re.M)
+                    and section("estado de sincronización") and section("contexto para ia"))
+    return False
 
 
 def relocate(path: str, domains: list[str]) -> str:
@@ -306,7 +322,19 @@ def main():
                 recorded_excluded = set(plan_record.get("excluidos", []))
                 if set(detected).intersection(origins) or set(detected) - recorded_excluded:
                     raise Blocked(f".mas y raíces antiguas no excluidas coexisten. Revisa {JOURNAL}.")
-                if records[-1].get("estado") in ("traslado_completo_con_pendientes", "traslado_completo"):
+                state = records[-1]["estado"]
+                if state in ("completa", "traslado_completo_con_pendientes"):
+                    report = root / ".mas/informe-migracion-4x.md"
+                    # Structural success is independent of the optional agent closeout.
+                    try:
+                        valid_report = ordinary(report).st_nlink == 1 and report.is_file()
+                        matching = valid_report and f"Estado: `{state}`." in report.read_text(encoding="utf-8", errors="replace").splitlines()[:5]
+                    except (Blocked, OSError):
+                        matching = False
+                    if not matching:
+                        print("Traslado ya completo; cierre no verificado. Reconcilia el informe y el registro sin repetir el traslado.")
+                        return 0
+                if state in ("traslado_completo_con_pendientes", "traslado_completo"):
                     print(f"Traslado ya completo; carga la guía de refactorización con el mapa de {JOURNAL}.")
                     return 0
             elif detected:
