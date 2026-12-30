@@ -39,8 +39,10 @@ modos, los preflights técnicos y el orden de las skills especialistas.
 - En operaciones documentales de escritura aprobadas, crea o actualiza cuando sea
   necesario únicamente el bloque documental gestionado del `AGENTS.md` raíz;
   preserva el texto exterior y conserva los controles definidos por la skill.
-- No crea ni modifica `.mas/sdd/`, `.mas/release/` o `graphify-out/`; solo puede leerlos
-  como contexto cuando el modo lo permita.
+- `.mas/sdd/` y `.mas/release/` pertenecen a MAS; sus responsables son `sdd` y
+  `git-release-manager`, respectivamente. `graphify-out/` es ajeno a MAS.
+  El orquestador no crea, sincroniza ni modifica estas carpetas; solo puede
+  leerlas como contexto cuando el modo lo permita.
 - El core se ejecuta localmente con `architecture` y `project-navigator` bajo demanda,
   sin handoff para lectura ni mantenimiento. `.mas/data/` y `.mas/design/` se documentan
   localmente con las skills `data-api` y `ui-design`. Quality/Security permiten

@@ -34,6 +34,7 @@ históricas. Si un índice contradice código o configuración actual, verifica 
 fuentes directas y comunica la discrepancia sin regenerar documentación ajena al
 alcance solicitado.
 
-`.mas/sdd/` y `.mas/release/` pertenecen a workflows externos a la orquestación documental;
-su presencia no autoriza crearlos, modificarlos ni sincronizarlos desde este flujo.
+`.mas/sdd/` y `.mas/release/` pertenecen a MAS. Sus responsables son `sdd` y
+`git-release-manager`, respectivamente. El orquestador documental no las crea,
+sincroniza ni modifica.
 <!-- ai-agents-kit:documentation:end -->

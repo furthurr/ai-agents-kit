@@ -35,22 +35,26 @@ rutas de 4.x, usa la [guía de migración](docs/extra-tools/migracion-mas/README
 o copia este prompt:
 
 ```text
-Ayúdame a migrar la documentación MAS 4.x en la raíz de mi proyecto.
-Lee la guía y revisa el script fijados a v5.0.1:
-https://github.com/furthurr/ai-agents-kit/blob/v5.0.1/docs/extra-tools/migracion-mas/README.md
-https://raw.githubusercontent.com/furthurr/ai-agents-kit/v5.0.1/docs/extra-tools/migracion-mas/migrar.py
-Identifica el commit del tag y comprueba el SHA-256 del script contra el publicado en:
-https://github.com/furthurr/ai-agents-kit/releases/tag/v5.0.1
-Si falta el commit, el hash publicado o la coincidencia exacta, no ejecutes la descarga.
-Confirma que ningún otro proceso esté escribiendo en el proyecto. Ejecuta inspect,
-identifica bloqueos y revisa las rutas Markdown que requieren --include. Prepara
-un respaldo externo completo, incluidas las ediciones locales y los archivos no
-versionados. Repite inspect con el respaldo y los mismos --include.
-Muéstrame el diagnóstico, el respaldo verificado y el ID del plan. Espera mi
-autorización expresa antes de apply con ese ID y esas mismas opciones. Verifica
-los destinos, enlaces y el registro final; conserva el respaldo. Si el script no
-se puede ejecutar o falla, usa el procedimiento manual de la guía y pide
-aprobación antes de tocar archivos. No improvises otro migrador ni fusiones árboles.
+Migra la documentación MAS 4.x de la raíz a .mas/.
+Usa la guía y el script fijados a v5.0.6:
+https://github.com/furthurr/ai-agents-kit/blob/v5.0.6/docs/extra-tools/migracion-mas/README.md
+https://raw.githubusercontent.com/furthurr/ai-agents-kit/v5.0.6/docs/extra-tools/migracion-mas/migrar.py
+Verifica el commit y SHA-256 publicado en
+https://github.com/furthurr/ai-agents-kit/releases/tag/v5.0.6 antes de ejecutar.
+Confirma ausencia de escritores concurrentes y verifica un respaldo completo
+externo, incluidos cambios locales y no versionados.
+Verifica la pertenencia de cada raíz con sus artefactos y el contexto del
+proyecto. «Externo a la orquestación documental» no significa ajeno a MAS.
+Las raíces MAS .sdd y .release se trasladan a .mas/sdd y .mas/release.
+Conserva graphify-out y preserva cualquier raíz realmente ajena pasando
+--exclude-domain NOMBRE a inspect y apply para continuar con las demás.
+Ejecuta inspect con respaldo y apply con el ID del plan sin pedir otra
+confirmación para un traslado seguro.
+No fuerces colisiones ni riesgos reales. Tras verificar el traslado, carga
+docs/extra-tools/migracion-mas/refactorizacion.md del mismo tag y aplica sus
+instrucciones con el mapa del registro o, si no hay registro, con un mapa
+manual verificado. Conserva el respaldo e informa el resultado; si quedan
+pendientes, incluye un prompt de reparación.
 ```
 
 ## Qué agente elegir

@@ -43,8 +43,10 @@ no solicitados. Conserva los gates de escritura y del bloque gestionado de `AGEN
 | `.mas/quality/` | `code-quality` | Assurance recomendado |
 | `.mas/security/` | `security` | Assurance recomendado |
 
-`.mas/sdd/`, `.mas/release/` y `graphify-out/` pertenecen a otros workflows. Se pueden
-leer como contexto, pero esta skill nunca los crea, sincroniza ni modifica.
+`.mas/sdd/` y `.mas/release/` pertenecen a MAS; sus responsables son `sdd` y
+`git-release-manager`, respectivamente. `graphify-out/` es ajeno a MAS.
+Esta skill solo puede leer estas carpetas como contexto; nunca las crea,
+sincroniza ni modifica.
 
 El core se ejecuta localmente: carga `architecture` o `project-navigator` bajo
 demanda, sin handoff para consultas ni mantenimiento core. Conserva ambas skills

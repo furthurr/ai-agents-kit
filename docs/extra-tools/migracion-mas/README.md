@@ -14,9 +14,9 @@ Runtime mínimo: **Python 3.10**, sin paquetes adicionales. Usa `python` o el no
 que tenga ese intérprete en tu equipo. El script trabaja en la raíz del proyecto
 actual y no necesita red ni privilegios elevados.
 
-1. Abre la [release v5.0.1](https://github.com/furthurr/ai-agents-kit/releases/tag/v5.0.1)
+1. Abre la [release v5.0.6](https://github.com/furthurr/ai-agents-kit/releases/tag/v5.0.6)
    e identifica el commit al que apunta su tag. Descarga el
-   [script fijado a v5.0.1](https://raw.githubusercontent.com/furthurr/ai-agents-kit/v5.0.1/docs/extra-tools/migracion-mas/migrar.py)
+   [script fijado a v5.0.6](https://raw.githubusercontent.com/furthurr/ai-agents-kit/v5.0.6/docs/extra-tools/migracion-mas/migrar.py)
    y revisa su contenido. El tag fija la guía y el script de este procedimiento.
 2. Calcula el SHA-256 sin ejecutar el script y compáralo con el publicado en la release:
 
@@ -27,96 +27,70 @@ actual y no necesita red ni privilegios elevados.
    Si falta el tag, el commit, el hash publicado o la coincidencia exacta, no
    ejecutes la descarga. Tampoco uses copias descargadas desde ramas mutables.
 
-## Inspeccionar y aplicar
+## Fase 1: traslado verificado
 
-Cierra editores, sincronizadores y otros procesos que puedan escribir en el
-proyecto mientras lo migras. Desde su raíz, ejecuta:
+Cierra otros procesos que escriban en el proyecto. Crea y verifica un respaldo
+completo fuera de su raíz, conservando cambios locales y archivos no
+versionados. Mantén la copia local y protegida.
 
-```text
-python "<RUTA_AL_SCRIPT>/migrar.py" inspect
-```
+Antes de ejecutar, verifica la pertenencia de cada raíz por sus artefactos
+y el contexto del proyecto (por ejemplo, su historial o quién la generó).
+«Externo a la orquestación documental» describe el alcance del orquestador:
+`.sdd` y `.release` de MAS son responsabilidad de `sdd` y `git-release-manager`
+y se trasladan a `.mas/sdd` y `.mas/release`, respectivamente. `graphify-out/`
+es ajeno a MAS y se conserva en su sitio.
 
-La inspección lista las raíces antiguas, destinos, enlaces afectados y bloqueos
-sin escribir. El script exige señales de pertenencia a MAS: por ejemplo, los
-índices de Navigator, un README con la estructura del especialista, el tablero
-de Quality/Security, una spec SDD reconocible o las convenciones de Release.
-Un nombre de carpeta o un README genérico no bastan.
-
-Para incluir enlaces entrantes de guías ordinarias, añade `--include RUTA.md`
-por cada archivo Markdown que hayas revisado y autorizado expresamente. El
-README y `AGENTS.md` raíz también requieren esa opción si hay que ajustar sus
-enlaces. Por ejemplo, si el diagnóstico señala `README.md` y `docs/guia.md`:
+Desde la raíz del proyecto, ejecuta:
 
 ```text
-python "<RUTA_AL_SCRIPT>/migrar.py" inspect --include README.md --include docs/guia.md
+python "<RUTA_AL_SCRIPT>/migrar.py" inspect --backup "<RUTA_AL_RESPALDO>"
+python "<RUTA_AL_SCRIPT>/migrar.py" apply --backup "<RUTA_AL_RESPALDO>" --confirm "<ID_DEL_PLAN>"
 ```
 
-Copia las raíces indicadas **completas** y los Markdown que cambiarían fuera de
-ellas a una carpeta separada del proyecto, conservando las rutas relativas.
-Incluye archivos ocultos del dominio, cambios locales y archivos no versionados.
-Un commit o un diff por sí solos no son un respaldo. Vuelve a inspeccionar con
-los mismos `--include` y el respaldo ya creado:
+El script reconoce las raíces MAS, compara sus inventarios y huellas con
+el respaldo, emite un ID de plan y mueve los árboles sin reemplazar destinos.
+El ID revalida el plan, no es una confirmación adicional si el usuario ya pidió
+migrar. Conserva archivos regulares, marcadores .gitkeep, recursos y directorios
+vacíos, sin interpretar ni reescribir su contenido.
 
-```text
-python "<RUTA_AL_SCRIPT>/migrar.py" inspect --backup "<RUTA_AL_RESPALDO>" --include README.md --include docs/guia.md
-```
+Para `.sdd`, el script reconoce en `specs/<ruta-spec>/` requisitos
+(`requirements.md` o `bugfix.md`), diseño y tareas de una misma spec
+(`verification.md` puede aparecer al cierre), o un `spec.md` con la declaración
+`Modo SDD: tiny`. Estas señales estructurales complementan la comprobación de
+procedencia: una mención de MAS, por sí sola, no la acredita. No hace falta
+activar `.sdd` con un flag. Si confirmas que una raíz es ajena, usa
+`--exclude-domain NOMBRE` en ambos comandos y traslada el resto. Una referencia
+antigua que el agente pueda corregir no justifica excluir la raíz.
 
-El script compara inventarios y SHA-256 de los archivos afectados. Si el resultado
-es aplicable, muestra un identificador del plan. Revisa el diagnóstico; si usas
-un asistente, pídele que espere tu **autorización expresa** antes de aplicar.
-Si decides aplicar, usa las mismas opciones con el identificador recién revisado:
+El script se detiene ante colisiones, pérdida de integridad, enlaces
+simbólicos/duros, montajes ajenos, material sensible, configuración de host
+dentro de una raíz o propiedad no reconocida. Si se puede preservar la raíz
+problemática sin afectar las demás, vuelve a inspeccionar excluyéndola.
+No fusiones ni sobrescribas árboles.
 
-```text
-python "<RUTA_AL_SCRIPT>/migrar.py" apply --backup "<RUTA_AL_RESPALDO>" --include README.md --include docs/guia.md --confirm "<ID_DEL_PLAN>"
-```
+## Fase 2: refactorización
 
-`apply` revalida el plan y el respaldo antes de escribir. Mueve directorios sin
-reemplazar destinos y solo cambia destinos de enlaces inequívocos en Markdown
-autorizado. Verifica los destinos y los bytes esperados antes de cerrar. Consulta
-`.mas/migracion-4x.jsonl` para ver los movimientos y ediciones completados; guarda
-el respaldo hasta comprobar el resultado.
+Una vez verificado el traslado, carga la
+[guía de refactorización](refactorizacion.md) de este mismo tag.
+El registro `.mas/migracion-4x.jsonl` contiene el estado `traslado_completo`,
+el respaldo local y el mapa origen/destino. Si no hay registro tras un traslado
+manual, usa el mapa manual verificado junto con el respaldo. El asistente
+analiza las referencias en contexto, corrige las verificables y reporta las
+excepciones. No repitas el traslado porque una referencia sea difícil de corregir.
 
-### Límites del diagnóstico
+## Recuperación
 
-- Se comprueban enlaces relativos entrantes y salientes de Markdown UTF-8. Se
-  ajustan enlaces, imágenes y definiciones de referencia simples, conservando
-  consultas y fragmentos. Se verifican rutas locales; los identificadores de
-  ancla dependen del renderizador y se conservan tal como estaban.
-- No se reescriben texto plano, ejemplos de código, JSON/YAML ni archivos de
-  configuración, ni se traducen URLs web. Una sintaxis ambigua relevante
-  (HTML, destinos complejos, rutas absolutas al mover un documento, etc.) se
-  deriva a revisión manual, con el archivo y línea. Revisa manualmente otras
-  referencias a las rutas antiguas, como scripts e índices con rutas en texto.
-- Las raíces ambiguas, los árboles con código o archivos no reconocidos, los
-  enlaces simbólicos/junctions, alias de ruta y puntos de montaje incompatibles
-  pueden bloquear la utilidad. No se ignoran destinos en conflicto ni se mezclan
-  árboles. No uses `apply` mientras otro proceso pueda cambiar los archivos.
+Si el traslado falla, conserva el respaldo y revisa el árbol real y el
+registro. Un movimiento puede haber ocurrido justo antes de registrarse;
+no reanudes ni fusiones automáticamente. Si .mas ya existe sin un registro
+válido o convive con raíces antiguas no excluidas, primero resuelve la
+colisión. Si no se pudo crear ningún destino, comprueba el estado
+antes de retirar únicamente un directorio nuevo vacío y reintentar.
 
-## Procedimiento manual y recuperación
-
-Si no dispones del runtime, el sistema no admite un traslado sin reemplazo o
-hay un bloqueo, usa estos pasos directamente. Si interviene un asistente, debe
-mostrar diagnóstico y corrección propuesta, y esperar aprobación antes de
-modificar archivos. No hace falta crear otro migrador.
-
-1. En la raíz, identifica solo los dominios que puedas atribuir a MAS por sus
-   artefactos. La correspondencia es `.navigator` → `.mas/navigator`,
-   `.architecture` → `.mas/architecture`, `.data` → `.mas/data`, `.design` →
-   `.mas/design`, `.quality` → `.mas/quality`, `.security` → `.mas/security`,
-   `.sdd` → `.mas/sdd` y `.release` → `.mas/release`.
-2. Comprueba cada origen y destino: sin alias de mayúsculas, enlaces/junctions,
-   otros volúmenes ni colisiones. Prepara una copia recuperable con rutas
-   relativas y verifica archivos, incluidos los no versionados y cambios locales.
-   Localiza los Markdown que enlazan a las raíces y revisa las rutas relativas
-   salientes de cada documento que se movería. Anota los ajustes exactos y su alcance.
-3. Si coexisten `.mas/` y raíces antiguas, o el registro no termina con estado
-   `completa`, para. Contrasta el registro, el árbol real y el respaldo: un
-   movimiento puede haber ocurrido justo antes de que se registrara. Distingue
-   qué se movió o editó, qué falta y qué cambió después. Propón restaurar solo lo
-   aprobado desde el respaldo, o completar manualmente los movimientos que no
-   tengan conflicto. No sobrescribas ni fusiones árboles de forma automática.
-4. Tras aprobar el plan, mueve exclusivamente los dominios reconocidos que no
-   tengan destino y ajusta solo los enlaces Markdown revisados. Anota cada
-   movimiento. Comprueba al final que los destinos existen, su contenido coincide
-   con el respaldo salvo los ajustes aprobados y los enlaces siguen apuntando al
-   mismo contenido. Conserva el respaldo hasta completar esa comprobación.
+Si Python o el sistema de archivos no permiten el traslado seguro,
+un procedimiento manual puede mover las mismas raíces verificadas, sin
+reemplazar destinos y anotando cada operación en un mapa origen/destino con
+las exclusiones. Conserva el respaldo, verifica el mapa y los bytes, y
+sigue la guía de refactorización. Solicita una
+decisión solo ante un riesgo material que no puedas resolver sin alterar
+datos o alcance.

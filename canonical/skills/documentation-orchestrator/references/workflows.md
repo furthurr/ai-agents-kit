@@ -103,9 +103,10 @@ verificable: commit de producto → sync documental → commit documental → ch
 ### `status`
 
 - Solo lectura y cero persistencia.
-- Informa core, condicionales, assurance y contexto externo existente.
-- Las carpetas externas (`.mas/sdd/`, `.mas/release/`, `graphify-out/`) se listan solo si
-  afectan la consulta; no se juzgan como documentacion gestionada.
+- Informa core, condicionales, assurance y contexto pertinente.
+- Lista `.mas/sdd/` (MAS, `sdd`), `.mas/release/` (MAS, `git-release-manager`) y
+  `graphify-out/` (ajeno a MAS) solo si afectan la consulta; no evalúes su
+  frescura como documentación gestionada por el orquestador.
 - Recomienda el siguiente modo minimo suficiente.
 
 ### Gestión del bloque documental en `AGENTS.md`
@@ -126,8 +127,9 @@ sobrescribe.
   desde carpetas, READMEs y contratos realmente verificados. Describe propósito,
   puntos de entrada, responsable y cómo distinguir fuentes de verdad de índices
   auxiliares; debe poder usarse sin instalar el MAS. Solo lista carpetas presentes.
-  Si `.mas/sdd/` o `.mas/release/` están presentes, identifícalas como workflows externos a
-  este orquestador, sin sincronizarlas.
+  Si `.mas/sdd/` o `.mas/release/` están presentes, indica que pertenecen a MAS,
+  que sus responsables son `sdd` y `git-release-manager`, respectivamente, y
+  que el orquestador documental no las crea, sincroniza ni modifica.
 - Gestiona únicamente el bloque entre `<!-- ai-agents-kit:documentation:start -->`
   y `<!-- ai-agents-kit:documentation:end -->` en el `AGENTS.md` raíz:
   - Si falta el archivo, créalo con un único bloque gestionado.

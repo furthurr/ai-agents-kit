@@ -205,7 +205,25 @@ class DocumentationCoreContract(unittest.TestCase):
                      "plan global",
                      "solo lectura",
                      "fuentes de verdad",
-                     "sin instalar el MAS")
+                     "sin instalar el MAS",
+                     "indica que pertenecen a MAS",
+                     "sus responsables son `sdd` y `git-release-manager`",
+                     "el orquestador documental no las crea, sincroniza ni modifica")
+        self.require(skill, "`.mas/sdd/` y `.mas/release/` pertenecen a MAS",
+                     "sus responsables son `sdd` y `git-release-manager`",
+                     "`graphify-out/` es ajeno a MAS",
+                     "nunca las crea, sincroniza ni modifica")
+        self.require(workflow, "`.mas/sdd/` (MAS, `sdd`)",
+                     "`.mas/release/` (MAS, `git-release-manager`)",
+                     "`graphify-out/` (ajeno a MAS)")
+
+    def test_migration_refactoring_preserves_domain_ownership(self):
+        guide = read(ROOT / "docs/extra-tools/migracion-mas/refactorizacion.md")
+        self.require(guide, "si no hay registro, un mapa manual verificado junto con el respaldo",
+                     "En el `README.md` y `AGENTS.md` raíz, corrige las frases",
+                     "SDD pertenece a MAS, es responsabilidad del agente `sdd`",
+                     "Release pertenece a MAS, es responsabilidad del agente `git-release-manager`",
+                     "orquestador documental no lo sincroniza ni modifica")
 
     def test_agents_md_is_an_explicit_execution_and_close_step(self):
         agent = read(ROOT / "canonical/agents/documentation-orchestrator.md")

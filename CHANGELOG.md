@@ -3,6 +3,19 @@
 Historial de cambios de MAS (Multi-Agent System). Las versiones siguen SemVer y
 los tags usan el formato `vX.Y.Z`.
 
+## [5.0.6] - 2026-12-29
+
+- Simplificar la migración opt-in: preservar archivos regulares sin filtrar por
+  extensión, incluyendo marcadores vacíos; conservar las comprobaciones de integridad.
+- Separar el traslado verificado del análisis de referencias: el agente carga
+  una guía de refactorización al terminar, sin que el script edite contenidos.
+- Trasladar las raíces SDD y Release de MAS a `.mas/`; preservar raíces
+  ajenas con `--exclude-domain` sin detener los demás traslados.
+- Aclarar en la documentación y en los seis hosts que SDD y Release son
+  dominios MAS a cargo de sus agentes. Mantener sus roles y permisos.
+- Bloquear archivos de credenciales por nombre antes de leerlos y admitir un
+  mapa manual verificado con respaldo para la refactorización sin diario.
+
 ## [5.0.5] - 2026-12-29
 
 - Aclarar que actualizar MAS sustituye los agentes y skills gestionados por

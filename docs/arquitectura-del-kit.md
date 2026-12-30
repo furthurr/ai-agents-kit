@@ -279,8 +279,9 @@ delegación nativa esté comprobada en todos los hosts.
   o evidencia y no emite handoffs a agentes retirados.
 - El agente no crea `.documentation/`; el estado permanece en los READMEs y
   artefactos ya definidos por cada especialista.
-- SDD, Release Management y Graphify son workflows externos de solo lectura para
-  este agente.
+- `.mas/sdd/` y `.mas/release/` pertenecen a MAS y son responsabilidad de `sdd`
+  y `git-release-manager`, respectivamente. Esas carpetas y `graphify-out/`
+  (ajeno a MAS) son solo contexto de lectura para el orquestador.
 - Ningún agente recomienda niveles o cambios de modelo y ningún adapter permite
   seleccionar el modelo del host. SDD emite una sola clasificación de nivel de
   feature después de analizar el alcance definido; no es una recomendación LLM.
