@@ -214,7 +214,15 @@ class MigrationTests(unittest.TestCase):
             with self.subTest(name=name):
                 relative = f".data/nested/{name}"
                 self.write(relative, "synthetic placeholder")
-                with patch.object(Path, "open", side_effect=AssertionError("No se deben abrir credenciales")):
+                sensitive = self.project / relative
+                original_open = Path.open
+
+                def guarded_open(path, *args, **kwargs):
+                    if path == sensitive:
+                        raise AssertionError("No se deben abrir credenciales")
+                    return original_open(path, *args, **kwargs)
+
+                with patch.object(Path, "open", autospec=True, side_effect=guarded_open):
                     with self.assertRaisesRegex(migrar.Blocked, "material sensible"):
                         migrar.inspect(self.project, [".data"])
                 self.assertIn("material sensible", self.cli("inspect", success=False))
