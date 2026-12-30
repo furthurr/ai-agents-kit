@@ -8,9 +8,12 @@ compartido para [GitHub Copilot](https://github.com/features/copilot),
 [Claude Code](https://code.claude.com/), [Pi](https://pi.dev),
 [Google Antigravity](https://antigravity.google/) y [Codex](https://developers.openai.com/codex/skills/) (roles como skills; no subagentes independientes).
 
-## Instalación con tu IA
+## Instalación y actualización con tu IA
 
-Copia este prompt en el chat de la herramienta donde quieras instalar MAS:
+Selecciona el agente de ejecución predeterminado del host (por ejemplo,
+Build en OpenCode), no un agente MAS ni una skill de rol `$mas-*` en Codex.
+
+Copia este prompt en el chat de la herramienta donde quieras instalar o actualizar MAS:
 
 ```text
 Instala o actualiza MAS solo en el host actual.
