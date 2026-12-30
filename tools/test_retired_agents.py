@@ -192,6 +192,8 @@ class MigrationTests(unittest.TestCase):
     def test_wrappers_reject_unsafe_copy_targets_before_writes(self):
         for platform in test_install.PLATFORMS:
             for defect in ("skills-root-link", "skill-link", "nested-reference-link", "reference-file-link", "current-agent-link", "backup-file", "backup-parent-file"):
+                if platform == "codex" and defect == "current-agent-link":
+                    continue  # Codex copies only skills; agent paths are not copy targets.
                 with self.subTest(platform=platform, defect=defect), tempfile.TemporaryDirectory() as temporary:
                     base = Path(temporary).resolve()
                     repo = test_install.build_repo(base)
@@ -199,7 +201,11 @@ class MigrationTests(unittest.TestCase):
                     home.mkdir()
                     skills, agents = test_install.installed_paths(home, platform)
                     agents.mkdir(parents=True)
-                    entry = next(e for e in self.catalog if e["platform"] == platform and e["id"] == "architecture")
+                    skills.parent.mkdir(parents=True, exist_ok=True)
+                    # Codex is a new host with no retired MAS agents. A similarly
+                    # named personal subagent must also survive blocked writes.
+                    entry = next((e for e in self.catalog if e["platform"] == platform and e["id"] == "architecture"),
+                                 {"filename": "architecture.toml"})
                     candidate = agents / entry["filename"]
                     candidate.write_bytes(b"original retired custom")
                     outside = base / "outside"
@@ -223,7 +229,7 @@ class MigrationTests(unittest.TestCase):
                         name = test_install.agent_filenames(platform, ["documentation-orchestrator"])[0]
                         (agents / name).symlink_to(sentinel)
                     else:
-                        backup = home / ".ai-agents-kit-retired-backups"
+                        backup = home / (".codex-kit-backup" if platform == "codex" else ".ai-agents-kit-retired-backups")
                         backup.write_bytes(b"not a directory")
                         if defect == "backup-parent-file":
                             # Exercise an existing non-directory parent as well.
@@ -231,7 +237,8 @@ class MigrationTests(unittest.TestCase):
                             backup.mkdir()
                             (backup / "blocked").write_bytes(b"not a directory")
                             script = repo / f"scripts/install/{platform}.sh"
-                            script.write_text(script.read_text().replace('$HOME/.ai-agents-kit-retired-backups', '$HOME/.ai-agents-kit-retired-backups/blocked/child'))
+                            backup_arg = '$HOME/.codex-kit-backup' if platform == "codex" else '$HOME/.ai-agents-kit-retired-backups'
+                            script.write_text(script.read_text().replace(backup_arg, backup_arg + '/blocked/child'))
                     before_home = [(str(p), p.lstat().st_mtime_ns) for p in home.rglob("*")]
                     before_outside = [(str(p), hashlib.sha256(p.read_bytes()).hexdigest()) for p in outside.rglob("*") if p.is_file()]
                     result = test_install.run_installer(repo, home, platform, "--migrate-retired-agents", "--force")
@@ -324,7 +331,7 @@ class MigrationTests(unittest.TestCase):
             migration.approvals_from_args(paths, hashes[:1], [self.dest], "claude")
 
     def test_real_wrappers_opt_in_force_dry_run_and_invalid_flags(self):
-        for platform in test_install.PLATFORMS:
+        for platform in (p for p in test_install.PLATFORMS if p in migration.PLATFORMS):
             with self.subTest(platform=platform), tempfile.TemporaryDirectory() as temporary:
                 base = Path(temporary).resolve()
                 repo = test_install.build_repo(base)

@@ -3,6 +3,18 @@
 Historial de cambios de MAS (Multi-Agent System). Las versiones siguen SemVer y
 los tags usan el formato `vX.Y.Z`.
 
+## [5.1.0] - 2026-12-30
+
+- Añadir Codex: once skills de dominio y cinco skills de rol generadas desde el canonical. Los TOML son experimentales; la interfaz de rol se ejecuta en una sola sesión.
+- Mantener el contenido canónico y los artefactos de las seis plataformas
+  anteriores sin cambios; documentar los permisos del host Codex.
+- Añadir instaladores y backup/importación para perfiles Codex, limitados a las
+  dieciséis skills. Invocación explícita mediante `mas-*`; los TOML
+  experimentales no se instalan ni se importan.
+- Aclarar el flujo de migración: agente de ejecución nativo del host, código en
+  solo lectura como fuente de verdad, actualización únicamente documental y
+  prompt de reparación copiable en el informe y la respuesta final.
+
 ## [5.0.7] - 2026-12-30
 
 - Reconocer variantes históricas de índices de documentación MAS sin exigir

@@ -77,6 +77,36 @@ def frontmatter(data: dict[str, Any]) -> str:
     return "---\n" + "\n".join(yaml_value(data)) + "\n---\n\n"
 
 
+def agent_document(platform: str, metadata: dict[str, Any], body: str) -> str:
+    if platform != "codex":
+        return frontmatter(metadata) + body
+    # Codex reads standalone TOML with the canonical Markdown as instructions.
+    # A multiline literal preserves Markdown and keeps generated artifacts readable.
+    # Fall back to a JSON-quoted TOML basic string if its delimiter is present.
+    fields = "\n".join(f"{name} = {json.dumps(metadata[name], ensure_ascii=False)}"
+                       for name in ("name", "description"))
+    delimiter = "'" * 3
+    if delimiter in body or body.startswith("\n"):
+        instructions = json.dumps(body, ensure_ascii=False)
+    else:
+        instructions = delimiter + "\n" + body + delimiter
+    return fields + "\ndeveloper_instructions = " + instructions + "\n"
+
+
+def platform_skills(manifest: dict[str, Any], platform: str) -> list[str]:
+    return manifest["skills"] + ([f"mas-{agent}" for agent in manifest["agents"]] if platform == "codex" else [])
+
+
+def codex_role_skill(agent_id: str, description: str, body: str) -> str:
+    return frontmatter({"name": f"mas-{agent_id}", "description":
+        f"Rol MAS {agent_id}. Seleccionar explícitamente. {description}"}) + (
+        "Ejecuta este rol en la sesión actual de Codex. No simules un subagente "
+        "ni cambies automáticamente de rol. Conserva sandbox y aprobaciones del host. "
+        "Para cambiar de rol, inicia otra sesión o selecciona explícitamente otra skill mas-*.\n\n"
+        + body
+    )
+
+
 def substitute(text: str, substitutions: dict[str, str], context: str) -> str:
     for source, target in substitutions.items():
         text = text.replace(source, target)
@@ -99,6 +129,8 @@ def render_platform(manifest: dict[str, Any], platform: str, generated_root: Pat
         adapter_path = platform_dir / "skills" / f"{skill_id}.json"
         adapter = load_json(adapter_path) if adapter_path.exists() else {}
         substitutions = {**global_substitutions, **adapter.get("substitutions", {})}
+        if platform == "codex" and skill_id in {"security", "architecture", "code-quality"}:
+            substitutions["{{sdd_agent}}"] = "$mas-sdd"
         content = substitute(skill.read_text(encoding="utf-8"), substitutions, f"{platform} skill {skill_id}")
         destination_dir = output / "skills" / skill_id
         shutil.copytree(skill_dir, destination_dir)
@@ -119,7 +151,20 @@ def render_platform(manifest: dict[str, Any], platform: str, generated_root: Pat
             )
         destination.parent.mkdir(parents=True, exist_ok=True)
         suffix = adapter.get("body_suffix", "")
-        destination.write_text(frontmatter(adapter["frontmatter"]) + body + suffix, encoding="utf-8")
+        destination.write_text(agent_document(platform, adapter["frontmatter"], body + suffix), encoding="utf-8")
+        if platform == "codex":
+            role = output / "skills" / f"mas-{agent_id}" / "SKILL.md"
+            if role.parent.exists():
+                raise ValueError(f"Colisión de skill Codex: {role.parent.name}")
+            role.parent.mkdir(parents=True)
+            role_body = substitute(agent.read_text(encoding="utf-8"), {**substitutions, "{{sdd_agent}}": "$mas-sdd"}, f"{platform} role {agent_id}")
+            role.write_text(codex_role_skill(agent_id, adapter["frontmatter"]["description"], role_body), encoding="utf-8")
+            policy = role.parent / "agents" / "openai.yaml"
+            policy.parent.mkdir()
+            policy.write_text(
+                f'interface:\n  display_name: "MAS {agent_id}"\n'
+                '  short_description: "Selecciona el rol MAS"\n'
+                'policy:\n  allow_implicit_invocation: false\n', encoding="utf-8")
 
 
 def render(generated_root: Path | None = None) -> int:

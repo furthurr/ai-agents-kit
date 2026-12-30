@@ -14,9 +14,9 @@ Runtime mínimo: **Python 3.10**, sin paquetes adicionales. Usa `python` o el no
 que tenga ese intérprete en tu equipo. El script trabaja en la raíz del proyecto
 actual y no necesita red ni privilegios elevados.
 
-1. Abre la [release v5.0.7](https://github.com/furthurr/ai-agents-kit/releases/tag/v5.0.7)
+1. Abre la [release v5.1.0](https://github.com/furthurr/ai-agents-kit/releases/tag/v5.1.0)
    e identifica el commit al que apunta su tag. Descarga el
-   [script fijado a v5.0.7](https://raw.githubusercontent.com/furthurr/ai-agents-kit/v5.0.7/docs/extra-tools/migracion-mas/migrar.py)
+   [script fijado a v5.1.0](https://raw.githubusercontent.com/furthurr/ai-agents-kit/v5.1.0/docs/extra-tools/migracion-mas/migrar.py)
    y revisa su contenido. El tag fija la guía y el script de este procedimiento.
 2. Calcula el SHA-256 sin ejecutar el script y compáralo con el publicado en la release:
 
@@ -77,8 +77,10 @@ Una vez verificado el traslado, carga la
 El registro `.mas/migracion-4x.jsonl` contiene el estado `traslado_completo`,
 el respaldo local y el mapa origen/destino. Si no hay registro tras un traslado
 manual, usa el mapa manual verificado junto con el respaldo. El asistente
-analiza las referencias en contexto, corrige las verificables y reporta las
-excepciones. Guarda el cierre en `.mas/informe-migracion-4x.md` y actualiza
+analiza las referencias en contexto, corrige las documentales verificables y
+actualiza solo documentación pertinente conforme al código actual, fuente de
+verdad. El código, sus comentarios, tests, scripts, CI y configuración funcional
+son de solo lectura; reporta las referencias que requieran cambios allí. Guarda el cierre en `.mas/informe-migracion-4x.md` y actualiza
 el registro existente según la guía. No repitas el traslado porque una
 referencia sea difícil de corregir.
 

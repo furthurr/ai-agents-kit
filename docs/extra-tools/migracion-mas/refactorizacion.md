@@ -6,6 +6,15 @@ un mapa manual verificado junto con el respaldo. Si el registro ya indica
 `traslado_completo_con_pendientes` o `completa`, contrasta el cierre con el
 reporte y retoma solo pendientes o discrepancias. No vuelvas a mover carpetas.
 
+**Alcance documental:** el código existente es la fuente de verdad. Léelo en
+solo lectura para contrastar documentación y actualizarla cuando corresponda
+con evidencia verificable. No modifiques código de producto (ni comentarios en
+él), tests, scripts, CI, configuración funcional ni lógica de negocio para
+hacerlos coincidir con documentos antiguos. Conserva especificaciones SDD,
+decisiones históricas y límites de cada rol; distingue planes de hechos
+implementados. Reporta las referencias que requieran modificar archivos no
+documentales, sin ejecutarlas. No inventes información ni regeneres todo.
+
 1. Lee el mapa origen/destino (entradas `movido` del registro o mapa manual)
    y las exclusiones. Verifica los destinos y el respaldo completo. Para el
    mapa manual, confirma que los orígenes trasladados ya no existen y que el
@@ -18,9 +27,11 @@ reporte y retoma solo pendientes o discrepancias. No vuelvas a mover carpetas.
    ubicación anterior y actual. No confundas nombres similares, URLs, ejemplos
    históricos ni carpetas de otros workflows. No recorras secretos, caches,
    enlaces fuera del proyecto ni repositorios ajenos.
-3. Antes de editar cada archivo, comprueba su versión original en el respaldo.
-   Actualiza las referencias inequívocas con el mapa, mantén el contenido y
-   comportamiento que no corresponde a MAS y no amplíes permisos del host.
+3. Antes de editar cada archivo documental, comprueba su versión original en el
+   respaldo. Actualiza las referencias inequívocas con el mapa y corrige la
+   documentación desactualizada que puedas acreditar con el código actual.
+   No modifiques archivos no documentales; registra sus referencias pendientes.
+   Mantén el contenido ajeno a MAS y no amplíes permisos del host.
    En el `README.md` y `AGENTS.md` raíz, corrige las frases de las raíces
    trasladadas que las llamen «workflow externo» o den a entender que son
    ajenas. Para `.mas/sdd/`, indica: «SDD pertenece a MAS, es responsabilidad
@@ -46,7 +57,22 @@ reporte y retoma solo pendientes o discrepancias. No vuelvas a mover carpetas.
    Escribe «Ninguno» donde corresponda.
    Si queda un pendiente real, incluye un
    prompt copiable para resolverlo con el mapa y el respaldo, sin repetir la
-   migración. Si no quedan pendientes, no generes otro prompt.
+   migración. Incluye explícitamente: «Actualiza únicamente la documentación
+   pertinente con evidencia del código actual; el código es la fuente de
+   verdad. No modifiques código de producto, comentarios en código, tests,
+   scripts, CI, lógica de negocio ni configuración funcional. Reporta las
+   referencias que requieran cambios fuera de documentación». Si no quedan
+   pendientes, no generes otro prompt.
+   Cuando haya pendientes, bajo `## Pendientes` escribe «Ejecuta el prompt de
+   reparación con el agente de ejecución predeterminado del host, no con los
+   agentes MAS ni las skills de rol de Codex». Identifica el host actual y
+   nombra su agente nativo si lo conoces con certeza (Build solo en OpenCode).
+   Si no tiene un selector o no conoces su nombre, indica usar una sesión
+   normal de ejecución del host; no inventes nombres.
+   Presenta inmediatamente después el prompt completo en un bloque Markdown
+   copiable de texto (```text). En la respuesta final visible del host, muestra
+   la misma indicación y el mismo bloque completo de texto, sin obligar al
+   usuario a abrir el informe. Si no hay pendientes, omite ambos bloques.
    Si existe un reporte previo, actualízalo solo si corresponde al mismo
    traslado; no sobrescribas contenido ajeno.
 6. Tras guardar y verificar el reporte, si existe el registro de traslado válido

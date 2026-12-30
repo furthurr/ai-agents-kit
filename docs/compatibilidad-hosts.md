@@ -18,6 +18,8 @@ completo del host.
 | `claude` | Claude Code | 2.1+ | 2.1.322 | `~/.claude/skills/` + `~/.claude/agents/*.md` | `user-invocable` no es un campo de subagente de Claude Code y se ignora; en VS Code sirve para ocultar la copia Claude del selector. No impide cargar el agente. |
 | `pi` | Pi | 0.99+ | 0.99.2 y 1.5.2 | `~/.pi/agent/skills/` + `~/.pi/agent/prompts/*.md` | Las rutas, `argument-hint` y `$ARGUMENTS` se mantienen en 1.x. Los agentes son prompt templates: no crean subagentes aislados ni permisos por rol. |
 | `antigravity` | Google Antigravity App / CLI | 2.31+ | 2.31.0 | `~/.gemini/config/skills/` + `~/.gemini/config/agents/*.md` | App y CLI leen la ruta compartida. El CLI también lee `~/.gemini/antigravity-cli/skills/` y `~/.gemini/skills/` con prioridad; evita duplicar nombres si usas esas rutas. |
+| `codex` | Codex CLI | CLI con skills | 0.180.0, laboratorio; roles como skills, TOML experimental | `~/.agents/skills/` (16 skills; TOML experimental no instalado) | Sandbox y aprobaciones de la sesión; el instalador no cambia configuración. |
+
 
 ## Kiro: V2, V3 y compatibilidad
 

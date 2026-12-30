@@ -18,7 +18,7 @@ import uuid
 CATALOG = Path(__file__).with_name("retired_agents.json")
 PLATFORMS = {"copilot", "opencode", "kiro", "claude", "pi", "antigravity"}
 IDS = {"architecture", "project-navigator", "data-api", "ui-design"}
-SCANNED_NAMES = {".agents", ".claude", ".github", ".kiro", ".pi", ".gemini", ".copilot", ".opencode"}
+SCANNED_NAMES = {".agents", ".claude", ".github", ".kiro", ".pi", ".gemini", ".copilot", ".opencode", ".codex"}
 
 
 def digest(data: bytes) -> str:
@@ -111,7 +111,7 @@ def validate_backup(backup: Path, destinations: list[Path]) -> Path:
         root = safe_path(destination).parent
         if backup == root or root in backup.parents or backup in root.parents:
             raise OSError(f"backup solapa árbol activo: {root}")
-    configured = [Path(os.environ[variable]) for variable in ("CLAUDE_CONFIG_DIR", "PI_CODING_AGENT_DIR") if os.environ.get(variable)]
+    configured = [Path(os.environ[variable]) for variable in ("CLAUDE_CONFIG_DIR", "PI_CODING_AGENT_DIR", "CODEX_HOME") if os.environ.get(variable)]
     if os.environ.get("XDG_CONFIG_HOME"):
         configured.append(Path(os.environ["XDG_CONFIG_HOME"]) / "opencode")
     for root in configured:
@@ -209,6 +209,11 @@ def remove_verified(path: Path, expected_identity: tuple) -> None:
 
 
 def migrate(platform: str, destinations: list[Path], backup_root: Path, *, approvals: dict[str, str] | None = None, dry_run: bool = False) -> int:
+    if platform == "codex":
+        if approvals:
+            raise ValueError("Codex no tiene agentes MAS retirados")
+        print("Codex no tiene agentes MAS retirados; no se elimina ningún archivo.")
+        return 0
     if platform not in PLATFORMS:
         raise ValueError(f"plataforma desconocida: {platform}")
     entries = [e for e in load_catalog() if e["platform"] == platform]

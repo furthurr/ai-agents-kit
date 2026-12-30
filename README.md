@@ -5,8 +5,8 @@
 Cinco **agentes especializados** y once **skills** con contexto de proyecto
 compartido para [GitHub Copilot](https://github.com/features/copilot),
 [OpenCode](https://opencode.ai), [Kiro](https://kiro.dev),
-[Claude Code](https://code.claude.com/), [Pi](https://pi.dev) y
-[Google Antigravity](https://antigravity.google/).
+[Claude Code](https://code.claude.com/), [Pi](https://pi.dev),
+[Google Antigravity](https://antigravity.google/) y [Codex](https://developers.openai.com/codex/skills/) (roles como skills; no subagentes independientes).
 
 ## Instalación con tu IA
 
@@ -30,17 +30,24 @@ o indica cómo recargarlo.
 
 ## Migración opcional de documentación MAS 4.x
 
-Si el proyecto es nuevo o ya usa solo `.mas/`, omite este paso. Si quedan
-rutas de 4.x, usa la [guía de migración](docs/extra-tools/migracion-mas/README.md)
+Si el proyecto es nuevo o ya usa solo `.mas/`, omite este paso.
+
+Selecciona el agente de ejecución predeterminado del host (por ejemplo,
+Build en OpenCode), no el modo de consulta o planeación. No selecciones
+ningún agente MAS: `developer`, `documentation-orchestrator`, `code-review`,
+`sdd` ni `git-release-manager`. En Codex, tampoco invoques las skills de rol
+`$mas-*` para este procedimiento.
+
+Si quedan rutas de 4.x, usa la [guía de migración](docs/extra-tools/migracion-mas/README.md)
 o copia este prompt:
 
 ```text
 Migra la documentación MAS 4.x de la raíz a .mas/.
-Usa la guía y el script fijados a v5.0.7:
-https://github.com/furthurr/ai-agents-kit/blob/v5.0.7/docs/extra-tools/migracion-mas/README.md
-https://raw.githubusercontent.com/furthurr/ai-agents-kit/v5.0.7/docs/extra-tools/migracion-mas/migrar.py
+Usa la guía y el script fijados a v5.1.0:
+https://github.com/furthurr/ai-agents-kit/blob/v5.1.0/docs/extra-tools/migracion-mas/README.md
+https://raw.githubusercontent.com/furthurr/ai-agents-kit/v5.1.0/docs/extra-tools/migracion-mas/migrar.py
 Verifica el commit y SHA-256 publicado en
-https://github.com/furthurr/ai-agents-kit/releases/tag/v5.0.7 antes de ejecutar.
+https://github.com/furthurr/ai-agents-kit/releases/tag/v5.1.0 antes de ejecutar.
 Confirma ausencia de escritores concurrentes y verifica un respaldo completo
 externo, incluidos cambios locales y no versionados.
 Verifica la pertenencia de cada raíz con sus artefactos y el contexto del
@@ -54,7 +61,12 @@ No fuerces colisiones ni riesgos reales. Tras verificar el traslado, carga
 docs/extra-tools/migracion-mas/refactorizacion.md del mismo tag y aplica sus
 instrucciones con el mapa del registro o, si no hay registro, con un mapa
 manual verificado. Conserva el respaldo y guarda el cierre estándar según la
-guía; si quedan pendientes, incluye un prompt de reparación.
+guía; si quedan pendientes, incluye el mismo prompt de reparación en el
+informe y en la respuesta final del host, en un bloque de texto copiable,
+precedido de la indicación de usar el agente de ejecución nativo, no un agente MAS.
+Actualiza la documentación pertinente según el código actual, fuente de verdad.
+No modifiques código, comentarios en código, tests, scripts, CI ni configuración
+funcional; informa las referencias que exijan cambios fuera de documentación.
 ```
 
 ## Qué agente elegir

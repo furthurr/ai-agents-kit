@@ -30,7 +30,7 @@ scripts de instalación/backup. El recorrido oficial es
 los experimentos históricos; los fixtures requeridos siguen bajo `tools/fixtures/`.
 La documentación pública y el branding no son insumos de render.
 
-**Fuera del sistema:** los clientes Copilot, OpenCode, Kiro, Claude Code, Pi y Antigravity,
+**Fuera del sistema:** los clientes Copilot, OpenCode, Kiro, Claude Code, Pi, Antigravity y Codex,
 sus runtimes, permisos de sesión y configuración local del usuario. El kit
 produce y copia archivos para esos hosts; no ejecuta sus funciones como un
 servicio propio (`../../docs/instalacion.md:3-12`).
@@ -58,7 +58,7 @@ documentos (`../../docs/desarrollo.md:129-136`).
 
 ## 1.5 Supuestos y aspectos no demostrados
 
-- El manifiesto enumera seis plataformas, pero esta documentación no implica
+- El manifiesto enumera siete plataformas, pero esta documentación no implica
   que todos los clientes host estén instalados o disponibles en cada entorno.
 - La validación local no equivale a una prueba de compatibilidad ejecutada dentro
   de cada cliente host.

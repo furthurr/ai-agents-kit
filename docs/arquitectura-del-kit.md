@@ -30,6 +30,7 @@ repositorio**.
                              ▼
       ~/.copilot  ·  ~/.config/opencode  ·  ~/.kiro  ·  ~/.claude  ·  ~/.pi/agent
       ~/.gemini/config/{skills,agents} (Antigravity 2.x)
+      ~/.agents/skills (Codex CLI; roles como skills)
 ```
 
 ## Capas y responsabilidades
@@ -51,14 +52,14 @@ Fuente de verdad del inventario:
 {
   "skills": [ "architecture", "code-quality", "..." ],
   "agents": [ "documentation-orchestrator", "code-review", "..." ],
-  "platforms": [ "copilot", "opencode", "kiro", "claude", "pi", "antigravity" ]
+  "platforms": [ "copilot", "opencode", "kiro", "claude", "pi", "antigravity", "codex" ]
 }
 ```
 
 El render itera estas listas. Si falta un agent adapter en una plataforma
 declarada, la validación o el render fallarán según el caso.
-El inventario compartido es de cinco agentes y once skills en seis distribuciones;
-la existencia de artefactos no certifica el comportamiento de los seis hosts.
+El inventario compartido es de cinco agentes y once skills en siete distribuciones;
+la existencia de artefactos no certifica el comportamiento de los siete hosts.
 
 ## Adaptadores
 
@@ -189,8 +190,8 @@ Ejecutar siempre antes de instalar o de commitear cambios de prompts.
 
 ```text
 scripts/
-  install/   copilot|opencode|kiro|claude|pi|antigravity  .sh / .ps1
-  backup/    copilot|opencode|kiro|claude|pi|antigravity  .sh / .ps1
+  install/   copilot|opencode|kiro|claude|pi|antigravity|codex  .sh / .ps1
+  backup/    copilot|opencode|kiro|claude|pi|antigravity|codex  .sh / .ps1
 ```
 
 - **install:** `generated/<p>/` → rutas globales de la tool; backup timestamped
@@ -265,7 +266,7 @@ coordina procedimientos de varios dominios. No depende de APIs de subagentes de
 una plataforma: el core se ejecuta localmente con skills bajo demanda; para otros
 dominios carga la skill aplicable o emite un handoff
 Markdown para continuar con el agente especialista real, nunca ambas. El handoff
-conserva la misma semántica en las seis distribuciones, sin implicar que la
+conserva la misma semántica en las siete distribuciones, sin implicar que la
 delegación nativa esté comprobada en todos los hosts.
 
 ### Límites y autoridad
@@ -307,7 +308,7 @@ actualizado. Una consulta informativa no activa esas aprobaciones.
 Fuentes: `canonical/skills/sdd-spec/references/scope-depth.md`,
 `spec-continuity.md` e `integrity-gate.md` en ese mismo directorio.
 `tools/test_sdd_contract.py` verifica el contrato escrito, casos negativos y
-paridad de las seis distribuciones; [sdd-smoke.md](sdd-smoke.md) registra por
+paridad de las siete distribuciones; [sdd-smoke.md](sdd-smoke.md) registra por
 separado los escenarios runtime pendientes.
 
 `inspect` investiga core sin escribir ni declarar sincronización. Los demás agentes

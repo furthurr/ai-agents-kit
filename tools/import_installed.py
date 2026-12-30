@@ -84,6 +84,8 @@ def main() -> int:
     parser.add_argument("--dry-run", action="store_true")
     arguments = parser.parse_args()
     expected_skills = set(manifest["skills"])
+    if arguments.platform == "codex":
+        expected_skills.update(f"mas-{agent}" for agent in manifest["agents"])
     expected_agents = {
         json.loads((ROOT / "adapters" / arguments.platform / "agents" / f"{agent_id}.json").read_text(encoding="utf-8"))["filename"]
         for agent_id in manifest["agents"]
@@ -93,8 +95,11 @@ def main() -> int:
     copied = 0
     directories: list[Path] = []
     files: list[tuple[Path, bytes, int]] = []
+    sources = [(arguments.skills_dir, expected_skills, "skills")]
+    if arguments.platform != "codex":
+        sources.append((arguments.agents_dir, expected_agents, "agents"))
     try:
-        for source_root, expected, section in ((arguments.skills_dir, expected_skills, "skills"), (arguments.agents_dir, expected_agents, "agents")):
+        for source_root, expected, section in sources:
             requested_root = source_root
             source_root = source_directory(source_root)
             if source_root is None:

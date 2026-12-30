@@ -18,6 +18,7 @@ como el flujo recomendado (`../../docs/instalacion.md:14-22`).
 | Claude Code | `~/.claude/skills/` | `~/.claude/agents/` | `$CLAUDE_CONFIG_DIR` |
 | Pi | `<agent-dir>/skills/` | `<agent-dir>/prompts/` | `$PI_CODING_AGENT_DIR`; default `~/.pi/agent` |
 | Antigravity 2.x | `~/.gemini/config/skills/` | `~/.gemini/config/agents/` | Runtime pendiente de smoke |
+| Codex CLI | `~/.agents/skills/` | No se instalan TOML | Skills de rol; TOML experimental |
 
 Fuente de la matriz y detalles de Pi: `../../docs/instalacion.md:68-88`.
 Los directorios son propiedad del entorno del usuario; el repo no controla el
@@ -65,6 +66,6 @@ opt-in e independiente de la instalación y retirada de agentes.
 En el alcance documentado no aparecen bases de datos, servicios de red,
 orquestadores ni una topología de despliegue server-side. La sección describe
 entrega a entornos locales; no implica un análisis de infraestructura externa ni
-de la configuración interna de los seis hosts. El laboratorio local `.agent-lab/`
+de la configuración interna de los siete hosts. El laboratorio local `.agent-lab/`
 queda fuera de este pipeline de distribución; su runner experimental no convierte
 el kit en un servicio runtime.

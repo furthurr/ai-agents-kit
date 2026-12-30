@@ -1,7 +1,7 @@
 # AI Agents Kit
 
 ## Propósito
-- Qué es: kit con 11 skills, 5 agentes y 6 plataformas MAS para Copilot, OpenCode, Kiro, Claude Code, Pi y Antigravity 2.x (instalación nativa comprobada; smoke de conducta pendiente).
+- Qué es: kit con 11 skills, 5 agentes y 7 plataformas MAS para Copilot, OpenCode, Kiro, Claude Code, Pi y Antigravity 2.x (instalación nativa comprobada; smoke de conducta pendiente) y Codex CLI (skills de rol; TOML experimental).
 - Alcance: define contenido compartido en `canonical/`, diferencias en `adapters/`, artefactos en `generated/` y herramientas/scripts de render e instalación.
 - Fuera de alcance: no es una aplicación runtime; `generated/` es salida del pipeline, no se edita a mano.
 

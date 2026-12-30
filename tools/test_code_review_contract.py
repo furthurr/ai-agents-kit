@@ -117,7 +117,7 @@ class CodeReviewContractTest(unittest.TestCase):
             adapter = json.loads(self.text(f"adapters/{platform}/agents/code-review.json"))
             generated = ROOT / "generated" / platform
             self.assertEqual(
-                len(list((generated / "agents").glob("*.md"))),
+                len([entry for entry in (generated / "agents").iterdir() if entry.is_file()]),
                 len(manifest["agents"]),
             )
             body = self.text(f"generated/{platform}/agents/{adapter['filename']}")

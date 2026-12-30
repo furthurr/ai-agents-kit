@@ -17,7 +17,7 @@ cambiar sus fuentes, adaptadores, renderer o distribución.
 
 - **Qué es el sistema:** repositorio fuente y pipeline para producir e instalar
   skills y agentes del MAS en GitHub Copilot, OpenCode, Kiro, Claude Code, Pi y
-  Antigravity 2.x (instalación nativa comprobada; smoke de conducta pendiente).
+  Antigravity 2.x (instalación nativa comprobada; smoke de conducta pendiente) y Codex CLI (skills de rol; TOML experimental).
   No es una aplicación de usuario ni un servicio runtime propio.
 - **Estilo arquitectónico:** contenido canónico compartido + adaptadores
   declarativos por plataforma + render determinista a artefactos consumibles.
@@ -74,7 +74,7 @@ conversacional de los agentes.
 
 ## Contraste vigente
 
-El manifiesto confirma cinco agentes, once skills y seis plataformas. La entrada
+El manifiesto confirma cinco agentes, once skills y siete plataformas. La entrada
 recomendada usa el ZIP publicado o clone superficial del tag; los prompts de
 instalación y migración documental 4.x son separados. 5.0.2 retiró
 `docs/experimentos/` del paquete y preservó fixtures activos en `tools/fixtures/`.

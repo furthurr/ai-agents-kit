@@ -61,6 +61,7 @@ def test_project_structure() -> None:
         "adapters/claude",
         "adapters/pi",
         "adapters/antigravity",
+        "adapters/codex",
         "generated",
         "generated/copilot",
         "generated/opencode",
@@ -68,6 +69,7 @@ def test_project_structure() -> None:
         "generated/claude",
         "generated/pi",
         "generated/antigravity",
+        "generated/codex",
         "tools",
         "scripts",
         "scripts/install",
@@ -121,7 +123,7 @@ def test_no_root_scripts() -> None:
 def test_scripts_exist() -> None:
     print("\n\033[1m[3] Scripts en nueva ubicación\033[0m")
 
-    platforms = ["copilot", "opencode", "kiro", "claude", "pi", "antigravity"]
+    platforms = ["copilot", "opencode", "kiro", "claude", "pi", "antigravity", "codex"]
     for platform in platforms:
         for ext in ("sh", "ps1"):
             install = ROOT / "scripts" / "install" / f"{platform}.{ext}"
@@ -323,7 +325,7 @@ def test_readme_references() -> None:
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     guide = (ROOT / "docs/instalacion.md").read_text(encoding="utf-8").replace("\\", "/")
     check("](docs/instalacion.md)" in readme, "README enlaza la guía de instalación")
-    for platform in ("copilot", "opencode", "kiro", "claude", "pi", "antigravity"):
+    for platform in ("copilot", "opencode", "kiro", "claude", "pi", "antigravity", "codex"):
         for suffix in ("sh", "ps1"):
             path = f"scripts/install/{platform}.{suffix}"
             check(path in guide and (ROOT / path).is_file(), f"La guía referencia {path}")

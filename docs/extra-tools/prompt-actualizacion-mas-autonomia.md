@@ -1,5 +1,7 @@
 # Prompt de actualización de MAS y modo autónomo
 
+> Este prompt de autonomía cubre los seis hosts históricos. Codex se instala por separado con skills de rol y conserva el sandbox y las aprobaciones de la sesión; el configurador de autonomía no cambia sus settings.
+
 > **Estado:** documento operativo. Es un prompt listo para copiar y pegar en cualquier agente con acceso al repositorio y al `HOME` del usuario.
 >
 > **Actualizado:** 2026-11-11.

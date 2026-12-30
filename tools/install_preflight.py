@@ -99,6 +99,12 @@ def check_source(platform: str, manifest: dict) -> list[str]:
     expected = expected_inventory(platform, manifest)
     actual = artifact_inventory(platform_src)
     problems.extend(compare_inventories(expected, actual, f"generated/{platform}"))
+    if platform == "codex":
+        problems.extend(f"generated/codex: recurso no declarado {name}" for name in sorted(actual.keys() - expected.keys()))
+        declared_dirs = {parent.as_posix() for name in expected for parent in Path(name).parents}
+        problems.extend(f"generated/codex: directorio no declarado {name}" for name in sorted(
+            p.relative_to(platform_src).as_posix() for p in platform_src.rglob("*") if p.is_dir()
+            and p.relative_to(platform_src).as_posix() not in declared_dirs))
 
     for entry in retired_agents.load_catalog():
         if entry["platform"] == platform and entry["id"] not in manifest["agents"]:
@@ -116,9 +122,12 @@ def check_installed(
     problems: list[str] = []
     notices: list[str] = []
 
-    expected_skills = set(manifest["skills"])
+    expected_skills = set(render_module.platform_skills(manifest, platform))
     expected_agents = agent_filenames(platform, manifest["agents"])
     expected_files = expected_inventory(platform, manifest)
+    if platform == "codex":
+        expected_agents = {}
+        expected_files = {name: value for name, value in expected_files.items() if name.startswith("skills/")}
 
     for relative, expected_hash in sorted(expected_files.items()):
         parts = Path(relative).parts
@@ -161,7 +170,7 @@ def check_installed(
             if child.is_dir() and child.name not in expected_skills:
                 notices.append(f"skill no declarada en el manifest: {child}")
 
-    if agents_dest.is_dir():
+    if platform != "codex" and agents_dest.is_dir():
         declared = set(expected_agents.values())
         for child in sorted(agents_dest.iterdir()):
             if child.name in IGNORED_NAMES:
@@ -240,7 +249,10 @@ def validate_copy_targets(platform: str, skills_dest: Path, agents_dest: Path) -
     Inspect actual source trees as some wrappers copy more than manifest entry
     points. Checking directory and file targets also covers nested references.
     """
-    for section, destination in (("skills", skills_dest), ("agents", agents_dest)):
+    destinations = [("skills", skills_dest)]
+    if platform != "codex":
+        destinations.append(("agents", agents_dest))
+    for section, destination in destinations:
         source = GENERATED / platform / section
         retired_agents.safe_directory(source)
         if not source.is_dir():
@@ -322,9 +334,17 @@ def main(argv: list[str] | None = None) -> int:
                     if not args.skills_dest:
                         return fail("validación de migración requiere --skills-dest")
                     validate_copy_targets(args.platform, args.skills_dest, args.agents_dest)
-                    for destination in destinations:
-                        retired_agents.safe_directory(destination)
-                    retired_agents.validate_backup(args.backup_root or Path.home() / ".ai-agents-kit-retired-backups", destinations)
+                    if args.platform == "codex":
+                        # Solo se copian skills; CODEX_HOME y la retirada histórica
+                        # no forman parte de esta instalación.
+                        backup = retired_agents.safe_directory(args.backup_root or Path.home() / ".codex-kit-backup")
+                        root = retired_agents.safe_path(args.skills_dest).parent
+                        if backup == root or root in backup.parents or backup in root.parents:
+                            raise OSError(f"backup solapa árbol activo: {root}")
+                    else:
+                        for destination in destinations:
+                            retired_agents.safe_directory(destination)
+                        retired_agents.validate_backup(args.backup_root or Path.home() / ".ai-agents-kit-retired-backups", destinations)
                 return 0
             backup_root = args.backup_root or Path.home() / ".ai-agents-kit-retired-backups"
             if not args.dry_run:
@@ -332,7 +352,7 @@ def main(argv: list[str] | None = None) -> int:
                     return fail("migración requiere --skills-dest")
                 problems, notices = check_installed(args.platform, manifest, args.skills_dest, args.agents_dest)
                 # Verify bytes, not merely presence, before retiring anything.
-                sources = [(GENERATED / args.platform / "agents" / name, args.agents_dest / name) for name in agent_filenames(args.platform, manifest["agents"]).values()]
+                sources = [] if args.platform == "codex" else [(GENERATED / args.platform / "agents" / name, args.agents_dest / name) for name in agent_filenames(args.platform, manifest["agents"]).values()]
                 for skill in manifest["skills"]:
                     root = GENERATED / args.platform / "skills" / skill
                     canonical = CANONICAL / "skills" / skill
@@ -345,6 +365,9 @@ def main(argv: list[str] | None = None) -> int:
                         problems.append(str(error))
                 if problems:
                     return report(problems, notices, "")
+            if args.platform == "codex":
+                print("Codex: no hay agentes MAS históricos que retirar.")
+                return 0
             active_retired = retired_agents.IDS & set(manifest["agents"])
             if active_retired:
                 return report([f"catálogo vigente todavía declara retirados: {sorted(active_retired)}"], [], "")
@@ -355,7 +378,7 @@ def main(argv: list[str] | None = None) -> int:
             problems,
             [],
             f"preflight: generated/{args.platform}/ completo "
-            f"({len(manifest['skills'])} skills, {len(manifest['agents'])} agentes; "
+            f"({len(render_module.platform_skills(manifest, args.platform))} skills, {(0 if args.platform == 'codex' else len(manifest['agents']))} agentes; "
             "árbol completo y hashes verificados).",
         )
 
@@ -367,8 +390,8 @@ def main(argv: list[str] | None = None) -> int:
         return report(
             problems,
             notices,
-            f"Verificado: {len(manifest['skills'])} skills y "
-            f"{len(manifest['agents'])} agentes; recursos completos y hashes verificados.",
+            f"Verificado: {len(render_module.platform_skills(manifest, args.platform))} skills y "
+            f"{(0 if args.platform == 'codex' else len(manifest['agents']))} agentes; recursos completos y hashes verificados.",
         )
     except (OSError, ValueError) as error:
         return report([str(error)], [], "")

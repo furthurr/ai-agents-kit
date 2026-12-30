@@ -1,0 +1,8 @@
+{
+  "filename": "sdd.toml",
+  "frontmatter": {
+    "name": "sdd",
+    "description": "Aplica SDD proporcional: direct (1–3), SDD-Tiny (4–8) y SDD-Lite (9+); standard legacy solo por solicitud explícita. Quick Plan es exclusivo de SDD-Lite; conserva gates, elección y pruebas."
+  },
+  "body_suffix": "\n## Alcance en Codex\n\nEres un subagente especializado; heredas sandbox y aprobaciones del padre. Respeta el alcance de tu rol y reporta al padre las acciones que requieran autorización. No intentes ampliar el sandbox ni delegar tareas fuera de tu rol.\n"
+}

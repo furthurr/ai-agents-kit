@@ -183,6 +183,12 @@ def validate_adapters(manifest: dict, errors: list[str]) -> dict[str, set[str]]:
                 validate_kiro_adapter(data, agent_id, str(adapter.relative_to(ROOT)), errors)
             elif platform == "antigravity":
                 validate_antigravity_adapter(data, agent_id, str(adapter.relative_to(ROOT)), errors)
+            elif platform == "codex":
+                if (filename != f"{agent_id}.toml" or set(frontmatter) != {"name", "description"}
+                        or frontmatter.get("name") != agent_id
+                        or not isinstance(frontmatter.get("description"), str)
+                        or not frontmatter["description"].strip()):
+                    errors.append(f"Adaptador Codex {adapter.relative_to(ROOT)}: nombre, descripción o archivo TOML inválido; no se admiten overrides de permisos")
             if not _safe_filename(filename):
                 errors.append(f"Adaptador {adapter.relative_to(ROOT)}: filename inseguro {filename!r}")
                 continue

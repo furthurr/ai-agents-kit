@@ -60,6 +60,13 @@ MATRIX: dict[str, dict[str, str]] = {
         "format": "`~/.pi/agent/skills` + `~/.pi/agent/prompts/*.md`",
         "legacy": "Los prompt templates y `$ARGUMENTS` siguen siendo compatibles.",
     },
+    "codex": {
+        "host": "Codex CLI",
+        "minimum": "CLI con skills",
+        "validated": "0.180.0 (laboratorio; roles como skills)",
+        "format": "`~/.agents/skills` (16 skills; TOML no instalado)",
+        "legacy": "Las skills de rol usan el sandbox de la sesión; TOML experimental, sin equivalencia de permisos por ruta.",
+    },
     "antigravity": {
         "host": "Google Antigravity App / CLI",
         "minimum": "2.31+",
@@ -204,10 +211,19 @@ def check_pi(_strict: bool) -> int:
     return 0
 
 
+def check_codex(_strict: bool) -> int:
+    if shutil.which("codex") is None:
+        info("Codex CLI no detectado; se instalan skills para uso posterior.")
+    else:
+        info("Codex CLI detectado; selecciona una skill de rol mas-* en una sesión nueva. Los TOML son experimentales.")
+    return 0
+
+
 CHECKS = {
     "kiro": check_kiro,
     "opencode": check_opencode,
     "pi": check_pi,
+    "codex": check_codex,
 }
 
 

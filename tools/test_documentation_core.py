@@ -234,6 +234,17 @@ class DocumentationCoreContract(unittest.TestCase):
                      "sin alterar su historia", "No dupliques", "sin inventar un registro",
                      "verifica que ambos coinciden", "cierre pendiente", "inmediatamente después del título")
 
+    def test_migration_documentation_is_source_aware_and_code_read_only(self):
+        guide = read(ROOT / "docs/extra-tools/migracion-mas/refactorizacion.md")
+        readme = read(ROOT / "README.md")
+        self.require(guide, "el código existente es la fuente de verdad",
+                     "No modifiques código de producto", "Reporta las referencias",
+                     "Incluye explícitamente", "Actualiza únicamente la documentación",
+                     "respuesta final visible del host", "mismo bloque completo de texto",
+                     "agente de ejecución predeterminado del host", "Si no hay pendientes, omite ambos bloques")
+        self.require(readme, "el código actual, fuente de verdad",
+                     "No modifiques código", "fuera de documentación")
+
     def test_agents_md_is_an_explicit_execution_and_close_step(self):
         agent = read(ROOT / "canonical/agents/documentation-orchestrator.md")
         skill = read(DOCS / "SKILL.md")
@@ -275,7 +286,7 @@ class DocumentationCoreContract(unittest.TestCase):
 
     def test_adapter_descriptions_discover_queries_without_preload(self):
         paths = sorted((ROOT / "adapters").glob("*/agents/documentation-orchestrator.json"))
-        self.assertEqual(len(paths), 6)
+        self.assertEqual(len(paths), len(json.loads(read(ROOT / "canonical/manifest.json"))["platforms"]))
         for path in paths:
             with self.subTest(platform=path.parent.parent.name):
                 data = json.loads(read(path))
@@ -300,7 +311,7 @@ class DocumentationCoreContract(unittest.TestCase):
         for platform in manifest["platforms"]:
             with self.subTest(platform=platform):
                 output = ROOT / "generated" / platform
-                self.assertEqual(len(list((output / "agents").glob("*.md"))), len(AGENTS))
+                self.assertEqual(len([entry for entry in (output / "agents").iterdir() if entry.is_file()]), len(AGENTS))
                 for retired in ("architecture", "project-navigator", "data-api", "ui-design"):
                     self.assertFalse((output / "agents" / f"{retired}.md").exists())
                     self.assertFalse((output / "agents" / f"{retired}.agent.md").exists())

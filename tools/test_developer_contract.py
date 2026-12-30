@@ -139,8 +139,11 @@ class DeveloperContract(unittest.TestCase):
     def test_distribution_and_metadata_preserve_public_ids_and_host_limits(self):
         manifest = json.loads((ROOT / "canonical/manifest.json").read_text())
         archived = json.loads(ARCHIVE.read_text(encoding="utf-8"))["files"]
-        self.assertEqual(manifest, json.loads(archived["canonical/manifest.json"]["text"]))
-        for platform in manifest["platforms"]:
+        baseline = json.loads(archived["canonical/manifest.json"]["text"])
+        self.assertEqual(manifest["agents"], baseline["agents"])
+        self.assertEqual(manifest["skills"], baseline["skills"])
+        self.assertTrue(set(baseline["platforms"]) <= set(manifest["platforms"]))
+        for platform in baseline["platforms"]:
             with self.subTest(platform=platform):
                 relative = f"adapters/{platform}/agents/developer.json"
                 adapter = json.loads((ROOT / relative).read_text())
@@ -193,7 +196,9 @@ class DeveloperInstallation(unittest.TestCase):
     def test_clean_upgrade_backups_extras_and_rollback_all_platforms(self):
         from test_install import PLATFORMS, agent_filenames, installed_paths, run_installer
         archived = json.loads(ARCHIVE.read_text(encoding="utf-8"))["files"]
-        for platform in PLATFORMS:
+        # Codex has no historical 4.x distribution; test its clean install and
+        # backup in the common installer tests rather than fabricate a baseline.
+        for platform in (p for p in PLATFORMS if f"adapters/{p}/agents/developer.json" in archived):
             with self.subTest(platform=platform), tempfile.TemporaryDirectory(prefix="developer-install-") as temp:
                 home = Path(temp).resolve()
                 before = list(home.rglob("*"))

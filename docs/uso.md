@@ -43,6 +43,21 @@ solicitada y aprobada, no un efecto automático de consultar.
 
 ## Cómo invocar por plataforma
 
+### Codex CLI
+
+En una sesión nueva, selecciona explícitamente la skill del rol:
+`$mas-developer`, `$mas-documentation-orchestrator`, `$mas-code-review`,
+`$mas-sdd` o `$mas-git-release-manager`. El rol ejecuta las instrucciones
+canónicas en la misma sesión; carga solo las skills de dominio necesarias.
+La política de Codex desactiva la selección implícita de estas cinco skills.
+No son subagentes independientes ni aplican permisos diferentes. Los TOML
+se conservan como artefactos experimentales; no se garantiza su invocación.
+Para consultas estrictas utiliza el modo de solo lectura del host y conserva
+las aprobaciones. La instalación no cambia `AGENTS.md` ni la documentación
+`.mas/` del proyecto; los cambios posteriores siguen el alcance autorizado.
+Referencia: [skills Codex](https://developers.openai.com/codex/skills/).
+
+
 Los nombres exactos del selector pueden variar según versión de la herramienta.
 IDs estables del kit:
 

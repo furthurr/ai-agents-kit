@@ -100,7 +100,7 @@ definir, `render.py` falla.
 
 ### Antigravity: contrato y evidencia
 
-El catálogo incluye seis plataformas, cinco agentes y once skills. Antigravity
+El catálogo incluye siete plataformas, cinco agentes y once skills. Antigravity
 apunta inicialmente a **2.0**: cambios del host van en
 `adapters/antigravity/`, contenido compartido en `canonical/` y salida en
 `generated/antigravity/` mediante el renderer existente, nunca edición manual.

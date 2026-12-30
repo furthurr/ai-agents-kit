@@ -27,7 +27,7 @@ nuevo sin elementos previos no necesita respaldo de contenido.
 - **Bash** (macOS/Linux) o **PowerShell** (Windows) — scripts de install/backup
 - **Git** — versionar cambios del kit (recomendado)
 - La herramienta destino instalada (Copilot, OpenCode, Kiro, Claude Code, Pi o
-  Antigravity 2.x, según el alcance de cada distribución)
+  Antigravity 2.x, o Codex CLI con skills, según cada distribución)
 
 Versiones mínimas, formatos y comportamiento con hosts antiguos:
 [compatibilidad-hosts.md](compatibilidad-hosts.md).
@@ -70,6 +70,7 @@ python3 tools/measure_context.py   # opcional
 ./scripts/install/claude.sh        # Claude Code
 ./scripts/install/pi.sh            # Pi
 ./scripts/install/antigravity.sh   # Antigravity 2.x
+./scripts/install/codex.sh         # Codex CLI
 ```
 
 ### Windows (PowerShell)
@@ -85,6 +86,7 @@ python tools/measure_context.py    # opcional
 .\scripts\install\claude.ps1
 .\scripts\install\pi.ps1
 .\scripts\install\antigravity.ps1
+.\scripts\install\codex.ps1
 ```
 
 Puedes instalar **varias plataformas** en la misma máquina; cada script es
@@ -120,6 +122,26 @@ Ejemplos:
 | Claude Code | `~/.claude/skills/` (o `$CLAUDE_CONFIG_DIR/skills/`) | `~/.claude/agents/` (o `$CLAUDE_CONFIG_DIR/agents/`) |
 | Pi | `<agent-dir>/skills/` | `<agent-dir>/prompts/` |
 | Antigravity 2.x | `~/.gemini/config/skills/` | `~/.gemini/config/agents/` |
+| Codex CLI | `~/.agents/skills/` (16 skills) | No se instalan agentes TOML |
+
+### Codex CLI
+
+El adaptador instala las once skills de dominio y cinco skills de rol `mas-*`
+generadas desde los agentes canónicos. Selecciona una explícitamente en una
+sesión nueva. Los cinco TOML se conservan como artefactos experimentales;
+su invocación nativa no está certificada y no se instalan por defecto.
+No escribe `config.toml`, credenciales, reglas ni `AGENTS.md`. La ruta personal
+`~/.agents/skills` es compartida: identifica colisiones antes de sobrescribir.
+El entorno de ejecución y las aprobaciones son exclusivamente del host.
+Para instalar, usa el dry-run y respaldo habituales. Los elementos anteriores
+se guardan en un directorio exclusivo `~/.codex-kit-backup/<timestamp>-<id>/skills`.
+Para recuperar, aplica [la guía de restauración](instalacion-recuperacion/restauracion.md):
+verifica el respaldo, el estado actual y la ruta efectiva (`~/.agents/skills` o
+`%USERPROFILE%\.agents\skills`), conserva las ediciones posteriores y trata por
+separado las skills nuevas que no existían antes. No se modifica `CODEX_HOME/agents`.
+El backup/import es `scripts/backup/codex.sh` o `scripts/backup/codex.ps1`.
+Codex no tiene agentes MAS históricos que retirar. Recarga iniciando una sesión nueva.
+La compatibilidad conversacional se verifica mediante las skills de rol, no el selector de subagentes.
 
 ### Kiro: motor V2, V3 y CLI
 

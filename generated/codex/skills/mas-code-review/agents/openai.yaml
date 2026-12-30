@@ -1,0 +1,5 @@
+interface:
+  display_name: "MAS code-review"
+  short_description: "Selecciona el rol MAS"
+policy:
+  allow_implicit_invocation: false

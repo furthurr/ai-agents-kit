@@ -32,7 +32,7 @@ La separación y prohibición de editar salida se documentan en
 
 ## Consistencia y diagnóstico
 
-El catálogo vigente en el manifiesto conserva 11 skills, 5 agentes y 6 plataformas.
+El catálogo vigente en el manifiesto conserva 11 skills, 5 agentes y 7 plataformas.
 `documentation-orchestrator`
 ejecuta Architecture/Navigator para contexto core y `data-api`/`ui-design` para
 documentación; Developer implementa producto completo y Code Review atiende

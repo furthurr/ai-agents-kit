@@ -44,6 +44,7 @@ PLATFORMS = {
     "claude": (".claude/skills", ".claude/agents", ".claude-kit-backup"),
     "pi": (".pi/agent/skills", ".pi/agent/prompts", ".pi-kit-backup"),
     "antigravity": (".gemini/config/skills", ".gemini/config/agents", ".antigravity-kit-backup"),
+    "codex": (".agents/skills", ".codex/agents", ".codex-kit-backup"),
 }
 
 # Directories the kit needs in order to render, validate and install.
@@ -80,6 +81,8 @@ def manifest() -> dict:
 
 def agent_filenames(platform: str, agents: list[str]) -> list[str]:
     names = []
+    if platform == "codex":
+        return names
     for agent_id in agents:
         adapter = ROOT / "adapters" / platform / "agents" / f"{agent_id}.json"
         names.append(json.loads(adapter.read_text(encoding="utf-8"))["filename"])
@@ -115,6 +118,7 @@ def run_installer(
     env.pop("XDG_CONFIG_HOME", None)
     env.pop("CLAUDE_CONFIG_DIR", None)
     env.pop("PI_CODING_AGENT_DIR", None)
+    env.pop("CODEX_HOME", None)
     if config_dir is not None:
         env["CLAUDE_CONFIG_DIR"] = str(config_dir)
     if extra_path is not None:
@@ -158,8 +162,9 @@ def installed_paths(home: Path, platform: str) -> tuple[Path, Path]:
 def missing_artifacts(home: Path, platform: str) -> list[str]:
     data = manifest()
     skills_dest, agents_dest = installed_paths(home, platform)
+    expected_skills = data["skills"] + ([f"mas-{agent}" for agent in data["agents"]] if platform == "codex" else [])
     missing = [
-        skill for skill in data["skills"] if not (skills_dest / skill / "SKILL.md").is_file()
+        skill for skill in expected_skills if not (skills_dest / skill / "SKILL.md").is_file()
     ]
     missing += [
         name
@@ -350,8 +355,8 @@ def test_actualiza_orquestador_y_referencias_anteriores() -> None:
             home = base / "home"
             home.mkdir()
             skills_dest, agents_dest = installed_paths(home, platform)
-            agent_name = agent_filenames(platform, ["documentation-orchestrator"])[0]
-            artifacts = [(agents_dest / agent_name,
+            agent_name = "documentation-orchestrator.toml" if platform == "codex" else agent_filenames(platform, ["documentation-orchestrator"])[0]
+            artifacts = [] if platform == "codex" else [(agents_dest / agent_name,
                           repo / "generated" / platform / "agents" / agent_name)]
             source_skill = repo / "generated" / platform / "skills/documentation-orchestrator"
             artifacts.extend((skills_dest / "documentation-orchestrator" / path.relative_to(source_skill), path)
@@ -404,6 +409,8 @@ def test_reemplaza_artefactos_gestionados() -> None:
             skills_dest, agents_dest = installed_paths(home, platform)
             objects = []
             for section, dest in (("agents", agents_dest), ("skills", skills_dest)):
+                if platform == "codex" and section == "agents":
+                    continue
                 source = repo / "generated" / platform / section
                 for item in sorted(source.rglob("*")):
                     if item.is_file():
@@ -421,6 +428,8 @@ def test_reemplaza_artefactos_gestionados() -> None:
                             assert target.stat().st_mtime_ns == source_stat.st_mtime_ns
                         objects.append(("prompts" if platform == "pi" and section == "agents" else section, rel, target, item, previous))
             extra = agents_dest / "usuario-propio.md"
+            if platform == "codex":
+                extra.parent.mkdir(parents=True, exist_ok=True)
             extra.write_text("AGENTE AJENO A MAS\n", encoding="utf-8")
             nested = skills_dest / "developer" / "notas-locales.txt"
             nested.write_text("RECURSO AJENO\n", encoding="utf-8")
